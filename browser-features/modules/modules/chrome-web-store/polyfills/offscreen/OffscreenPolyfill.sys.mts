@@ -60,7 +60,7 @@ const OFFSCREEN_LOAD_TIMEOUT_MS = 10000;
 /**
  * Firefox preference key for debug mode
  */
-const DEBUG_PREF_KEY = "extensions.floorp.debug";
+const DEBUG_PREF_KEY = "extensions.nord.debug";
 
 // =============================================================================
 // Types

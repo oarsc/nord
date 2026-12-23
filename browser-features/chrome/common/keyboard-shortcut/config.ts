@@ -33,10 +33,10 @@ export {
   ZEN_MODE_ACTION,
 } from "./defaults.ts";
 
-export const KEYBOARD_SHORTCUT_ENABLED_PREF = "floorp.keyboardshortcut.enabled";
-export const KEYBOARD_SHORTCUT_CONFIG_PREF = "floorp.keyboardshortcut.config";
+export const KEYBOARD_SHORTCUT_ENABLED_PREF = "nord.keyboardshortcut.enabled";
+export const KEYBOARD_SHORTCUT_CONFIG_PREF = "nord.keyboardshortcut.config";
 export const KEYBOARD_SHORTCUT_SAFE_ERROR_HANDLING_PREF =
-  "floorp.keyboardshortcut.safeErrorHandling";
+  "nord.keyboardshortcut.safeErrorHandling";
 
 export const defaultConfig: KeyboardShortcutConfig = createDefaultConfig();
 

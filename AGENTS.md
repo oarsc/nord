@@ -1,6 +1,6 @@
-# Floorp development
+# Nord development
 
-Floorp adds browser features to Firefox. Start with the [build guide](https://docs.floorp.app/docs/building/), the [contribution guide](.github/CONTRIBUTING.md), and the [repository documentation](docs/README.md).
+Nord adds browser features to Firefox. Start with the [build guide](https://docs.floorp.app/docs/building/), the [contribution guide](.github/CONTRIBUTING.md), and the [repository documentation](docs/README.md).
 
 ## Commands
 
@@ -15,7 +15,7 @@ deno task test:host
 deno task test:smoke
 ```
 
-Use `--near` with the affected file or directory for a focused run. Colocated Chrome, ESM, and page tests run inside Floorp. Host tooling tests run in Deno. See the [command reference](docs/development/reference/command-reference.mdx) and [CI and testing reference](docs/development/reference/ci-test-reference.mdx).
+Use `--near` with the affected file or directory for a focused run. Colocated Chrome, ESM, and page tests run inside Nord. Host tooling tests run in Deno. See the [command reference](docs/development/reference/command-reference.mdx) and [CI and testing reference](docs/development/reference/ci-test-reference.mdx).
 
 Use `deno task dev-tool --help` for local browser inspection. `deno task dev-tool stop` stops this checkout's development processes. Reserve `stop --all` for machine-wide recovery.
 

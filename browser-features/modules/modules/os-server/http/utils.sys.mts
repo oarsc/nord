@@ -26,13 +26,13 @@ export function err(...args: unknown[]) {
 }
 
 /**
- * Performance logging — only emits when the pref `floorp.os.perf.log` is true.
+ * Performance logging — only emits when the pref `nord.os.perf.log` is true.
  * Zero overhead when disabled (single fast pref lookup).
  *
- * To enable: set `floorp.os.perf.log` = true in about:config
+ * To enable: set `nord.os.perf.log` = true in about:config
  */
 export function logPerf(label: string, ms: number) {
-  if (!Services.prefs.getBoolPref("floorp.os.perf.log", false)) return;
+  if (!Services.prefs.getBoolPref("nord.os.perf.log", false)) return;
   console.debug(`[Floorp OS-Perf] ${label} ${ms}ms`);
 }
 

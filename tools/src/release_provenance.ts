@@ -18,7 +18,7 @@ const SEMVER_RE =
   /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const UTC_TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/;
 const FLOORP_REPOSITORY = "Floorp-Projects/Floorp";
-const STUB_ASSET_NAME = "floorp-stub.installer.exe";
+const STUB_ASSET_NAME = "nord-stub.installer.exe";
 
 export class ProvenanceError extends Error {
   constructor(message: string) {
@@ -240,7 +240,7 @@ export const TARGETS = [
     runtimeArtifactName: "floorp-windows-x86_64-moz-artifact",
     platform: "WINNT",
     arch: "x86_64",
-    marName: "floorp-windows-x86_64-full.mar",
+    marName: "nord-windows-x86_64-full.mar",
     metadataName: "win-meta.json",
   },
   {
@@ -250,7 +250,7 @@ export const TARGETS = [
     runtimeArtifactName: "floorp-linux-x86_64-moz-artifact",
     platform: "Linux",
     arch: "x86_64",
-    marName: "floorp-linux-x86_64-full.mar",
+    marName: "nord-linux-x86_64-full.mar",
     metadataName: "linux-meta.json",
   },
   {
@@ -260,7 +260,7 @@ export const TARGETS = [
     runtimeArtifactName: "floorp-linux-aarch64-moz-artifact",
     platform: "Linux",
     arch: "aarch64",
-    marName: "floorp-linux-aarch64-full.mar",
+    marName: "nord-linux-aarch64-full.mar",
     metadataName: "linux-aarch64-meta.json",
   },
   {
@@ -270,7 +270,7 @@ export const TARGETS = [
     runtimeArtifactName: "floorp-mac-universal-moz-artifact",
     platform: "Darwin",
     arch: "universal",
-    marName: "floorp-mac-universal-full.mar",
+    marName: "nord-mac-universal-full.mar",
     metadataName: "mac-meta.json",
   },
 ] as const;
@@ -1355,7 +1355,7 @@ export interface StubSource {
   release_tag: string;
   release_id: number;
   asset_id: number;
-  asset_name: "floorp-stub.installer.exe";
+  asset_name: "nord-stub.installer.exe";
   asset_digest: string;
   size: number;
 }
@@ -1563,12 +1563,12 @@ function parseAssemblyDescriptor(value: unknown): AssemblyDescriptor {
   }
 
   const expectedReleaseNames = {
-    windows: "floorp-windows-x86_64.installer.exe",
+    windows: "nord-windows-x86_64.installer.exe",
     windowsStub: STUB_ASSET_NAME,
-    linux: "floorp-linux-x86_64.tar.xz",
-    linuxAarch64: "floorp-linux-aarch64.tar.xz",
-    mac: "floorp-macOS-universal.dmg",
-    linuxDeb: `floorp-${floorpVersion}.deb`,
+    linux: "nord-linux-x86_64.tar.xz",
+    linuxAarch64: "nord-linux-aarch64.tar.xz",
+    mac: "nord-macOS-universal.dmg",
+    linuxDeb: `nord-${floorpVersion}.deb`,
   } as const;
   const rawReleaseFiles = exactObject(
     root.release_files,
@@ -1819,12 +1819,12 @@ async function prepareReleaseBundle(
 function expectedBundleFileNames(floorpVersion: string): string[] {
   return [
     ...TARGETS.flatMap((target) => [target.marName, target.metadataName]),
-    "floorp-windows-x86_64.installer.exe",
+    "nord-windows-x86_64.installer.exe",
     STUB_ASSET_NAME,
-    "floorp-linux-x86_64.tar.xz",
-    "floorp-linux-aarch64.tar.xz",
-    "floorp-macOS-universal.dmg",
-    `floorp-${floorpVersion}.deb`,
+    "nord-linux-x86_64.tar.xz",
+    "nord-linux-aarch64.tar.xz",
+    "nord-macOS-universal.dmg",
+    `nord-${floorpVersion}.deb`,
     "release-manifest-set-v2.json",
     "hashes.txt",
   ].sort();
@@ -1904,12 +1904,12 @@ function parseReleaseManifestSet(value: unknown): {
   }
 
   const expectedReleaseNames = {
-    windows: "floorp-windows-x86_64.installer.exe",
+    windows: "nord-windows-x86_64.installer.exe",
     windowsStub: STUB_ASSET_NAME,
-    linux: "floorp-linux-x86_64.tar.xz",
-    linuxAarch64: "floorp-linux-aarch64.tar.xz",
-    mac: "floorp-macOS-universal.dmg",
-    linuxDeb: `floorp-${floorpVersion}.deb`,
+    linux: "nord-linux-x86_64.tar.xz",
+    linuxAarch64: "nord-linux-aarch64.tar.xz",
+    mac: "nord-macOS-universal.dmg",
+    linuxDeb: `nord-${floorpVersion}.deb`,
   } as const;
   const rawFiles = exactObject(
     root.release_files,

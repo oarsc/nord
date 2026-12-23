@@ -1345,7 +1345,7 @@ jobs:
           case "$CANON_PLATFORM" in
             "Windows-x86_64")
               output_name="windows-x86_64"
-              output_installer_name="floorp-windows-x86_64.installer.exe"
+              output_installer_name="nord-windows-x86_64.installer.exe"
               echo "ARTIFACT_NAME=floorp-windows-x86_64-moz-artifact" >> $GITHUB_ENV
               echo "ARTIFACT_FROM_RELEASE_NAME=floorp-windows-x86_64-moz-artifact.zip" >> $GITHUB_ENV
               echo "OUTPUT_NAME=$output_name" >> $GITHUB_ENV
@@ -1355,30 +1355,30 @@ jobs:
               ;;
             "Linux-x86_64")
               output_name="linux-x86_64"
-              output_installer_name="floorp-linux-x86_64.tar.xz"
+              output_installer_name="nord-linux-x86_64.tar.xz"
               echo "ARTIFACT_NAME=floorp-linux-x86_64-moz-artifact" >> $GITHUB_ENV
               echo "ARTIFACT_FROM_RELEASE_NAME=floorp-linux-x86_64-moz-artifact.tar.xz" >> $GITHUB_ENV
               echo "OUTPUT_NAME=$output_name" >> $GITHUB_ENV
-              echo "INSTALLER_PATH=floorp*tar.xz" >> $GITHUB_ENV
+              echo "INSTALLER_PATH=nord*tar.xz" >> $GITHUB_ENV
               echo "OUTPUT_INSTALLER_NAME=$output_installer_name" >> $GITHUB_ENV
               ;;
             "Linux-aarch64")
               output_name="linux-aarch64"
-              output_installer_name="floorp-linux-aarch64.tar.xz"
+              output_installer_name="nord-linux-aarch64.tar.xz"
               echo "ARTIFACT_NAME=floorp-linux-aarch64-moz-artifact" >> $GITHUB_ENV
               echo "ARTIFACT_FROM_RELEASE_NAME=floorp-linux-aarch64-moz-artifact.tar.xz" >> $GITHUB_ENV
               echo "OUTPUT_NAME=$output_name" >> $GITHUB_ENV
-              echo "INSTALLER_PATH=floorp*tar.xz" >> $GITHUB_ENV
+              echo "INSTALLER_PATH=nord*tar.xz" >> $GITHUB_ENV
               echo "OUTPUT_INSTALLER_NAME=$output_installer_name" >> $GITHUB_ENV
               ;;
             "macOS-x86_64")
               output_name="mac-universal"
-              output_installer_name="floorp-macOS-universal.dmg"
+              output_installer_name="nord-macOS-universal.dmg"
               echo "ARTIFACT_NAME=floorp-mac-universal-moz-artifact" >> $GITHUB_ENV
               echo "ARTIFACT_FROM_RELEASE_NAME=floorp-macOS-universal-moz-artifact.dmg" >> $GITHUB_ENV
               echo "ARTIFACT_FROM_RELEASE_NAME_FRAMEWORK=floorp-macOS.update_framework_artifacts.zip" >> $GITHUB_ENV
               echo "OUTPUT_NAME=$output_name" >> $GITHUB_ENV
-              echo "INSTALLER_PATH=floorp-*dmg" >> $GITHUB_ENV
+              echo "INSTALLER_PATH=nord-*dmg" >> $GITHUB_ENV
               echo "OUTPUT_INSTALLER_NAME=$output_installer_name" >> $GITHUB_ENV
               ;;
             *)
@@ -1396,7 +1396,7 @@ jobs:
           fi
           deb_artifact_name=""
           if [[ "$CANON_PLATFORM" == "Linux-x86_64" ]]; then
-            deb_artifact_name="floorp-Linux-x64-deb${suffix}"
+            deb_artifact_name="nord-Linux-x64-deb${suffix}"
           fi
           if [[ "$PROVENANCE_MODE" == "legacy" && "$PR_QA" != "true" ]]; then
             installer_upload_path="$HOME/noraneko-installer/*"
@@ -1406,7 +1406,7 @@ jobs:
           echo "INSTALLER_UPLOAD_PATH=$installer_upload_path" >> "$GITHUB_ENV"
           {
             echo "installer_artifact_name=noraneko-${output_name}-installer${suffix}"
-            echo "mar_artifact_name=floorp-${output_name}-mar-full${suffix}"
+            echo "mar_artifact_name=nord-${output_name}-mar-full${suffix}"
             echo "deb_artifact_name=${deb_artifact_name}"
           } >> "$GITHUB_OUTPUT"
 
@@ -1686,7 +1686,7 @@ jobs:
 
           if [[ "$CANON_PLATFORM" == "macOS-x86_64" ]]; then
             shopt -s nullglob
-            for app_bundle in "$DIST_ROOT"/*.app "$DIST_ROOT"/floorp/*.app; do
+            for app_bundle in "$DIST_ROOT"/*.app "$DIST_ROOT"/nord/*.app "$DIST_ROOT"/floorp/*.app; do
               if [ -d "$app_bundle/Contents/Resources" ]; then
                 copy_buildid2 "$app_bundle/Contents/Resources"
               fi
@@ -1703,7 +1703,7 @@ jobs:
               fi
             done
             copy_buildid2 "$PATCH_TARGET"
-            for candidate in "$DIST_ROOT/floorp" "$DIST_ROOT/noraneko"; do
+            for candidate in "$DIST_ROOT/nord" "$DIST_ROOT/floorp" "$DIST_ROOT/noraneko"; do
               copy_buildid2 "$candidate"
             done
           fi
@@ -1728,7 +1728,7 @@ jobs:
           fi
           if [[ "$CANON_PLATFORM" == "macOS-x86_64" ]]; then
             shopt -s nullglob
-            app_bundles=(../obj-artifact-build-output/dist/*.app ../obj-artifact-build-output/dist/floorp/*.app)
+            app_bundles=(../obj-artifact-build-output/dist/*.app ../obj-artifact-build-output/dist/nord/*.app ../obj-artifact-build-output/dist/floorp/*.app)
             for app_bundle in "${app_bundles[@]}"; do
               if [ -d "$app_bundle" ]; then
                 FIREFOX_JS_PATH="$app_bundle/Contents/Resources/browser/defaults/preferences/firefox.js"
@@ -1744,6 +1744,7 @@ jobs:
           else
             CANDIDATES=(
               "../obj-artifact-build-output/dist/bin/browser/defaults/preferences/firefox.js"
+              "../obj-artifact-build-output/dist/nord/browser/defaults/preferences/firefox.js"
               "../obj-artifact-build-output/dist/noraneko/browser/defaults/preferences/firefox.js"
               "../obj-artifact-build-output/dist/floorp/browser/defaults/preferences/firefox.js"
             )
@@ -1785,7 +1786,7 @@ jobs:
               exit 1
             fi
             TARGET_EXE=""
-            for candidate in ./obj-artifact-build-output/dist/bin/noraneko.exe ./obj-artifact-build-output/dist/bin/floorp.exe; do
+            for candidate in ./obj-artifact-build-output/dist/bin/nord.exe ./obj-artifact-build-output/dist/bin/noraneko.exe ./obj-artifact-build-output/dist/bin/floorp.exe; do
               if [ -f "$candidate" ]; then
                 TARGET_EXE="$candidate"
                 break
@@ -1816,6 +1817,7 @@ jobs:
 
             PATCH_TARGETS=(
               "./obj-artifact-build-output/dist/bin/updater"
+              "./obj-artifact-build-output/dist/nord/updater"
               "./obj-artifact-build-output/dist/floorp/updater"
               "./obj-artifact-build-output/dist/noraneko/updater"
             )
@@ -1895,11 +1897,11 @@ jobs:
           fi
 
           # Expose firefox/firefox-bin aliases so packaging scripts find them
-          if [ -f "$WORKDIR/firefox/floorp" ]; then
-            ln -sf floorp "$WORKDIR/firefox/firefox"
+          if [ -f "$WORKDIR/firefox/nord" ]; then
+            ln -sf nord "$WORKDIR/firefox/firefox"
           fi
-          if [ -f "$WORKDIR/firefox/floorp-bin" ]; then
-            ln -sf floorp-bin "$WORKDIR/firefox/firefox-bin"
+          if [ -f "$WORKDIR/firefox/nord-bin" ]; then
+            ln -sf nord-bin "$WORKDIR/firefox/firefox-bin"
           fi
 
           # Mark packaged app for mach's checks
@@ -1927,7 +1929,7 @@ jobs:
           mkdir -p "$(dirname "$OUTPUT_DEB")"
 
           echo "Invoking mach repackage deb..."
-          if ./mach repackage deb --input "$ADJUSTED_ARCHIVE" --output "$OUTPUT_DEB" --arch x86_64 --version "$VERSION" --build-number 1 --templates browser/installer/linux/app/debian --release-type release --product floorp; then
+          if ./mach repackage deb --input "$ADJUSTED_ARCHIVE" --output "$OUTPUT_DEB" --arch x86_64 --version "$VERSION" --build-number 1 --templates browser/installer/linux/app/debian --release-type release --product nord; then
             echo "mach repackage deb succeeded -> $OUTPUT_DEB"
             ls -la "$OUTPUT_DEB" || true
           else
@@ -1952,7 +1954,7 @@ jobs:
           VERSION=$(cat ./noraneko/static/gecko/config/version.txt)
           VERSION_DISPLAY=$(tr -d '\r\n' < ./noraneko/static/gecko/config/version_display.txt)
 
-          TARGET_DEB="$TARGET_DIR/floorp-${VERSION_DISPLAY}.deb"
+          TARGET_DEB="$TARGET_DIR/nord-${VERSION_DISPLAY}.deb"
           cp "$DEB_PATH" "$TARGET_DEB"
 
           OUTPUT_NAME="${OUTPUT_NAME:-linux-x86_64}"
@@ -2091,7 +2093,7 @@ jobs:
               ;;
             "Linux-x86_64"|"Linux-aarch64")
               echo "[prepare-installer] Detecting dist directory..."
-              DIST_DIR=$(find obj-artifact-build-output/dist -maxdepth 1 -type d \( -name "noraneko" -o -name "floorp" \) | head -n 1)
+              DIST_DIR=$(find obj-artifact-build-output/dist -maxdepth 1 -type d \( -name "nord" -o -name "noraneko" -o -name "floorp" \) | head -n 1)
               if [ -z "$DIST_DIR" ]; then
                 DIST_DIR="obj-artifact-build-output/dist"
               fi
@@ -2117,11 +2119,11 @@ jobs:
               if [ "${{inputs.beta}}" == "true" ]; then
                 DS_STORE_PATH="$GITHUB_WORKSPACE/noraneko/.github/workflows/assets/mac/daylight/DS_Store"
                 BACKGROUND_PATH="$GITHUB_WORKSPACE/noraneko/.github/workflows/assets/mac/daylight/background.tiff"
-                VOLUME_NAME="Floorp Daylight Installer"
+                VOLUME_NAME="Nord Daylight Installer"
               else
                 DS_STORE_PATH="$GITHUB_WORKSPACE/noraneko/.github/workflows/assets/mac/official/DS_Store"
                 BACKGROUND_PATH="$GITHUB_WORKSPACE/noraneko/.github/workflows/assets/mac/official/background.tiff"
-                VOLUME_NAME="Floorp Installer"
+                VOLUME_NAME="Nord Installer"
               fi
               mkdir -p ~/mac-code-signing/old ~/mac-code-signing/new
               shopt -s nullglob
@@ -2304,7 +2306,7 @@ jobs:
                 ./mach python -m mozbuild.action.make_dmg --dsstore "$DS_STORE_PATH" --background "$BACKGROUND_PATH" --volume-name "$VOLUME_NAME" ~/mac-code-signing/old ~/mac-code-signing/new/$OUTPUT_INSTALLER_NAME
                 mv ~/mac-code-signing/new/$OUTPUT_INSTALLER_NAME ~/noraneko-installer/$OUTPUT_INSTALLER_NAME
               fi
-              DIST_DIR=$(find obj-artifact-build-output/dist -maxdepth 1 -type d \( -name "noraneko" -o -name "floorp" \) -print -quit)
+              DIST_DIR=$(find obj-artifact-build-output/dist -maxdepth 1 -type d \( -name "nord" -o -name "noraneko" -o -name "floorp" \) -print -quit)
               if [ -z "$DIST_DIR" ]; then
                 DIST_DIR="obj-artifact-build-output/dist"
               fi
@@ -2451,7 +2453,7 @@ jobs:
           OBJ_PATH=$(echo ./obj-*)
           MAR_DIR="$HOME/noraneko-mar"
           PUBLISH_DIR="$HOME/noraneko-publish"
-          MAR_FILE="$MAR_DIR/floorp-$OUTPUT_NAME-full.mar"
+          MAR_FILE="$MAR_DIR/nord-$OUTPUT_NAME-full.mar"
           mkdir -p "$MAR_DIR" "$PUBLISH_DIR"
 
           chmod +x "$OBJ_PATH/dist/host/bin/mar"
@@ -2481,9 +2483,9 @@ jobs:
           VERSION_DISPLAY="${NORANEKO_VERSION}@${VERSION}"
           echo "$VERSION_DISPLAY" > "$MAR_DIR/version_display.txt"
 
-          DIST_DIR=$(find "$OBJ_PATH/dist" -maxdepth 1 -type d \( -name "noraneko" -o -name "floorp" \) | head -n 1)
+          DIST_DIR=$(find "$OBJ_PATH/dist" -maxdepth 1 -type d \( -name "nord" -o -name "noraneko" -o -name "floorp" \) | head -n 1)
           if [ -z "$DIST_DIR" ]; then
-            DIST_DIR="$OBJ_PATH/dist/noraneko"
+            DIST_DIR="$OBJ_PATH/dist/nord"
           fi
           if [ ! -d "$DIST_DIR" ]; then
             echo "Distribution directory not found for MAR creation" >&2
@@ -2499,7 +2501,7 @@ jobs:
 
           if [[ "$CANON_PLATFORM" == "Windows-x86_64" ]] && [ "${{ inputs.skip_signing }}" != "true" ]; then
             signed_core="$GITHUB_WORKSPACE/noraneko-unsigned-installer/signed_binary/core"
-            test -s "$signed_core/floorp.exe" || exit 1
+            test -s "$signed_core/nord.exe" || exit 1
             echo "Replacing unsigned binaries with signed versions for MAR generation"
             rm -rf "$DIST_DIR"/*
             cp -r "$signed_core/." "$DIST_DIR/"
@@ -2519,12 +2521,12 @@ jobs:
             MAR="$OBJ_PATH/dist/host/bin/mar" \
             MOZ_PRODUCT_VERSION="$VERSION" \
             MAR_CHANNEL_ID="$CHANNEL_ID" \
-            ./tools/update-packaging/make_full_update.sh "$MAR_FILE" "$APP_FILE" floorp
+            ./tools/update-packaging/make_full_update.sh "$MAR_FILE" "$APP_FILE" nord
           else
             MAR="$OBJ_PATH/dist/host/bin/mar" \
             MOZ_PRODUCT_VERSION="$VERSION" \
             MAR_CHANNEL_ID="$CHANNEL_ID" \
-            ./tools/update-packaging/make_full_update.sh "$MAR_FILE" "$DIST_DIR" floorp
+            ./tools/update-packaging/make_full_update.sh "$MAR_FILE" "$DIST_DIR" nord
           fi
 
           shasum --algorithm 512 "$MAR_FILE" | cut -c 1-128 > "$MAR_DIR/mar_shasum.txt"
@@ -2782,22 +2784,22 @@ jobs:
             exit 1
           fi
           printf '%s\n' "$arm_details" | grep -E '^(Page size=|Authority=|TeamIdentifier=|Runtime Version=)'
-          tar -C "$stage" -czf "$output/Floorp.app.tar.gz" "$(basename "$app")"
-          volume_name="Floorp Installer"
+          tar -C "$stage" -czf "$output/Nord.app.tar.gz" "$(basename "$app")"
+          volume_name="Nord Installer"
           if [[ "${{ inputs.beta }}" == "true" ]]; then
-            volume_name="Floorp Daylight Installer"
+            volume_name="Nord Daylight Installer"
           fi
           hdiutil create -volname "$volume_name" -srcfolder "$stage" \
-            -fs HFS+ -format UDZO -ov "$output/floorp-macOS-universal.dmg"
+            -fs HFS+ -format UDZO -ov "$output/nord-macOS-universal.dmg"
           codesign --sign "$identity" --keychain "$keychain" --timestamp \
-            -i app.floorp.Floorp.installer "$output/floorp-macOS-universal.dmg"
-          codesign --verify --verbose=2 "$output/floorp-macOS-universal.dmg"
+            -i app.floorp.Floorp.installer "$output/nord-macOS-universal.dmg"
+          codesign --verify --verbose=2 "$output/nord-macOS-universal.dmg"
 
       - name: Upload native signed macOS stage
         id: upload-native-stage
         uses: actions/upload-artifact@v4
         with:
-          name: floorp-macos-native-signed-stage
+          name: nord-macos-native-signed-stage
           path: ${{ runner.temp }}/floorp-native-output/*
           if-no-files-found: error
           compression-level: 0
@@ -2839,8 +2841,8 @@ jobs:
           out="$RUNNER_TEMP/floorp-final-package"
           app_dir="$RUNNER_TEMP/floorp-final-app"
           mkdir -p "$out" "$app_dir"
-          test -s "$native/floorp-macOS-universal.dmg"
-          test -s "$native/Floorp.app.tar.gz"
+          test -s "$native/nord-macOS-universal.dmg"
+          test -s "$native/Nord.app.tar.gz"
           chmod +x "$tools/mar" "$tools/rcodesign" \
             "$tools/update-packaging/make_full_update.sh"
           test -x "$tools/mar"
@@ -2851,19 +2853,19 @@ jobs:
           printf '%s\n' "$APPLE_DEVELOPER_API_KEY_JSON" > "$key_file"
           chmod 600 "$key_file"
           "$tools/rcodesign" notary-submit --api-key-file "$key_file" \
-            --wait "$native/floorp-macOS-universal.dmg"
+            --wait "$native/nord-macOS-universal.dmg"
           rm -f "$key_file"
           # Keep Gatekeeper's notarization proof available on offline first launch.
-          "$tools/rcodesign" staple "$native/floorp-macOS-universal.dmg"
+          "$tools/rcodesign" staple "$native/nord-macOS-universal.dmg"
 
-          tar -xzf "$native/Floorp.app.tar.gz" -C "$app_dir"
-          app="$app_dir/Floorp.app"
+          tar -xzf "$native/Nord.app.tar.gz" -C "$app_dir"
+          app="$app_dir/Nord.app"
           test -f "$app/Contents/Resources/precomplete"
           version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$tools/meta.json")"
           channel="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["channel"])' "$tools/meta.json")"
-          mar="$out/floorp-mac-universal-full.mar"
+          mar="$out/nord-mac-universal-full.mar"
           MAR="$tools/mar" MOZ_PRODUCT_VERSION="$version" MAR_CHANNEL_ID="$channel" \
-            bash "$tools/update-packaging/make_full_update.sh" "$mar" "$app" floorp
+            bash "$tools/update-packaging/make_full_update.sh" "$mar" "$app" nord
           test -s "$mar"
           python3 - "$tools/meta.json" "$mar" "$out/meta.json" <<'PY'
           import hashlib
@@ -2879,13 +2881,13 @@ jobs:
           PY
           stage="$RUNNER_TEMP/floorp-notarized-stage"
           mkdir -p "$stage"
-          cp "$native/floorp-macOS-universal.dmg" "$mar" "$out/meta.json" "$stage/"
+          cp "$native/nord-macOS-universal.dmg" "$mar" "$out/meta.json" "$stage/"
 
       - name: Upload notarized macOS stage
         id: upload-notarized-stage
         uses: actions/upload-artifact@v4
         with:
-          name: floorp-macos-notarized-stage
+          name: nord-macos-notarized-stage
           path: ${{ runner.temp }}/floorp-notarized-stage/*
           compression-level: 0
           if-no-files-found: error
@@ -2903,7 +2905,7 @@ jobs:
       installer_artifact_id: ${{ steps.upload-final-installer.outputs.artifact-id }}
       installer_artifact_digest: >-
         ${{ format('sha256:{0}', steps.upload-final-installer.outputs.artifact-digest) }}
-      mar_artifact_name: floorp-mac-universal-mar-full
+      mar_artifact_name: nord-mac-universal-mar-full
       mar_artifact_id: ${{ steps.upload-final-mar.outputs.artifact-id }}
       mar_artifact_digest: >-
         ${{ format('sha256:{0}', steps.upload-final-mar.outputs.artifact-digest) }}
@@ -2921,9 +2923,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          dmg="$RUNNER_TEMP/notarized-stage/floorp-macOS-universal.dmg"
+          dmg="$RUNNER_TEMP/notarized-stage/nord-macOS-universal.dmg"
           test -s "$dmg"
-          test -s "$RUNNER_TEMP/notarized-stage/floorp-mac-universal-full.mar"
+          test -s "$RUNNER_TEMP/notarized-stage/nord-mac-universal-full.mar"
           test -s "$RUNNER_TEMP/notarized-stage/meta.json"
           xcrun stapler validate "$dmg"
           codesign --verify --verbose=2 "$dmg"
@@ -2936,7 +2938,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: noraneko-mac-universal-installer
-          path: ${{ runner.temp }}/notarized-stage/floorp-macOS-universal.dmg
+          path: ${{ runner.temp }}/notarized-stage/nord-macOS-universal.dmg
           compression-level: 0
           if-no-files-found: error
 
@@ -2944,8 +2946,8 @@ jobs:
         id: upload-final-mar
         uses: actions/upload-artifact@v4
         with:
-          name: floorp-mac-universal-mar-full
+          name: nord-mac-universal-mar-full
           path: |
-            ${{ runner.temp }}/notarized-stage/floorp-mac-universal-full.mar
+            ${{ runner.temp }}/notarized-stage/nord-mac-universal-full.mar
             ${{ runner.temp }}/notarized-stage/meta.json
           if-no-files-found: error

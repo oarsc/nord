@@ -482,7 +482,7 @@ export class NRWebContentModifierChild extends JSWindowActorChild {
           targetElement.removeChild(targetElement.firstChild);
         }
 
-        targetElement.textContent = "Floorp 12 is coming";
+        targetElement.textContent = "Nord 12 is coming";
 
         targetElement.style.color = "#0078D4";
         targetElement.style.fontSize = "42px";

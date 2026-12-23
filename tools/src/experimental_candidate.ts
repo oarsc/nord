@@ -11,7 +11,7 @@ export const PREVIEW_RUNTIME = "Floorp-Projects/Floorp-Runtime";
 export const PREVIEW_WORKFLOW = ".github/workflows/validate-runtime-source.yml";
 export const PREVIEW_RUNTIME_ARTIFACT = "floorp-linux-x86_64-moz-artifact";
 export const PREVIEW_OBSERVATION = "runtime-product-observation-linux-x86_64";
-export const PREVIEW_PACKAGE = "floorp-starlight-linux-x86_64-private.tar.xz";
+export const PREVIEW_PACKAGE = "nord-starlight-linux-x86_64-private.tar.xz";
 
 const PREVIEW_TARGET = "Linux/x86_64";
 const PIN_SCHEMA = "experimental-v2-validation";
@@ -349,7 +349,7 @@ export async function stagePreviewOutput(
   await requireAbsent();
   const temp = await Deno.makeTempDir({
     dir: path.dirname(output),
-    prefix: ".floorp-preview-",
+    prefix: ".nord-preview-",
   });
   try {
     await write(temp);

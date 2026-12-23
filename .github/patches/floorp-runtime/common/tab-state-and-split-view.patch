@@ -34,11 +34,11 @@ index e41d07a03d5..1a06b53b97e 100644
 +        !isPrivateContainerPlaceholder &&
 +        !floorpWorkspaceId &&
 +        !tabData.hidden &&
-+        Services.prefs.getBoolPref("floorp.workspaces.enabled", true)
++        Services.prefs.getBoolPref("nord.workspaces.enabled", true)
 +      ) {
 +        try {
 +          floorpWorkspaceId = JSON.parse(
-+            Services.prefs.getStringPref("floorp.workspaces.v4.store", "{}")
++            Services.prefs.getStringPref("nord.workspaces.v4.store", "{}")
 +          ).defaultID;
 +        } catch {
 +          console.warn("Floorp: failed to parse the workspace store");

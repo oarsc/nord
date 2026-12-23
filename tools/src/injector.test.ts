@@ -3,6 +3,7 @@
 import { assertEquals, assertStringIncludes } from "@std/assert";
 import {
   buildXhtmlInjectionArgs,
+  createManifest,
   type XhtmlInjectionOptions,
 } from "./injector.ts";
 
@@ -87,8 +88,9 @@ Deno.test("feles-build and dev-tool use the explicit CSP option matrix", async (
   );
   assertStringIncludes(
     afterMachBody,
-    'isCI: Deno.env.get("CI") === "true"',
+    'resolveMachArtifactDistDir() !== undefined',
   );
+  assertStringIncludes(afterMachBody, 'Injector.run("stage")');
   assertStringIncludes(afterMachBody, "allowBrowserHttpLoader: false");
 
   const rebuildStart = devTool.indexOf("async function cmdRebuild");
@@ -96,4 +98,18 @@ Deno.test("feles-build and dev-tool use the explicit CSP option matrix", async (
   const rebuildBody = devTool.slice(rebuildStart, rebuildEnd);
   assertStringIncludes(rebuildBody, "devPages: true");
   assertStringIncludes(rebuildBody, "allowBrowserHttpLoader: true");
+});
+
+Deno.test("development manifests keep packaged product names over language packs", async () => {
+  const dir = await Deno.makeTempDir();
+  try {
+    createManifest("dev", dir);
+    const manifest = await Deno.readTextFile(`${dir}/noraneko.manifest`);
+    assertStringIncludes(
+      manifest,
+      "override chrome://branding/locale/brand.properties resource:///chrome/en-US/locale/branding/brand.properties",
+    );
+  } finally {
+    await Deno.remove(dir, { recursive: true });
+  }
 });

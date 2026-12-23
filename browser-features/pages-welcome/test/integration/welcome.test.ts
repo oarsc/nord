@@ -21,7 +21,7 @@ import {
 } from "../../../../libs/ui/test/page-fixture.ts";
 import { state } from "./bridge.ts";
 const THEME = "layout.css.prefers-color-scheme.content-override";
-const MODE = "floorp.releaseNotes.mode";
+const MODE = "nord.releaseNotes.mode";
 async function step(path: string, selector: string) {
   await input("nav select", path);
   await until(
@@ -39,7 +39,7 @@ async function finishStep() {
       const actions = [...document.querySelectorAll<HTMLButtonElement>(
         "#welcome-content button",
       )];
-      return ["Set as Default Browser", "Start using Floorp"].every((label) =>
+      return ["Set as Default Browser", "Start using Nord"].every((label) =>
         actions.some((action) => action.textContent?.trim() === label)
       );
     },
@@ -67,7 +67,7 @@ export async function runPageTests() {
         "Brand images missing",
       );
       for (
-        const [font, sample] of [["Inter", "Floorp"], ["Noto Sans JP", "設定"]]
+        const [font, sample] of [["Inter", "Nord"], ["Noto Sans JP", "設定"]]
       ) {
         const loaded = await document.fonts.load(`16px "${font}"`, sample);
         assert(
@@ -76,7 +76,7 @@ export async function runPageTests() {
         );
       }
       assertEquals(
-        prefs.get("floorp.browser.welcome.page.shown"),
+        prefs.get("nord.browser.welcome.page.shown"),
         true,
         "Shown marker",
       );
@@ -299,7 +299,7 @@ export async function runPageTests() {
       await finishStep();
       faults.write = MODE;
       try {
-        await button("Start using Floorp");
+        await button("Start using Nord");
         await until(
           () => document.querySelector("[role=alert]"),
           "Completion failure missing",
@@ -311,14 +311,14 @@ export async function runPageTests() {
       } finally {
         faults.write = "";
       }
-      await button("Start using Floorp");
+      await button("Start using Nord");
       await until(
         () => calls.some((call) => call.method === "close"),
         "Completion did not close",
       );
       assertEquals(prefs.get(MODE), "support", "Support choice applied");
       assertEquals(
-        prefs.get("floorp.releaseNotes.choiceConfirmed"),
+        prefs.get("nord.releaseNotes.choiceConfirmed"),
         true,
         "Choice confirmed",
       );

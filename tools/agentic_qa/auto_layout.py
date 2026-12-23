@@ -25,11 +25,11 @@ def _prefs(key):
     data = [[i, dict(name=name, userContextId=0, icon=None)] for i, name in zip(ids, "AB")]
     vertical = key == "workspaces.restored-sidebar-workspaces"
     prefs.update({
-        "floorp.workspaces.enabled": True,
-        "floorp.workspaces.v4.store": json.dumps(dict(order=ids, defaultID=ids[0], data=data)),
-        "floorp.workspaces.v4.config": json.dumps(dict(manageOnBms=vertical, closePopupAfterClick=True,
+        "nord.workspaces.enabled": True,
+        "nord.workspaces.v4.store": json.dumps(dict(order=ids, defaultID=ids[0], data=data)),
+        "nord.workspaces.v4.config": json.dumps(dict(manageOnBms=vertical, closePopupAfterClick=True,
                                                      showWorkspaceNameOnToolbar=True, exitOnLastTabClose=False)),
-        "floorp.panelSidebar.enabled": True, "sidebar.verticalTabs": vertical,
+        "nord.panelSidebar.enabled": True, "sidebar.verticalTabs": vertical,
         "privacy.userContext.enabled": True, "privacy.userContext.ui.enabled": True,
     })
     if key == "workspaces.archive-history" and platform.system() == "Windows":
@@ -565,7 +565,7 @@ def _inspect_panes(ui):
 def _layout(ui):
     ctx, client = ui.ctx, ui.client
     _, wait, click, open_page = controls(client)
-    _require(ui.js("return !Services.prefs.getBoolPref('floorp.workspaces.enabled')"), "workspaces-enabled")
+    _require(ui.js("return !Services.prefs.getBoolPref('nord.workspaces.enabled')"), "workspaces-enabled")
     browser._bind_start_tab(client)
     try:
         open_page("backup")

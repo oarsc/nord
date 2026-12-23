@@ -9,7 +9,7 @@ export const OFFSCREEN_POLYFILL_SOURCE = `
   // Generated from OffscreenPolyfill.sys.mts
 
   const OFFSCREEN_LOAD_TIMEOUT_MS = 10000;
-  const DEBUG_PREF_KEY = "extensions.floorp.debug";
+  const DEBUG_PREF_KEY = "extensions.nord.debug";
 
   class OffscreenPolyfillImpl {
     constructor(options) {

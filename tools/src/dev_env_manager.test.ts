@@ -18,7 +18,7 @@ const BASELINE_CSP_PREF =
 
 Deno.test("generated profiles do not persist a remote notification override", async () => {
   const userJs = await generateUserJs(true);
-  assertEquals(userJs.includes("floorp.notifications.enabled"), false);
+  assertEquals(userJs.includes("nord.notifications.enabled"), false);
 });
 
 Deno.test("feles-build test launches disable remote notifications only in the child environment", async () => {
@@ -113,7 +113,7 @@ Deno.test(
     // the dev-only OS-Server port pref (KAN-135) is present even at offset 0
     assertStringIncludes(
       await generateUserJs(true),
-      'user_pref("floorp.os.server.port", 5175);',
+      'user_pref("nord.os.server.port", 5175);',
     );
   },
 );
@@ -132,8 +132,8 @@ Deno.test(
           'user_pref("browser.startup.homepage", "https://example.com");',
           'user_pref("marionette.port", 5280);',
           'user_pref("nora.dev.port_offset", 100);',
-          'user_pref("floorp.os.server.port", 5275);',
-          'user_pref("floorp.notifications.enabled", false);',
+          'user_pref("nord.os.server.port", 5275);',
+          'user_pref("nord.notifications.enabled", false);',
         ].join("\n"),
       );
 
@@ -144,7 +144,7 @@ Deno.test(
       assertEquals(/floorp\.os\.server\.port/.test(prefs), false);
       assertStringIncludes(
         prefs,
-        'user_pref("floorp.notifications.enabled", false);',
+        'user_pref("nord.notifications.enabled", false);',
       );
       assertStringIncludes(
         prefs,
@@ -180,12 +180,12 @@ Deno.test(
     // offset 0 (and an omitted offset) bind the dev-only in-span port 5175
     assertStringIncludes(
       await generateUserJs(true),
-      'user_pref("floorp.os.server.port", 5175);',
+      'user_pref("nord.os.server.port", 5175);',
     );
     // nonzero offsets shift it inside the same dev span
     assertStringIncludes(
       await generateUserJs(true, 100),
-      'user_pref("floorp.os.server.port", 5275);',
+      'user_pref("nord.os.server.port", 5275);',
     );
     // the default and ladder offsets stay away from the packaged production
     // default 58261

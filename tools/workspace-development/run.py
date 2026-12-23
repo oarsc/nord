@@ -70,13 +70,13 @@ def main():
         raise ValueError('Source/test revision differs from original controller')
     lock = json.loads((ROOT / 'floorp-runtime.lock.json').read_text())
     receipt = {'schema': 'qa3-workspace-development-v1', 'status': 'FAIL_DEVELOPMENT_ONLY', 'scope': 'ORDINARY_DEVELOPMENT_E2E', 'floorpHead': head, 'run': int(os.environ['GITHUB_RUN_ID']), 'attempt': 1, 'runtimeSource': lock['source']['commit'], 'runtimeLockSha256': digest(ROOT / 'floorp-runtime.lock.json'), 'testSha256': digest(ROOT / TARGET), 'harnessSha256': digest(ROOT / 'browser-features/chrome/test/utils/test_harness.ts'), 'nativeProductQualification': 'UNVERIFIED', 'compileProfileQualification': 'UNVERIFIED', 'publicationAuthorized': False, 'originalError': None, 'cleanupError': None}
-    ini = configparser.ConfigParser(); ini.read(ROOT / '_dist/bin/floorp/application.ini')
+    ini = configparser.ConfigParser(); ini.read(ROOT / '_dist/bin/nord/application.ini')
     artifact = next(x for x in lock['artifacts'] if x['platform']=='linux' and x['architecture']=='x86_64')
     receipt['runtimeArtifact'] = artifact['asset']
     if ini['App']['BuildID'] != artifact['buildId']:
         raise ValueError('Locked Runtime BuildID differs')
     receipt['runtimeBuildID'] = ini['App']['BuildID']
-    receipt['binaryRelativePath'] = '_dist/bin/floorp/floorp-bin'
+    receipt['binaryRelativePath'] = '_dist/bin/nord/nord-bin'
     receipt['binarySha256BeforeInjection'] = digest(ROOT / receipt['binaryRelativePath'])
     home = output / 'home'; home.mkdir(mode=0o700)
     env = {key: os.environ[key] for key in ['PATH', 'LANG', 'DENO_DIR', 'CI', 'GITHUB_ACTIONS'] if key in os.environ}

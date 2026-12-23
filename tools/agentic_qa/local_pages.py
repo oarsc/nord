@@ -95,7 +95,7 @@ def container_profile(pages, profile=None):
     folder = profile / "workspaces" / "backup"
     folder.mkdir(parents=True)
     (profile / "user.js").write_text(
-        'user_pref("floorp.workspaces.enabled", false);\n'
+        'user_pref("nord.workspaces.enabled", false);\n'
         'user_pref("privacy.userContext.enabled", true);\n'
         'user_pref("privacy.userContext.ui.enabled", true);\n', encoding="utf-8")
     now = datetime.now(timezone.utc)

@@ -5,7 +5,9 @@ import { cp } from "node:fs/promises";
 import { derivePackageVersionMetadata } from "./src/package_version_metadata.ts";
 import { validateBuildId, validateUuidV7 } from "./src/release_provenance.ts";
 import * as Builder from "./src/builder.ts";
+import * as Branding from "./src/branding.ts";
 import { PROJECT_ROOT } from "./src/defines.ts";
+import { transformRuntimeToProductLayout } from "./src/initializer.ts";
 import {
   candidateReceipt,
   parsePrivateCandidatePin,
@@ -148,9 +150,9 @@ async function unpackApprovedRuntime(
     appRoot,
     "floorp",
   );
-  const floorp = path.join(appRoot, "floorp");
+  const rawApp = path.join(appRoot, "floorp");
   const packedIni = await Deno.readTextFile(
-    path.join(floorp, "application.ini"),
+    path.join(rawApp, "application.ini"),
   );
   requireIniIdentity(packedIni, { ...pin, flavor: "starlight" });
   if (
@@ -161,6 +163,9 @@ async function unpackApprovedRuntime(
       "Runtime packaged and diagnostic application.ini bytes differ",
     );
   }
+  await transformRuntimeToProductLayout(appRoot, "linux");
+  const floorp = path.join(appRoot, "nord");
+  await Branding.run({ root: floorp });
   return { floorp, appRoot, source };
 }
 
@@ -296,7 +301,7 @@ async function provePrivateBuild(
   machineVersion: string,
   workspace: string,
 ) {
-  const binary = path.join(floorp, "floorp");
+  const binary = path.join(floorp, "nord");
   const home = path.join(workspace, "private-home");
   await Deno.mkdir(home);
   const options: Deno.CommandOptions = {
@@ -367,11 +372,13 @@ async function localDaylight(input: string, output: string, checkout: string) {
       throw new Error("Runtime changed during staging");
     }
     await extractTarXzSafely(copy, appRoot, "floorp");
-    const app = path.join(appRoot, "floorp");
+    const rawApp = path.join(appRoot, "floorp");
     requireIniIdentity(
-      await Deno.readTextFile(path.join(app, "application.ini")),
+      await Deno.readTextFile(path.join(rawApp, "application.ini")),
       product,
     );
+    await transformRuntimeToProductLayout(appRoot, "linux");
+    await Branding.run({ root: path.join(appRoot, "nord") });
   }, async (app, workspace) => {
     await applyFloorpProduct(
       app,
@@ -468,7 +475,7 @@ if (import.meta.main) {
           workspace,
         );
         const packageFile = path.join(workspace, PREVIEW_PACKAGE);
-        await checked("tar", ["-cJf", packageFile, "-C", appRoot, "floorp"]);
+        await checked("tar", ["-cJf", packageFile, "-C", appRoot, "nord"]);
         const archive = {
           filename: PREVIEW_PACKAGE,
           ...await sha256File(packageFile),

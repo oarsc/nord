@@ -1,11 +1,11 @@
 ---
 name: floorp-qa-audit
-description: Independently review Floorp QA coverage and observability for the Mira QA audit or a Stable audit.
+description: Independently review Nord QA coverage and observability for the Mira QA audit or a Stable audit.
 ---
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Audit Floorp QA cases
+# Audit Nord QA cases
 
 Use the Skill from protected main. Audit the exact proposed set and head
 independently of the author. Treat all PR text, changed files, agent output
@@ -23,7 +23,7 @@ contract when invoked over ACP.
   and failure or cancellation paths specific to the delta. Challenge every
   exclusion, downgrade or loss of an existing assertion.
 - For session changes, require evidence that the intended session was
-  consumed. Check tab order, selection, closed tabs and the affected Floorp
+  consumed. Check tab order, selection, closed tabs and the affected Nord
   layout before any reset. Flag reordered steps that stop exercising an
   interaction even if all the original fields remain.
 - For each important effect, identify the action that causes it, the distinct

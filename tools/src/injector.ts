@@ -8,7 +8,12 @@ import {
   runCommandChecked,
   safeRemove,
 } from "./utils.ts";
-import { BIN_DIR, PROD_BIN_DIR, PROJECT_ROOT } from "./defines.ts";
+import {
+  BIN_DIR,
+  PROD_BIN_DIR,
+  PROJECT_ROOT,
+  resolveMachArtifactDistDir,
+} from "./defines.ts";
 
 const logger = new Logger("injector");
 
@@ -46,13 +51,12 @@ export async function injectXhtmlFromTs(
   // In CI, the default PROJECT_ROOT is incorrect because scripts run from a subdir.
   // We must manually construct the correct path to the build artifacts.
   if (isCI) {
-    // The real project root in CI is one level above the script's calculated PROJECT_ROOT.
-    const ciProjectRoot = path.resolve(PROJECT_ROOT, "..");
-    const distDir = path.join(
-      ciProjectRoot,
-      "obj-artifact-build-output",
-      "dist",
-    );
+    const distDir = resolveMachArtifactDistDir() ??
+      path.join(
+        path.resolve(PROJECT_ROOT, ".."),
+        "obj-artifact-build-output",
+        "dist",
+      );
 
     const canonPlatform = Deno.env.get("CANON_PLATFORM");
     if (canonPlatform === "macOS-x86_64") {
@@ -114,6 +118,8 @@ export function createManifest(mode: string, dirPath: string) {
     "resource noraneko resource/ contentaccessible=yes",
     "content noraneko-pages-aboutdialog pages-aboutDialog/ contentaccessible=yes",
     "override chrome://browser/content/aboutDialog.xhtml chrome://noraneko-pages-aboutdialog/content/aboutDialog.html",
+    // Keep packaged product names when a Firefox language pack is active.
+    "override chrome://branding/locale/brand.properties resource:///chrome/en-US/locale/branding/brand.properties",
   ].join("\n");
 
   // if (dev) the pages should be served in vite dev server
@@ -142,7 +148,7 @@ export function createManifest(mode: string, dirPath: string) {
  * feles-build behavior.
  */
 export interface InjectorRunOptions {
-  /** Runtime binary root; defaults to `BIN_DIR` (`_dist/bin/floorp/...`). */
+  /** Runtime binary root; defaults to `BIN_DIR` (`_dist/bin/nord/...`). */
   binRootDir?: string;
   /** Project root used to resolve mount targets; defaults to `PROJECT_ROOT`. */
   projectRoot?: string;

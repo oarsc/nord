@@ -62,7 +62,7 @@ def product_version(debian_version):
 
 def candidate_version(data, expected_product_version):
     matches = [fields["Version"] for _, fields in paragraphs(data)
-               if fields.get("Package") == "floorp"
+               if fields.get("Package") == "nord"
                and product_version(fields.get("Version", "")) == expected_product_version]
     if len(matches) != 1:
         raise ValueError("Expected candidate must occur exactly once")
@@ -71,7 +71,7 @@ def candidate_version(data, expected_product_version):
 
 def latest_candidate(data):
     """Select a retained candidate using Debian ordering, never filename order."""
-    records = [fields for _, fields in paragraphs(data) if fields.get("Package") == "floorp"]
+    records = [fields for _, fields in paragraphs(data) if fields.get("Package") == "nord"]
     if not records:
         raise ValueError("No retained Floorp candidate")
     candidate = records[0]
@@ -92,11 +92,11 @@ def filter_index(data, withheld, expected_version=None, expected_sha256=None):
     removed = []
     floorp = []
     for paragraph, fields in paragraphs(data):
-        if fields.get("Package") == "floorp":
+        if fields.get("Package") == "nord":
             version = fields.get("Version", "")
             release_version = product_version(version)
             filename = fields.get("Filename", "").removeprefix("./")
-            if filename != f"floorp-{release_version}.deb":
+            if filename != f"nord-{release_version}.deb":
                 raise ValueError(f"Floorp DEB filename does not match its version: {filename!r}, Version={version!r}")
             if fields.get("Architecture") != "amd64":
                 raise ValueError("Unexpected Floorp architecture in amd64 index")
@@ -154,7 +154,7 @@ def verify_release(directory):
 def verify_apt_candidates(data, expected_version, installed_version):
     """Read the authenticated index with APT; simulation never installs anything."""
     expected_debian_version = candidate_version(data, expected_version)
-    with tempfile.TemporaryDirectory(prefix="floorp-apt-policy-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="nord-apt-policy-") as temporary:
         root = Path(temporary)
         lists = root.joinpath("lists")
         lists.mkdir()
@@ -177,17 +177,17 @@ def verify_apt_candidates(data, expected_version, installed_version):
             options.extend(["-o", f"{key}={value}"])
         for installed, expected in [(None, expected_debian_version), (installed_version, installed_version)]:
             status.write_text("" if installed is None else (
-                "Package: floorp\nStatus: install ok installed\nArchitecture: amd64\n"
+                "Package: nord\nStatus: install ok installed\nArchitecture: amd64\n"
                 f"Version: {installed}\nDescription: Installed Floorp retained by APT\n\n"
             ))
-            result = subprocess.run(["apt-cache", *options, "policy", "floorp"], check=True, text=True, capture_output=True)
+            result = subprocess.run(["apt-cache", *options, "policy", "nord"], check=True, text=True, capture_output=True)
             match = re.search(r"^\s*Candidate: (\S+)$", result.stdout, re.MULTILINE)
             if match is None or match[1] != expected:
                 raise ValueError(f"APT selected an unexpected candidate: {result.stdout}")
             print(result.stdout.strip())
             if installed is not None:
                 simulation = subprocess.run(["apt-get", *options, "--simulate", "upgrade"], check=True, text=True, capture_output=True)
-                if re.search(r"^Inst floorp\b", simulation.stdout, re.MULTILINE):
+                if re.search(r"^Inst nord\b", simulation.stdout, re.MULTILINE):
                     raise ValueError("APT upgrade simulation would replace installed Floorp")
                 print(simulation.stdout.strip())
 
@@ -226,7 +226,7 @@ def main():
             "beforeSHA256": hashlib.sha256(before).hexdigest(),
             "afterSHA256": hashlib.sha256(after).hexdigest(),
             "withheldDEBs": removed,
-            "retainedDEBs": [f["Filename"] for _, f in paragraphs(after) if f.get("Package") == "floorp"],
+            "retainedDEBs": [f["Filename"] for _, f in paragraphs(after) if f.get("Package") == "nord"],
             "expectedProductVersion": args.expected_version,
             "expectedCandidate": candidate_version(after, args.expected_version) if args.expected_version else None,
         }

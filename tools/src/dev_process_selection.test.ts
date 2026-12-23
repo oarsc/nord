@@ -54,21 +54,21 @@ Deno.test("stop selects only this checkout's tree, recorded orphans and exact br
     orphan,
     process(31, { ppid: 30 }),
     process(40, {
-      name: "floorp.exe",
-      commandLine: `floorp --profile "${profile}" --marionette`,
+      name: "nord.exe",
+      commandLine: `nord --profile "${profile}" --marionette`,
     }),
-    process(41, { ppid: 40, name: "floorp.exe" }),
+    process(41, { ppid: 40, name: "nord.exe" }),
     process(50, {
       commandLine: `deno run ${other}\\tools\\feles-build.ts dev`,
     }),
     process(51, { ppid: 50 }),
     process(60, {
-      name: "floorp.exe",
-      commandLine: `floorp --profile "${other}\\_dist\\profile\\test"`,
+      name: "nord.exe",
+      commandLine: `nord --profile "${other}\\_dist\\profile\\test"`,
     }),
     process(70, {
-      name: "floorp.exe",
-      commandLine: "floorp --profile C:\\Users\\user\\regular",
+      name: "nord.exe",
+      commandLine: "nord --profile C:\\Users\\user\\regular",
     }),
   ];
   assertEquals(
@@ -82,7 +82,7 @@ Deno.test("stop selects only this checkout's tree, recorded orphans and exact br
 
 Deno.test("stop accepts Windows case, separators, dot segments and trailing separator", () => {
   const browser = process(1, {
-    name: "FLOORP.EXE",
+    name: "NORD.EXE",
     commandLine:
       'floorp --profile="e:/DEV/Floorp One/_dist/profile/../profile/test/"',
   });
@@ -97,8 +97,8 @@ for (const suffix of ["-other", "\\child", " extra", '"suffix']) {
     assertEquals(
       selectDevProcesses([
         process(1, {
-          name: "floorp.exe",
-          commandLine: `floorp --profile ${value}`,
+          name: "nord.exe",
+          commandLine: `nord --profile ${value}`,
         }),
       ], scope()),
       [],
@@ -110,18 +110,18 @@ Deno.test("stop requires a real profile option and Floorp executable", () => {
   assertEquals(
     selectDevProcesses([
       process(1, {
-        name: "floorp.exe",
+        name: "nord.exe",
         commandLine:
-          `floorp --new-window "https://example.org/?q= --profile ${profile}"`,
+          `nord --new-window "https://example.org/?q= --profile ${profile}"`,
       }),
       process(2, { commandLine: `deno --profile "${profile}"` }),
       process(3, {
-        name: "floorp.exe",
-        commandLine: `floorp --other-profile "${profile}"`,
+        name: "nord.exe",
+        commandLine: `nord --other-profile "${profile}"`,
       }),
       process(4, {
-        name: "floorp.exe",
-        commandLine: "floorp --profile _dist/profile/test",
+        name: "nord.exe",
+        commandLine: "nord --profile _dist/profile/test",
       }),
     ], scope()),
     [],
@@ -195,12 +195,12 @@ Deno.test("--all explicitly restores machine-wide Windows recovery and descendan
     process(1, { commandLine: `deno run ${other}\\tools\\feles-build.ts dev` }),
     process(2, { ppid: 1 }),
     process(3, {
-      name: "floorp.exe",
-      commandLine: `floorp --profile "${other}\\_dist\\profile\\test"`,
+      name: "nord.exe",
+      commandLine: `nord --profile "${other}\\_dist\\profile\\test"`,
     }),
     process(4, {
-      name: "floorp.exe",
-      commandLine: "floorp --profile C:\\regular",
+      name: "nord.exe",
+      commandLine: "nord --profile C:\\regular",
     }),
   ];
   assertEquals(selectDevProcesses(processes, scope()), []);
@@ -230,7 +230,7 @@ for (const platform of ["linux", "darwin"] as const) {
       process(2, { ppid: 1 }),
       orphan,
       process(4, {
-        name: "floorp-bin",
+        name: "nord-bin",
         commandLine:
           'floorp --profile "/home/dev/Floorp One/_dist/profile/test"',
       }),
@@ -239,8 +239,8 @@ for (const platform of ["linux", "darwin"] as const) {
         commandLine: "deno /home/dev/other/tools/feles-build.ts",
       }),
       process(6, {
-        name: "floorp",
-        commandLine: "floorp --profile /home/dev/other/_dist/profile/test",
+        name: "nord",
+        commandLine: "nord --profile /home/dev/other/_dist/profile/test",
       }),
     ];
     const localScope = scope({
@@ -268,16 +268,16 @@ for (const platform of ["linux", "darwin"] as const) {
     });
     const processes = [
       process(1, {
-        name: "floorp",
-        commandLine: "floorp --profile=/dev/floorp/_dist/profile/test",
+        name: "nord",
+        commandLine: "nord --profile=/dev/floorp/_dist/profile/test",
       }),
       process(2, {
-        name: "floorp",
-        commandLine: "floorp --profile /dev/Floorp/_dist/profile/test",
+        name: "nord",
+        commandLine: "nord --profile /dev/Floorp/_dist/profile/test",
       }),
       process(3, {
-        name: "floorp",
-        commandLine: "floorp --profile /dev/floorp/_dist/profile/test-other",
+        name: "nord",
+        commandLine: "nord --profile /dev/floorp/_dist/profile/test-other",
       }),
     ];
     assertEquals(selectDevProcesses(processes, localScope), [1]);
@@ -287,8 +287,8 @@ for (const platform of ["linux", "darwin"] as const) {
 Deno.test("Linux argv preserves profile argument boundaries including spaces", () => {
   const profilePath = "/home/dev/Floorp One/_dist/profile/test";
   const browser = process(1, {
-    name: "floorp",
-    argv: ["floorp", "--profile", profilePath],
+    name: "nord",
+    argv: ["nord", "--profile", profilePath],
   });
   assertEquals(
     selectDevProcesses([browser], scope({ platform: "linux", profilePath })),
@@ -297,7 +297,7 @@ Deno.test("Linux argv preserves profile argument boundaries including spaces", (
   assertEquals(
     selectDevProcesses([{
       ...browser,
-      argv: ["floorp", "--url", `--profile ${profilePath}`],
+      argv: ["nord", "--url", `--profile ${profilePath}`],
     }], scope({ platform: "linux", profilePath })),
     [],
   );
@@ -306,15 +306,15 @@ Deno.test("Linux argv preserves profile argument boundaries including spaces", (
 Deno.test("macOS unquoted ps profile with spaces requires a complete argument", () => {
   const profilePath = "/Users/dev/Floorp One/_dist/profile/test";
   const browser = process(1, {
-    name: "floorp",
-    commandLine: `floorp --profile ${profilePath} --marionette`,
+    name: "nord",
+    commandLine: `nord --profile ${profilePath} --marionette`,
   });
   const localScope = scope({ platform: "darwin", profilePath });
   assertEquals(selectDevProcesses([browser], localScope), [1]);
   assertEquals(
     selectDevProcesses([{
       ...browser,
-      commandLine: `floorp --profile ${profilePath} other --marionette`,
+      commandLine: `nord --profile ${profilePath} other --marionette`,
     }], localScope),
     [],
   );
@@ -323,11 +323,11 @@ Deno.test("macOS unquoted ps profile with spaces requires a complete argument", 
 Deno.test("Windows argument parser handles quoted executable, empty args and escaped quotes", () => {
   assertEquals(
     splitDevCommandLine(
-      '"C:\\Program Files\\Floorp\\floorp.exe" "" --profile "E:\\Floorp One\\test"',
+      '"C:\\Program Files\\Nord\\nord.exe" "" --profile "E:\\Floorp One\\test"',
       "windows",
     ),
     [
-      "C:\\Program Files\\Floorp\\floorp.exe",
+      "C:\\Program Files\\Nord\\nord.exe",
       "",
       "--profile",
       "E:\\Floorp One\\test",

@@ -24,7 +24,7 @@ class WebApps(unittest.TestCase):
         self.assertEqual(set(CASE["modes"]), {"pr", "stable"})
         self.assertEqual(CASE["steps"], ["startup", "pwa-cancel"])
         self.assertEqual(CASE["fixture"], "fresh")
-        self.assertFalse(pwa.PREFS["floorp.browser.ssb.enabled"])
+        self.assertFalse(pwa.PREFS["nord.browser.ssb.enabled"])
         for steps in (["startup", "pwa-cancel", "tabs"], ["startup", "navigate", "pwa-cancel"]):
             expected = {key: True for step in steps for key in OPERATIONS[step]}
             with self.subTest(steps=steps), self.assertRaises(ValueError):
@@ -48,11 +48,11 @@ class WebApps(unittest.TestCase):
         pwa.write_edit_fixture(root)
         prefs = dict(json.loads("[" + line[len("user_pref("):-2] + "]")
                      for line in (root / "user.js").read_text().splitlines())
-        self.assertIs(prefs["floorp.browser.ssb.enabled"], True)
-        self.assertIs(pwa.PREFS["floorp.browser.ssb.enabled"], False)
-        self.assertEqual(prefs["floorp.experiments.participationPolicy"], "default")
-        self.assertEqual(json.loads(prefs["floorp.experiments.disabled"]), [])
-        assignment = json.loads(prefs["floorp.experiments.assignments.v1"])
+        self.assertIs(prefs["nord.browser.ssb.enabled"], True)
+        self.assertIs(pwa.PREFS["nord.browser.ssb.enabled"], False)
+        self.assertEqual(prefs["nord.experiments.participationPolicy"], "default")
+        self.assertEqual(json.loads(prefs["nord.experiments.disabled"]), [])
+        assignment = json.loads(prefs["nord.experiments.assignments.v1"])
         self.assertEqual(assignment["pwa_container_support"]["variantId"], "enabled")
         self.assertEqual((root / "ssb/ssb.json").read_text(), pwa.reset_fixture())
         with self.assertRaises(FileExistsError):
@@ -62,8 +62,8 @@ class WebApps(unittest.TestCase):
         root = Path(self.enterContext(tempfile.TemporaryDirectory())) / "qa-remove"
         pwa.write_edit_fixture(root, same_page=True)
         self.assertEqual((root / "ssb/ssb.json").read_bytes(), pwa.STORE)
-        self.assertIn('user_pref("floorp.browser.ssb.enabled", true)', (root / "user.js").read_text())
-        self.assertFalse(pwa.PREFS["floorp.browser.ssb.enabled"])
+        self.assertIn('user_pref("nord.browser.ssb.enabled", true)', (root / "user.js").read_text())
+        self.assertFalse(pwa.PREFS["nord.browser.ssb.enabled"])
         with self.assertRaises(FileExistsError):
             pwa.write_edit_fixture(root, same_page=True)
         item = TRACKED["pwa.confirm-removal"]

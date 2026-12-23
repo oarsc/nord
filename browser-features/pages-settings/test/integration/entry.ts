@@ -11,9 +11,9 @@ import { setupManagement } from "./management-bridge.ts";
 import { runManagementTests } from "./management.test.ts";
 
 installBridge();
-prefs.set("floorp.os.hidden", false);
+prefs.set("nord.os.hidden", false);
 prefs.set(
-  "floorp.design.configs",
+  "nord.design.configs",
   JSON.stringify({
     globalConfigs: { userInterface: "lepton", faviconColor: false },
     tabbar: {
@@ -50,8 +50,8 @@ prefs.set(
 );
 for (
   const [key, value] of Object.entries({
-    "floorp.panelSidebar.enabled": true,
-    "floorp.panelSidebar.config": JSON.stringify({
+    "nord.panelSidebar.enabled": true,
+    "nord.panelSidebar.config": JSON.stringify({
       autoUnload: true,
       position_start: false,
       globalWidth: 400,
@@ -59,20 +59,20 @@ for (
       webExtensionRunningEnabled: false,
       futureKey: "keep",
     }),
-    "floorp.panelSidebar.data": '{"data":[]}',
-    "floorp.workspaces.enabled": true,
-    "floorp.workspaces.v4.config": JSON.stringify({
+    "nord.panelSidebar.data": '{"data":[]}',
+    "nord.workspaces.enabled": true,
+    "nord.workspaces.v4.config": JSON.stringify({
       manageOnBms: false,
       showWorkspaceNameOnToolbar: false,
       closePopupAfterClick: true,
       exitOnLastTabClose: false,
       futureKey: "keep",
     }),
-    "floorp.browser.ssb.enabled": true,
-    "floorp.browser.ssb.config": '{"showToolbar":false,"futureKey":"keep"}',
-    "floorp.mousegesture.enabled": true,
-    "floorp.keyboardshortcut.enabled": true,
-    "floorp.memory.idleReclaim": JSON.stringify({
+    "nord.browser.ssb.enabled": true,
+    "nord.browser.ssb.config": '{"showToolbar":false,"futureKey":"keep"}',
+    "nord.mousegesture.enabled": true,
+    "nord.keyboardshortcut.enabled": true,
+    "nord.memory.idleReclaim": JSON.stringify({
       enabled: true,
       idleThresholdSec: 60,
       minIntervalSec: 300,

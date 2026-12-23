@@ -162,7 +162,7 @@ export class NRWebScraperChild extends JSWindowActorChild {
    * Handles incoming messages from the parent process
    */
   receiveMessage(message: { name: string; data?: NRWebScraperMessageData }) {
-    if (!Services.prefs.getBoolPref("floorp.os.perf.log", false)) {
+    if (!Services.prefs.getBoolPref("nord.os.perf.log", false)) {
       return this._dispatch(message);
     }
     const _t0 = Date.now();

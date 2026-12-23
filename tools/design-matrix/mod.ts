@@ -6,7 +6,7 @@
  * theme, compared against a baseline run. Use it before and after a Runtime
  * (Gecko) bump. See README.md next to this file.
  *
- *   deno task design-matrix run --exe <floorp.exe> --out <dir> [--baseline <dir>]
+ *   deno task design-matrix run --exe <nord.exe> --out <dir> [--baseline <dir>]
  *   deno task design-matrix compare --baseline <dir> --current <dir> [--report <dir>]
  */
 

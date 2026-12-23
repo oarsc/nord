@@ -1,4 +1,4 @@
-# Floorp Browser
+# Nord Browser
 
 A browser built for keeping the Open, Private and Sustainable Web alive. Based on Mozilla Firefox.
 
@@ -31,7 +31,7 @@ A browser built for keeping the Open, Private and Sustainable Web alive. Based o
     <img src="https://avatars.githubusercontent.com/u/94953125?s=200&v=4" alt="Logo" width="150" height="150">
   </a>
 
-  <h3 align="center">Floorp Browser </h3>
+  <h3 align="center">Nord Browser </h3>
 
   <p align="center">
     A browser built for keeping the Open, Private and Sustainable Web alive. Based on Mozilla Firefox.
@@ -51,7 +51,7 @@ A browser built for keeping the Open, Private and Sustainable Web alive. Based o
 
 ## 📄 Sponsorship
 
-Floorp Browser is a free and open-source project. If you like Floorp Browser, please consider sponsoring us. Your sponsorship will help us to continue development and pay for the server costs. You may advertise if you continuously sponsor a minimum of $100 per month.
+Nord Browser is a free and open-source project. If you like Nord Browser, please consider sponsoring us. Your sponsorship will help us to continue development and pay for the server costs. You may advertise if you continuously sponsor a minimum of $100 per month.
 
 - [GitHub Sponsors](https://github.com/sponsors/Ryosuke-Asano)
 
@@ -78,14 +78,14 @@ Floorp Browser is a free and open-source project. If you like Floorp Browser, pl
   <img src="docs/assets/sponsors/ishosting-dark.svg" alt="is*hosting" width="200" height="41">
 </picture>
 
-[is\*hosting](https://ishosting.com/en) supports Floorp’s development, builds,
+[is\*hosting](https://ishosting.com/en) supports Nord’s development, builds,
 and testing through its Hosting for Good program.
 
 ## ⚡ Get Started
 
 ### 💻 Supported Operating Systems & Requirements
 
-Floorp Browser is available for Windows, macOS, and Linux. You can install it by running the installer or by extracting the archive.
+Nord Browser is available for Windows, macOS, and Linux. You can install it by running the installer or by extracting the archive.
 
 #### Windows
 
@@ -93,7 +93,7 @@ Floorp Browser is available for Windows, macOS, and Linux. You can install it by
 
 - x86_64 CPU architecture. AArch64 is not supported.
 
-- Floorp provides a `.exe` installer, `winget`, and `Scoop` installation options.
+- Nord provides a `.exe` installer, `winget`, and `Scoop` installation options.
 
 Winget install command:
 
@@ -112,13 +112,13 @@ scoop install extras/floorp
 
 Scoop repository provided by [@SegoCode](https://github.com/SegoCode)
 
-**Floorp has obtained a Certum Open Source Code Signing Certificate. The official Floorp installer is signed by "Open Source Developer, Ryosuke Asano".**
+**Nord has obtained a Certum Open Source Code Signing Certificate. The official Nord installer is signed by "Open Source Developer, Ryosuke Asano".**
 
 #### macOS
 
 - macOS 10.15 or later.
 
-- x86_64 CPU & ARM64 CPU architecture. Floorp provides a Universal build for both architectures.
+- x86_64 CPU & ARM64 CPU architecture. Nord provides a Universal build for both architectures.
 
 Homebrew install command:
 
@@ -126,7 +126,7 @@ Homebrew install command:
 brew install --cask floorp
 ```
 
-**After version 11.0.0, Floorp has obtained Apple Notarization & Certification. This means that you can install Floorp without any warning messages. Additionally, Floorp now includes an auto-update system.**
+**After version 11.0.0, Nord has obtained Apple Notarization & Certification. This means that you can install Nord without any warning messages. Additionally, Nord now includes an auto-update system.**
 
 #### Linux
 
@@ -134,7 +134,7 @@ brew install --cask floorp
 
 - x86_64 & AArch64 CPU architecture.
 
-- Floorp Browser Requirements: [Firefox system requirements](https://www.mozilla.org/firefox/system-requirements/)
+- Nord Browser Requirements: [Firefox system requirements](https://www.mozilla.org/firefox/system-requirements/)
 
 Supported package managers:
 
@@ -147,41 +147,39 @@ Supported package managers:
 
 ### 📥 Download & 📦 Install
 
-You can download the latest version of Floorp Browser from the official website: [Floorp.app](https://floorp.app/download) or from the [GitHub Releases](https://github.com/Floorp-Projects/Floorp/releases) page.
+You can download the latest version of Nord Browser from the official website: [Nord.app](https://floorp.app/download) or from the [GitHub Releases](https://github.com/Floorp-Projects/Floorp/releases) page.
 
 ---
 
 ## 📖 Documentation
 
-For more detailed information and guidance, check out our [Floorp Documentation Wiki](https://docs.floorp.app).
+For more detailed information and guidance, check out our [Nord Documentation Wiki](https://docs.floorp.app).
 
 ### 📝 License
 
 [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/)
 
-- Floorp's name is a registered trademark of Floorp's developer, and Floorp's logo is protected by copyright
+- Floorp's name is a registered trademark of Floorp's developer, and Floorp's logo is protected by copyright. Nord is an independent fork of Floorp Browser and is not affiliated with Floorp's developers.
 
-- Floorp Browser is based on Mozilla Firefox. Floorp Browser is not affiliated with Mozilla & Mozilla Firefox.
+- Nord Browser is based on Mozilla Firefox. Nord Browser is not affiliated with Mozilla & Mozilla Firefox.
 
-- Floorp uses Mozilla Firefox's source code and other open-source projects. See [Floorp License Notices](#-Floorp-License-Notices-)
+- Nord uses Mozilla Firefox's source code and other open-source projects. See [Nord License Notices](#-nord-license-notices-)
 
 ### 📧 Contact
 
-- [Official Floorp Twitter](https://twitter.com/Floorp_Browser)
+- [Official Nord Twitter](https://twitter.com/Floorp_Browser)
 
-- [Official Floorp Projects Discord](https://discord.floorp.app)
+- [Official Nord Discord](https://discord.floorp.app)
 
 ### 📜 Privacy Policy
 
-- [Floorp Privacy Policy](https://floorp.app/privacy)
+- [Nord Privacy Policy](https://floorp.app/privacy)
 
 ### 📜 About Forks
 
-- Floorp is independent of Mozilla Firefox. Floorp is not affiliated with Mozilla & Mozilla Firefox.
+- Nord is independent of Mozilla Firefox. Nord is not affiliated with Mozilla & Mozilla Firefox.
 
-- We are also unaffiliated with the browser that is forking Floorp and we are developing it on our own.
-
-- We are not affiliated with any organization other than Ablaze.
+- Nord is a fork of [Floorp Browser](https://github.com/Floorp-Projects/Floorp) and is not affiliated with its developers.
 
 ---
 
@@ -193,9 +191,9 @@ For localization contributions, see [Localization](.github/CONTRIBUTING.md#local
 
 ### 🧰 How to Start Development
 
-Floorp's dev workflow is orchestrated by `feles-build` (a Deno task).
+Nord's dev workflow is orchestrated by `feles-build` (a Deno task).
 
-To build and run Floorp, follow the [Building section of the documentation](https://docs.floorp.app/docs/building/).
+To build and run Nord, follow the [Building section of the documentation](https://docs.floorp.app/docs/building/).
 
 For architecture, tests, and feature-specific guides, see the [repository documentation](docs/README.md).
 
@@ -211,11 +209,11 @@ For architecture, tests, and feature-specific guides, see the [repository docume
 
 ---
 
-## 📄 Floorp License Notices 📄
+## 📄 Nord License Notices 📄
 
-Floorp utilizes various open-source projects. Below is a comprehensive list of the open-source projects used in Floorp.
+Nord utilizes various open-source projects. Below is a comprehensive list of the open-source projects used in Nord.
 
-Please note that while some of the software listed below is not included in Floorp itself, it is instead downloaded from the internet. Additionally, Floorp provides a list of recommended add-ons for users to install.
+Please note that while some of the software listed below is not included in Nord itself, it is instead downloaded from the internet. Additionally, Nord provides a list of recommended add-ons for users to install.
 
 ### 🦊 Mozilla Firefox
 

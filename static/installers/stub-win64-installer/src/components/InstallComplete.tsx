@@ -29,7 +29,7 @@ export default function InstallComplete(
                 } catch (e) {
                     const errorMessage = e as string;
                     console.error(
-                        "Failed to launch Floorp browser:",
+                        "Failed to launch Nord browser:",
                         errorMessage,
                     );
 
@@ -55,7 +55,7 @@ export default function InstallComplete(
     };
 
     const handleLegacyDownload = () => {
-        // Open Floorp.app legacy installer page
+        // Open Nord legacy installer page
         globalThis.open("https://floorp.app/download/", "_blank");
     };
 

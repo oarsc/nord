@@ -86,7 +86,7 @@ async function nativeLaunchRegression(
     return;
   }
 
-  const pref = "floorp.browser.nativeApp.appShim.enabled";
+  const pref = "nord.browser.nativeApp.appShim.enabled";
   const hadValue = Services.prefs.prefHasUserValue(pref);
   const oldValue = Services.prefs.getBoolPref(pref, false);
   const root = PathUtils.join(
