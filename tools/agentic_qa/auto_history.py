@@ -375,14 +375,14 @@ def _only_settings(client):
     client.context("chrome")
     _require(hub.startswith("about:hub") and hub.endswith("#/features/backup")
              and [t["url"] for t in _tabs(client)] == [hub]
-             and controls(client)[0]('!Services.prefs.getBoolPref("floorp.workspaces.enabled")'),
+             and controls(client)[0]('!Services.prefs.getBoolPref("nord.workspaces.enabled")'),
              "expected-settings-only")
     client.context("content")
     return hub
 
 
 def _upgrade(ctx):
-    ctx.prefs.update({"floorp.workspaces.enabled": True, "browser.startup.page": 3})
+    ctx.prefs.update({"nord.workspaces.enabled": True, "browser.startup.page": 3})
     ids = _prepare(ctx)
     with ctx.launch() as client:
         client.context("chrome")
@@ -392,9 +392,9 @@ def _upgrade(ctx):
         client.context("chrome")
         client.script("""
             Services.prefs.setIntPref('browser.startup.page', 1);
-            Services.prefs.setBoolPref('floorp.workspaces.enabled', false);
+            Services.prefs.setBoolPref('nord.workspaces.enabled', false);
         """)
-    ctx.prefs.update({"floorp.workspaces.enabled": False, "browser.startup.page": 1})
+    ctx.prefs.update({"nord.workspaces.enabled": False, "browser.startup.page": 1})
     with ctx.launch() as client:
         client.context("chrome")
         browser._bind_settings_tab(client)

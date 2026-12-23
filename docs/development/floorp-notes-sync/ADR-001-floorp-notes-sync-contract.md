@@ -1,4 +1,4 @@
-# ADR-001: Floorp Notes cross-client sync contract
+# ADR-001: Nord Notes cross-client sync contract
 
 - Status: amended — production authority approved; G6 signatures pending
 - Date: 2026-08-08
@@ -7,7 +7,7 @@
 
 ## Context
 
-Floorp Notes exist on Desktop (Firefox-style `floorp.browser.note.memos`
+Nord Notes exist on Desktop (Firefox-style `nord.browser.note.memos`
 preference) and iOS (local-only archive). Both clients must eventually share the
 same Notes data through the FxA/Application Services `sync15` preference sync
 path without ever silently losing user content. The iOS implementation already
@@ -42,7 +42,7 @@ selection.
    `revocations.json` is the append-only revocation registry.
 6. **Production enablement authority**: on 2026-08-09 the product owner
    explicitly authorized the production FxA/Sync path and mobile Notes Sync
-   enablement because Floorp iOS is not yet publicly distributed and Floorp has
+   enablement because Nord iOS is not yet publicly distributed and Nord has
    no separate staging environment. The authorization does not bypass G1-G6,
    secret handling, runtime rollback, or the requirement that transport stays
    inside Application Services `sync15`.

@@ -174,7 +174,7 @@ Deno.test("same-base remote snapshot respins are patch updates", async () => {
 Deno.test("Daylight reports the base update type when the sequence resets", async () => {
   await withChecker(async (checker, constants, prefs, remote) => {
     const previousVersion = "12.21.5-daylight.65535";
-    prefs.set("floorp.startup.oldVersion2", previousVersion);
+    prefs.set("nord.startup.oldVersion2", previousVersion);
     for (
       const [version, type] of [
         ["13.0.0-daylight.1", "major"],
@@ -285,7 +285,7 @@ Deno.test("version2 checker preserves Stable version change classification", asy
 
 Deno.test("startup classifies same-base snapshots as patch updates", async () => {
   await withChecker((checker, constants, prefs) => {
-    prefs.set("floorp.startup.oldVersion2", "0.1.0-starlight.9");
+    prefs.set("nord.startup.oldVersion2", "0.1.0-starlight.9");
     constants.version2 = "0.1.0-starlight.10";
     assert.deepEqual(checker.checkIfUpdatedOnStartup(), {
       isFirstRun: false,
@@ -294,7 +294,7 @@ Deno.test("startup classifies same-base snapshots as patch updates", async () =>
       oldVersion: "0.1.0-starlight.9",
       newVersion: "0.1.0-starlight.10",
     });
-    prefs.set("floorp.startup.oldVersion2", "12.21.5-daylight.9");
+    prefs.set("nord.startup.oldVersion2", "12.21.5-daylight.9");
     assert.equal(checker.checkIfUpdatedOnStartup().isUpdated, false);
   });
 });
@@ -309,7 +309,7 @@ Deno.test("startup preserves legacy pref migration and first-run behavior", asyn
       oldVersion: null,
       newVersion: "12.21.5",
     });
-    prefs.set("floorp.startup.oldVersion", "12.21.4 (Gecko 162.0)");
+    prefs.set("nord.startup.oldVersion", "12.21.4 (Gecko 162.0)");
     assert.deepEqual(checker.checkIfUpdatedOnStartup(), {
       isFirstRun: false,
       isUpdated: true,
@@ -317,7 +317,7 @@ Deno.test("startup preserves legacy pref migration and first-run behavior", asyn
       oldVersion: null,
       newVersion: "12.21.5",
     });
-    prefs.set("floorp.startup.oldVersion2", "12.21.5");
+    prefs.set("nord.startup.oldVersion2", "12.21.5");
     assert.equal(checker.checkIfUpdatedOnStartup().isUpdated, false);
   });
 });
@@ -325,8 +325,8 @@ Deno.test("startup preserves legacy pref migration and first-run behavior", asyn
 Deno.test("malformed saved machine version does not trigger legacy migration", async () => {
   await withChecker((checker, constants, prefs) => {
     constants.version2 = "12.21.5";
-    prefs.set("floorp.startup.oldVersion", "12.21.4 (Gecko 162.0)");
-    prefs.set("floorp.startup.oldVersion2", "12.21.4-extra");
+    prefs.set("nord.startup.oldVersion", "12.21.4 (Gecko 162.0)");
+    prefs.set("nord.startup.oldVersion2", "12.21.4-extra");
     assert.deepEqual(checker.checkIfUpdatedOnStartup(), {
       isFirstRun: false,
       isUpdated: false,

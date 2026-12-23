@@ -4,13 +4,13 @@ This RFC records the November 2026 proposal and its evidence. For the current
 workflow and supported validation process, see the
 [Firefox product cohort](firefox-product-cohort.md).
 
-Source baseline: Floorp `7b89a91d51534eeec9d591740f808dd49bb6133b`.
+Source baseline: Nord `7b89a91d51534eeec9d591740f808dd49bb6133b`.
 Evidence snapshot: 2026-11-19, evening JST. Counts below describe selected cases,
 not complete upstream directories or whole-product qualification.
 
 ## Goal and constraints
 
-Run original Firefox tabs and session tests against the exact Floorp product
+Run original Firefox tabs and session tests against the exact Nord product
 under review, then require their qualified result on pull requests. Preserve
 upstream assertions, expectations, timeouts, harness and support semantics.
 Do not weaken CSP or other product security checks to obtain a passing result.
@@ -70,7 +70,7 @@ History5, under `browser/components/sessionstore/test/`:
 
 For this strict-validation scope, pin Runtime
 `6ffed8ad4dcfadeb85bb158c82395cefcc3e2c06` and bind the actual executable,
-Floorp assets, overlays, original manifests and complete support closure
+Nord assets, overlays, original manifests and complete support closure
 independently. The local measurements help select the cases; they do not
 authenticate a hosted execution, qualify ordinary DEV/STG or the compiled
 product, or show that a trusted hosted producer is ready.

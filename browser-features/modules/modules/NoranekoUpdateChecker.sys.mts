@@ -23,9 +23,9 @@ const { UpdateUtils } = ChromeUtils.importESModule(
 /** Launch-local dev port resolver. */
 const launchDevPort = launchDevPorts();
 
-const PREF_OLD_VERSION2 = "floorp.startup.oldVersion2";
+const PREF_OLD_VERSION2 = "nord.startup.oldVersion2";
 // Legacy preference from older Floorp versions (pre-version2 system)
-const PREF_OLD_VERSION_LEGACY = "floorp.startup.oldVersion";
+const PREF_OLD_VERSION_LEGACY = "nord.startup.oldVersion";
 
 export interface UpdateInfo {
   isFirstRun: boolean;

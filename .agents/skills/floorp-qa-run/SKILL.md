@@ -1,11 +1,11 @@
 ---
 name: floorp-qa-run
-description: Operate an audited Floorp case plan on isolated product runners and collect reproducible evidence for CI.
+description: Operate an audited Nord case plan on isolated product runners and collect reproducible evidence for CI.
 ---
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Run Floorp QA cases
+# Run Nord QA cases
 
 Work from the approved plan. Leave case creation, audit and the verdict to
 their respective roles. Use only the controller's output contract and

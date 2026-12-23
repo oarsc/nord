@@ -35,7 +35,7 @@ index f20c90621a73fed5cee4410ec4af6762d07448ba..74d3c7d42fcda1eb4e049f0c9958715e
 +      forcePrivate ||
 +      lazy.PrivateBrowsingUtils.permanentPrivateBrowsing ||
 +      (win && lazy.PrivateBrowsingUtils.isWindowPrivate(win)) ||
-+      !Services.prefs.getBoolPref("floorp.workspaces.enabled", true) ||
++      !Services.prefs.getBoolPref("nord.workspaces.enabled", true) ||
 +      Services.prefs.getBoolPref(
 +        "browser.link.force_default_user_context_id_for_external_opens",
 +        false
@@ -45,7 +45,7 @@ index f20c90621a73fed5cee4410ec4af6762d07448ba..74d3c7d42fcda1eb4e049f0c9958715e
 +    }
 +
 +    const containerSync = Services.prefs.getBoolPref(
-+      "floorp.workspaces.containerSync.enabled",
++      "nord.workspaces.containerSync.enabled",
 +      false
 +    );
 +    const canOpen = win?.workspacesFuncs?.canOpenWorkspaceTab;
@@ -70,7 +70,7 @@ index f20c90621a73fed5cee4410ec4af6762d07448ba..74d3c7d42fcda1eb4e049f0c9958715e
 +      userContextId = win.workspacesFuncs.getCurrentWorkspaceUserContextId();
 +    } else {
 +      const store = JSON.parse(
-+        Services.prefs.getStringPref("floorp.workspaces.v4.store", "{}")
++        Services.prefs.getStringPref("nord.workspaces.v4.store", "{}")
 +      );
 +      // data.ts persists its Map as [workspace UUID, workspace] pairs.
 +      if (
@@ -99,7 +99,7 @@ index f20c90621a73fed5cee4410ec4af6762d07448ba..74d3c7d42fcda1eb4e049f0c9958715e
 +  } catch {
 +    // A container-capable client must wait rather than choose a different jar
 +    // when its window/controller is still initializing or unavailable.
-+    return Services.prefs.getBoolPref("floorp.workspaces.containerSync.enabled", false)
++    return Services.prefs.getBoolPref("nord.workspaces.containerSync.enabled", false)
 +      ? null
 +      : 0;
 +  }

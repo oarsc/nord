@@ -59,7 +59,7 @@ export class CustomShortcutKey {
   private initCSKData() {
     try {
       const prefData = JSON.parse(
-        Services.prefs.getStringPref("floorp.browser.nora.csk.data", "{}"),
+        Services.prefs.getStringPref("nord.browser.nora.csk.data", "{}"),
       );
 
       // Migrate legacy action IDs

@@ -7,11 +7,11 @@
     "enlarge": "Enlarge the {{feature}} screenshot",
     "enlargeShort": "View larger",
     "closePreview": "Close preview",
-    "actualScreenshot": "An actual Floorp screenshot. Appearance varies with your version and settings."
+    "actualScreenshot": "An actual Nord screenshot. Appearance varies with your version and settings."
   },
   "setupV5": {
     "backupTitle": "Tab and workspace backup",
-    "backupDescription": "Floorp periodically saves your open tabs and workspaces so you can restore them later. It is on by default.",
+    "backupDescription": "Nord periodically saves your open tabs and workspaces so you can restore them later. It is on by default.",
     "backupEnable": "Back up tabs and workspaces automatically",
     "backupDetails": "Saved data includes tab URLs, titles, pinned state, containers and history, and is stored in your profile folder (workspaces/backup). Form entries and session storage are not saved. Backups older than the retention period are deleted automatically. You can change this at any time in Settings.",
     "backupOpenSettings": "Open backup settings",
@@ -19,52 +19,52 @@
     "supportLabels": {
       "disabled": "Do not open automatically",
       "blocking": "Open with my blocker settings",
-      "support": "Allow ads to support Floorp"
+      "support": "Allow ads to support Nord"
     },
-    "supportNotice": "This is a draft choice. It takes effect when you press “Start using Floorp” on the next page. Closing setup before then keeps your current settings.",
+    "supportNotice": "This is a draft choice. It takes effect when you press “Start using Nord” on the next page. Closing setup before then keeps your current settings.",
     "steps": [
       "Velkommen",
       "Language",
       "Features",
-      "Floorp Hub",
+      "Nord Hub",
       "Innstillingar",
       "Support",
       "Finish"
     ],
     "pages": [
       {
-        "title": "Welcome\nto Floorp.",
+        "title": "Welcome\nto Nord.",
         "description": "Make your browser work the way you do.",
         "hint": "This guide introduces the features and helps you choose your first settings."
       },
       {
         "title": "Start in the language\nyou know best.",
-        "description": "Check Floorp’s display language and change it if needed.",
+        "description": "Check Nord’s display language and change it if needed.",
         "hint": "Your chosen language takes effect immediately."
       },
       {
-        "title": "Explore what\nFloorp can do.",
+        "title": "Explore what\nNord can do.",
         "description": "Separate tasks, view pages side by side, and work faster. Explore the features that interest you.",
         "hint": "You can adjust these features in Settings later."
       },
       {
-        "title": "Your settings,\nin Floorp Hub.",
-        "description": "Adjust Floorp-specific features in one place.",
+        "title": "Your settings,\nin Nord Hub.",
+        "description": "Adjust Nord-specific features in one place.",
         "hint": "You can open it any time after setup."
       },
       {
         "title": "Make appearance\nand search your own.",
         "description": "Choose the theme and search engine you use every day.",
-        "hint": "You can change them later in Floorp Hub or Firefox Settings."
+        "hint": "You can change them later in Nord Hub or Firefox Settings."
       },
       {
-        "title": "Updates and\nsupporting Floorp.",
-        "description": "Advertising revenue supports Floorp’s development and operation. Choose how release notes open.",
+        "title": "Updates and\nsupporting Nord.",
+        "description": "Advertising revenue supports Nord’s development and operation. Choose how release notes open.",
         "hint": "You can change this later under Updates and experiments."
       },
       {
         "title": "You’re ready\nto browse.",
-        "description": "Review your choices and start using Floorp.",
+        "description": "Review your choices and start using Nord.",
         "hint": "You can still change your settings later."
       }
     ],
@@ -85,7 +85,7 @@
     ],
     "changeLater": "You can change these settings later.",
     "languageTitle": "Display language",
-    "languageLabel": "Floorp display language",
+    "languageLabel": "Nord display language",
     "languageHint": "Used for menus and settings.",
     "languageNotice": "Some add-ons may not support changing languages.",
     "languageCurrent": "Using {{language}}",
@@ -105,7 +105,7 @@
         "description": "Shortcuts to frequently used actions"
       }
     ],
-    "openHub": "Open Floorp Hub",
+    "openHub": "Open Nord Hub",
     "openPreferences": "Open Firefox Settings",
     "newTab": "Opens in a new tab.",
     "hubAddress": "You can also enter about:hub in the address bar.",
@@ -115,23 +115,23 @@
     "scopeTitle": "Scope when allowing advertising",
     "summaryTitle": "Review your settings",
     "change": "Change",
-    "defaultTitle": "Make Floorp your everyday browser",
-    "defaultHint": "Set links to open in Floorp.",
-    "getStarted": "Start using Floorp",
-    "finishNotice": "“Start using Floorp” confirms your release notes choice."
+    "defaultTitle": "Make Nord your everyday browser",
+    "defaultHint": "Set links to open in Nord.",
+    "getStarted": "Start using Nord",
+    "finishNotice": "“Start using Nord” confirms your release notes choice."
   },
   "releaseNotes": {
     "prompt": {
       "title": "A new choice.\nSupport what comes next.",
-      "description": "Advertising revenue supports Floorp development and operation. You can now choose how release notes open and how blockers work on the Floorp blog.",
+      "description": "Advertising revenue supports Nord development and operation. You can now choose how release notes open and how blockers work on the Nord blog.",
       "hint": "Your settings stay as they are until you save a selection. You can change it later in Updates & Experiments.",
       "choiceTitle": "Choose how release notes open",
-      "choiceDescription": "Choose automatic display after updates and how your blockers work on the Floorp blog.",
+      "choiceDescription": "Choose automatic display after updates and how your blockers work on the Nord blog.",
       "dismiss": "Not now"
     },
     "learnMore": "Read about our funding and this setting (Japanese)",
-    "title": "Release notes and supporting Floorp",
-    "description": "Advertising revenue supports Floorp development and operation. Choose how to open release notes after updates. You can change this later in Settings → Updates & Experiments.",
+    "title": "Release notes and supporting Nord",
+    "description": "Advertising revenue supports Nord development and operation. Choose how to open release notes after updates. You can change this later in Settings → Updates & Experiments.",
     "disabled": {
       "label": "Do not open automatically",
       "description": "Do not open release notes after updates. Keep your blocker settings when visiting the blog."
@@ -141,8 +141,8 @@
       "description": "Keep your extensions working as configured. This does not install or enable an ad blocker."
     },
     "support": {
-      "label": "Allow ads to support Floorp (recommended)",
-      "description": "Restrict uBlock Origin, AdGuard, Adblock Plus, AdBlock and Ghostery on the Floorp blog."
+      "label": "Allow ads to support Nord (recommended)",
+      "description": "Restrict uBlock Origin, AdGuard, Adblock Plus, AdBlock and Ghostery on the Nord blog."
     },
     "scope": "The restriction applies to all HTTPS pages on blog.floorp.app, including manually opened pages, and affects tracking protection and custom filters as well as ad blocking. Other extensions are not restricted by this setting. Ads may still be blocked by other protection tools. Reload open blog pages after changing the setting.",
     "currentSetting": "Current setting: {{mode}}",
@@ -154,14 +154,14 @@
     "error": "Could not load or save your selection. Please reopen this page and try again."
   },
   "navigation": {
-    "support": "Support Floorp",
+    "support": "Support Nord",
     "welcome": "Welcome",
     "language": "Language",
     "languageSupport": "Language Support",
     "features": "Features",
     "featureIntroduction": "Feature Introduction",
-    "hub": "Floorp Hub",
-    "hubIntro": "About Floorp Hub",
+    "hub": "Nord Hub",
+    "hubIntro": "About Nord Hub",
     "customize": "Customize",
     "initialSettings": "Initial Settings",
     "complete": "Complete",
@@ -169,25 +169,25 @@
     "next": "Next"
   },
   "hubPage": {
-    "title": "About Floorp Hub",
-    "subtitle": "A central place for Floorp-specific settings.",
-    "sectionTitle": "Floorp Hub",
-    "description": "Floorp Hub is a dedicated settings center for Floorp-specific options. You can open it by navigating to 'about:hub'. It can also be accessed from the left sidebar of Firefox's settings page at 'about:preferences'.",
+    "title": "About Nord Hub",
+    "subtitle": "A central place for Nord-specific settings.",
+    "sectionTitle": "Nord Hub",
+    "description": "Nord Hub is a dedicated settings center for Nord-specific options. You can open it by navigating to 'about:hub'. It can also be accessed from the left sidebar of Firefox's settings page at 'about:preferences'.",
     "openHub": "Open about:hub",
     "openPreferences": "Open Settings (about:preferences)",
-    "tip": "Tip: You can also access Floorp Hub from the Firefox settings sidebar.",
+    "tip": "Tip: You can also access Nord Hub from the Firefox settings sidebar.",
     "features": {
-      "dedicated": "Dedicated Floorp settings center",
+      "dedicated": "Dedicated Nord settings center",
       "accessible": "Accessible from about:hub or Firefox settings",
-      "centralized": "All Floorp-specific options in one place"
+      "centralized": "All Nord-specific options in one place"
     }
   },
   "customize": {
-    "title": "Customize Floorp",
-    "description": "Customize to your preferred settings. You can always change them later from the Floorp Hub or settings page.",
+    "title": "Customize Nord",
+    "description": "Customize to your preferred settings. You can always change them later from the Nord Hub or settings page.",
     "appearance": {
       "title": "Appearance Settings",
-      "description": "You can customize Floorp's appearance to your preference. Choose a light or dark theme, or have it automatically switch based on your system settings."
+      "description": "You can customize Nord's appearance to your preference. Choose a light or dark theme, or have it automatically switch based on your system settings."
     },
     "themes": {
       "light": "Light",
@@ -206,34 +206,34 @@
       "noEnginesFound": "No search engines found."
     },
     "floorpHub": {
-      "title": "Floorp Hub",
-      "description": "Floorp Hub is a dedicated settings center for Floorp-specific options. You can open it by navigating to 'about:hub'. It can also be accessed from the left sidebar of Firefox's settings page at 'about:preferences'.",
+      "title": "Nord Hub",
+      "description": "Nord Hub is a dedicated settings center for Nord-specific options. You can open it by navigating to 'about:hub'. It can also be accessed from the left sidebar of Firefox's settings page at 'about:preferences'.",
       "openHub": "Open about:hub",
       "openPreferences": "Open Settings (about:preferences)"
     }
   },
   "finish": {
     "title": "Setup Complete!",
-    "subtitle": "Congratulations! You've completed the Floorp setup. Enjoy a comfortable and secure internet browsing experience.",
+    "subtitle": "Congratulations! You've completed the Nord setup. Enjoy a comfortable and secure internet browsing experience.",
     "nextSteps": {
       "title": "Next Steps (Optional)",
       "setDefault": "Set as Default Browser",
       "documentation": "Documentation"
     },
-    "getStarted": "Get Started with Floorp",
+    "getStarted": "Get Started with Nord",
     "hint": "For more detailed settings, you can customize via the Settings option in the menu button at the top right."
   },
   "setupGuide": {
-    "welcome": "Welcome to Floorp.",
+    "welcome": "Welcome to Nord.",
     "description": "Make your browser work the way you do.",
-    "introduction": "This guide introduces Floorp's features and helps you choose your first settings.",
+    "introduction": "This guide introduces Nord's features and helps you choose your first settings.",
     "start": "Start setup",
     "next": "Next, check your display language.",
     "progress": "Setup {{current}} / {{total}}",
     "title": "What this guide covers",
     "subtitle": "Explore the features and choose settings that suit you.",
     "discover": {
-      "title": "Discover Floorp's features",
+      "title": "Discover Nord's features",
       "description": "Explore ways to organize tabs and customize your browser."
     },
     "personalize": {
@@ -246,10 +246,10 @@
     }
   },
   "welcomePage": {
-    "welcome": "Welcome to Floorp!",
-    "description": "Floorp is a fast and user-friendly web browser that emphasizes privacy and security. This guide will introduce you to the main features and settings of Floorp.",
+    "welcome": "Welcome to Nord!",
+    "description": "Nord is a fast and user-friendly web browser that emphasizes privacy and security. This guide will introduce you to the main features and settings of Nord.",
     "readyToStart": "When you're ready, click the below button to proceed.",
-    "features": "Floorp Features",
+    "features": "Nord Features",
     "privacy": "Privacy",
     "privacyDesc": "Protects your data",
     "speed": "Speed",
@@ -259,28 +259,28 @@
     "start": "Get Started"
   },
   "localizationPage": {
-    "title": "Floorp speaks your language",
+    "title": "Nord speaks your language",
     "subtitle": "Check language settings and change if needed",
     "languageSettings": "Language Settings",
     "languageChanged": "Language Changed!",
     "currentLanguageInfo": "Current Language Information",
     "systemLanguage": "System Language",
-    "floorpLanguage": "Floorp Language",
+    "floorpLanguage": "Nord Language",
     "selectLanguage": "Select Language",
     "useSystemLanguage": "Use System Language",
     "multilingual": "Multilingual Support",
     "chooseLanguage": "Choose from a wide range of languages",
-    "languageChangeNotice": "Changing language will apply the new language without restarting Floorp. Some add-ons may not support language changes."
+    "languageChangeNotice": "Changing language will apply the new language without restarting Nord. Some add-ons may not support language changes."
   },
   "featuresPage": {
-    "title": "Main Floorp Features",
-    "subtitle": "Floorp comes with many useful features. Check out the feature overview!",
+    "title": "Main Nord Features",
+    "subtitle": "Nord comes with many useful features. Check out the feature overview!",
     "panelSidebar": {
       "title": "Panel Sidebar",
       "description": "Access convenient features from the sidebar on the right while browsing. You can place web panels, note-taking functions, add-ons, bookmarks, etc. in the sidebar.",
       "features": [
         "Pin websites to the sidebar",
-        "Quickly take notes with Floorp Notes while browsing",
+        "Quickly take notes with Nord Notes while browsing",
         "Supports containers"
       ]
     },
@@ -316,19 +316,19 @@
   },
   "finishPage": {
     "title": "Setup Complete!",
-    "subtitle": "Congratulations! You've completed the Floorp setup. You can now enjoy comfortable and secure internet browsing.",
+    "subtitle": "Congratulations! You've completed the Nord setup. You can now enjoy comfortable and secure internet browsing.",
     "nextSteps": "Next Steps (Optional)",
     "defaultBrowser": "Set as Default Browser",
     "support": "Support",
     "documentation": "Documentation",
-    "getStarted": "Get Started with Floorp",
+    "getStarted": "Get Started with Nord",
     "hint": "For more detailed settings, you can customize via the Settings option in the menu button at the top right.",
     "resourcesLabel": "Resources",
-    "defaultBrowserSuccess": "Floorp has been set as your default browser!"
+    "defaultBrowserSuccess": "Nord has been set as your default browser!"
   },
   "whatsNew": {
-    "title": "Welcome to Floorp {{version}}!",
-    "subtitle": "Check out what's new in Floorp!",
+    "title": "Welcome to Nord {{version}}!",
+    "subtitle": "Check out what's new in Nord!",
     "tags": {
       "settings": "Innstillinger",
       "productivity": "Productivity",
@@ -340,8 +340,8 @@
       "follow": "Follow",
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
-      "about": "About Floorp",
-      "copyright": "© {{year}} Floorp Projects. All rights reserved."
+      "about": "About Nord",
+      "copyright": "© {{year}} Nord Projects. All rights reserved."
     }
   },
   "ui": {
@@ -481,7 +481,7 @@
     "descriptions": [
       "Check your preferred display language.",
       "Choose a theme and search engine.",
-      "Review your choices and start using Floorp."
+      "Review your choices and start using Nord."
     ],
     "replay": "Watch again"
   },

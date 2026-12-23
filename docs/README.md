@@ -1,6 +1,6 @@
-# Floorp repository documentation
+# Nord repository documentation
 
-See the [build guide](https://docs.floorp.app/docs/building/) to set up Floorp locally and the [contribution guide](../.github/CONTRIBUTING.md) for contribution and localization workflows.
+See the [build guide](https://docs.floorp.app/docs/building/) to set up Nord locally and the [contribution guide](../.github/CONTRIBUTING.md) for contribution and localization workflows.
 
 ## Development
 
@@ -15,7 +15,7 @@ The [docs pipeline](../.github/workflows/docs_pipeline.yml) collects source inve
 - [Context menu customization](context-menu-customization.md)
 - [Settings and Welcome UI library](../libs/ui/README.md) and [regression tests](../libs/ui/test/README.md)
 - [Workspace and tab Sync](development/workspace-sync/ADR-001-workspace-tab-sync.md) and [container support](development/workspace-container-sync/README.md)
-- [Floorp Notes Sync contract](development/floorp-notes-sync/ADR-001-floorp-notes-sync-contract.md)
+- [Nord Notes Sync contract](development/floorp-notes-sync/ADR-001-floorp-notes-sync-contract.md)
 - [macOS web app shim](macos-web-app-shim.md) and [privileged helper signing](development/macos-helper-trust.md)
-- [Floorp OS native click contract](development/native-click-contract.md)
+- [Nord OS native click contract](development/native-click-contract.md)
 - [Firefox product test cohort](development/firefox-product-cohort.md)

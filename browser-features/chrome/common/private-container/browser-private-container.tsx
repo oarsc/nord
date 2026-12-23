@@ -218,7 +218,7 @@ export class FloorpPrivateContainer {
   public static openWithPrivateContainer(url: URI) {
     let relatedToCurrent = false; //"relatedToCurrent" decide where to open the new tab. Default work as last tab (right side). Floorp use this.
     const _OPEN_NEW_TAB_POSITION_PREF = Services.prefs.getIntPref(
-      "floorp.browser.tabs.openNewTabPosition",
+      "nord.browser.tabs.openNewTabPosition",
       -1,
     );
     switch (_OPEN_NEW_TAB_POSITION_PREF) {

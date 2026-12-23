@@ -1,7 +1,7 @@
 # macOS Web App Shim
 
 This implementation adds a native, app-specific macOS process while keeping
-Gecko, profiles, cookies, and site storage in the existing Floorp parent
+Gecko, profiles, cookies, and site storage in the existing Nord parent
 process. It is experimental and disabled by default. The native backend is
 included in the pinned Runtime `daily-1117`. Runtime artifacts from before the
 native backend was merged cannot provide it.
@@ -21,7 +21,7 @@ App-specific signed .app / App Shim process
 
 The App Shim does not open a profile or embed a second browser engine. The
 browser creates `MacWebAppWidget` instances for the app's chrome windows, with
-the same browser contexts and container IDs used by ordinary Floorp. Related
+the same browser contexts and container IDs used by ordinary Nord. Related
 windows inherit their app identity from their parent or opener. The Shim owns
 the actual WindowServer windows; the browser does not create hidden proxy
 NSWindows for them.
@@ -60,7 +60,7 @@ native window, and acknowledge a real Gecko frame before the installer exchanges
 the bundles atomically. Recovery compares actual fingerprints before rollback or
 removal. An unrelated replacement at the same path is never deleted.
 
-Finder startup verifies the sealed host identity, launches the normal Floorp
+Finder startup verifies the sealed host identity, launches the normal Nord
 executable with the existing profile and app ID, then exits. Standard profile
 remoting forwards requests to an existing host. The host starts the persistent
 Shim with a fresh one-time token; both sides verify the sender's Mach audit
@@ -96,13 +96,13 @@ browser relocation are additional release requirements.
 
 ## Quit behavior
 
-`floorp.browser.nativeApp.keepRunningAfterBrowserQuit` defaults to `true`:
+`nord.browser.nativeApp.keepRunningAfterBrowserQuit` defaults to `true`:
 
 | Action                                 | Result                                                                        |
 | -------------------------------------- | ----------------------------------------------------------------------------- |
 | App's Cmd+Q                            | Close that app's windows, honoring beforeunload, then terminate its Shim      |
-| Floorp Cmd+Q, setting enabled          | Close ordinary browser windows and retain the shared parent while apps remain |
-| Floorp Cmd+Q, setting disabled         | Use normal global browser shutdown                                            |
+| Nord Cmd+Q, setting enabled          | Close ordinary browser windows and retain the shared parent while apps remain |
+| Nord Cmd+Q, setting disabled         | Use normal global browser shutdown                                            |
 | Browser restart or OS shutdown         | Use global shutdown; do not convert it into browser-only close                |
 | Last app exits after browser-only quit | Release the now-idle shared runtime                                           |
 
@@ -115,7 +115,7 @@ The pinned Runtime `daily-1117` already contains the Shim and host sources.
 Its build graph produces `floorp-app-shim`, registers `nsIMacWebAppService`,
 and includes the Shim in the macOS package manifest. Use the exact
 `source.commit` in `floorp-runtime.lock.json` for source builds, then build and
-package the matching Floorp frontend. Native changes require a newly built and
+package the matching Nord frontend. Native changes require a newly built and
 published Runtime artifact; `package.yml` cannot recompile a prebuilt artifact.
 
 Reference sources under `native/macos-app-shim/` provide the isolated native
@@ -138,7 +138,7 @@ deno task app-shim:test
 The universal option requires the relevant SDK/toolchain support. A local
 architecture build is not evidence that both architectures have been tested.
 
-Enable `floorp.browser.nativeApp.appShim.enabled` only in a disposable test
+Enable `nord.browser.nativeApp.appShim.enabled` only in a disposable test
 profile using the matching source-built Runtime. The default remains `false`.
 
 ## Validation
@@ -151,8 +151,8 @@ python3 tools/app-shim/test-browser-modules.py --browser /absolute/path/to/Night
 python3 tools/app-shim/test-popups-and-overscroll.py --browser /absolute/path/to/Nightly.app
 python3 tools/app-shim/test-runtime.py --browser /absolute/path/to/Nightly.app --launch-services --frontend-modules bridge/loader-modules/_dist
 python3 tools/app-shim/test-runtime.py --browser /absolute/path/to/Nightly.app --launch-services --frontend-modules bridge/loader-modules/_dist --quit-all
-python3 tools/app-shim/test-cold-launch.py --browser /absolute/path/to/fully-bundled-Floorp.app
-python3 tools/app-shim/test-cold-launch.py --browser /absolute/path/to/fully-bundled-Floorp.app --architecture x86_64
+python3 tools/app-shim/test-cold-launch.py --browser /absolute/path/to/fully-bundled-Nord.app
+python3 tools/app-shim/test-cold-launch.py --browser /absolute/path/to/fully-bundled-Nord.app --architecture x86_64
 ```
 
 Build `bridge/loader-modules` before the browser module tests. Both runners
@@ -177,12 +177,12 @@ both browser-quit settings. The runner uses the Shim bundled in the selected
 browser unless `--shim` explicitly overrides it. `--capture-window` captures
 only the verified test window; visual verification requires an unlocked desktop
 and existing screen-recording permission. These process-local module mounts do
-not test Finder cold startup, which needs a separately packaged Floorp frontend.
+not test Finder cold startup, which needs a separately packaged Nord frontend.
 The cold runner exercises the normal registered command-line handler through
 LaunchServices, first with the same-profile browser running and then completely
 closed. It checks persistent session sharing, native ownership, fresh frames,
 and both browser exit statuses. Its test copy must contain the complete matching
-Floorp startup, modules, chrome resources and pages, with a valid local signature.
+Nord startup, modules, chrome resources and pages, with a valid local signature.
 It accepts both unpacked frontend resources and a packaged `omni.ja`.
 It also supplies conflicting restart/reset profile environment variables and
 checks that the unrelated profile directories remain untouched. Use
@@ -225,13 +225,13 @@ recovery are not complete. Actual Japanese IME behavior, multiple displays,
 sleep/wake, protected media, signed release upgrades, and Finder/profile
 remoting with another active profile need scenario testing before enabling this
 for general use. Same-profile Finder launches with the browser running and
-fully closed have passed against the bundled Floorp frontend, including PWA
+fully closed have passed against the bundled Nord frontend, including PWA
 chrome initialization, persistent login sharing and normal host shutdown.
 
 Chromium's
 [remote_cocoa architecture](https://chromium.googlesource.com/chromium/src/+/refs/tags/135.0.7049.91/components/remote_cocoa/)
 and
 [App Shim startup](https://github.com/chromium/chromium/blob/main/chrome/app_shim/app_shim_main_delegate.mm)
-inform the process boundary. This implementation uses Floorp/Gecko widgets,
+inform the process boundary. This implementation uses Nord/Gecko widgets,
 compositors, profile ownership, and shutdown policy rather than importing
 Chromium's browser runtime.

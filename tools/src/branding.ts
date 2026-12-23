@@ -1,0 +1,340 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import * as path from "@std/path";
+import { BIN_DIR, PATHS, resolveMachArtifactDistDir } from "./defines.ts";
+import { exists, Logger } from "./utils.ts";
+
+const logger = new Logger("branding-nord");
+
+export const NORD_GECKO_ASSETS_DIR = path.join(
+  PATHS.root,
+  "branding",
+  "nord",
+  "gecko",
+);
+
+export const NORD_CONTENT_BRANDING_RELATIVE = path.join(
+  "browser",
+  "chrome",
+  "browser",
+  "content",
+  "branding",
+);
+
+/**
+ * Source file under `branding/nord/gecko/` -> target filename in the
+ * Runtime's `chrome://branding/content/` directory. Legacy Floorp-specific
+ * filenames stay in the artifact because Runtime CSS references them.
+ */
+export const NORD_CONTENT_ASSETS: ReadonlyArray<readonly [string, string]> = [
+  ["about-logo.png", "about-logo.png"],
+  ["about-logo@2x.png", "about-logo@2x.png"],
+  ["about-logo-private.png", "about-logo-private.png"],
+  ["about-logo-private@2x.png", "about-logo-private@2x.png"],
+  ["about-logo.svg", "about-logo.svg"],
+  ["about.png", "about.png"],
+  ["about-wordmark.svg", "about-wordmark.svg"],
+  ["firefox-wordmark.svg", "firefox-wordmark.svg"],
+  ["icon16.png", "icon16.png"],
+  ["icon32.png", "icon32.png"],
+  ["icon48.png", "icon48.png"],
+  ["icon64.png", "icon64.png"],
+  ["icon128.png", "icon128.png"],
+  ["background.png", "floorp-background.png"],
+  ["pb-toolbar-icon.ico", "floorp-pb-toolbar-icon.ico"],
+];
+
+export interface NordBrandNames {
+  shorterName: string;
+  shortName: string;
+  fullName: string;
+  productName: string;
+  vendorName: string;
+  remotingName: string;
+}
+
+export const NORD_STABLE_BRAND_NAMES: NordBrandNames = {
+  shorterName: "Nord",
+  shortName: "Nord",
+  fullName: "Nord",
+  productName: "Nord",
+  vendorName: "Nord",
+  remotingName: "nord",
+};
+
+export const NORD_DAYLIGHT_BRAND_NAMES: NordBrandNames = {
+  shorterName: "Nord",
+  shortName: "Nord Daylight",
+  fullName: "Nord Daylight",
+  productName: "Nord",
+  vendorName: "Nord",
+  remotingName: "nord-daylight",
+};
+
+export interface NordBrandTexts {
+  properties: string;
+  dtd: string;
+  ftl: string;
+}
+
+export function buildNordBrandTexts(names: NordBrandNames): NordBrandTexts {
+  return {
+    properties: [
+      `brandShorterName=${names.shorterName}`,
+      `brandShortName=${names.shortName}`,
+      `brandFullName=${names.fullName}`,
+      `vendorShortName=${names.vendorName}`,
+      "",
+    ].join("\n"),
+    dtd:
+      `<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!ENTITY  brandShortName        "${names.shortName}">
+`,
+    ftl: `-brand-shorter-name = ${names.shorterName}
+-brand-short-name = ${names.shortName}
+-brand-shortcut-name = ${names.shortName}
+-brand-full-name = ${names.fullName}
+-brand-product-name = ${names.productName}
+-vendor-short-name = ${names.vendorName}
+trademarkInfo = ${names.fullName} is an independent fork of Floorp Browser and is not affiliated with Ablaze.
+`,
+  };
+}
+
+export const NORD_STABLE_BRAND_TEXTS = buildNordBrandTexts(
+  NORD_STABLE_BRAND_NAMES,
+);
+
+export const NORD_DAYLIGHT_BRAND_TEXTS = buildNordBrandTexts(
+  NORD_DAYLIGHT_BRAND_NAMES,
+);
+
+const BRAND_TEXT_PATHS: ReadonlyArray<
+  readonly [keyof NordBrandTexts, string]
+> = [
+  [
+    "properties",
+    path.join(
+      "browser",
+      "chrome",
+      "en-US",
+      "locale",
+      "branding",
+      "brand.properties",
+    ),
+  ],
+  [
+    "dtd",
+    path.join("browser", "chrome", "en-US", "locale", "branding", "brand.dtd"),
+  ],
+  [
+    "ftl",
+    path.join("browser", "localization", "en-US", "branding", "brand.ftl"),
+  ],
+];
+
+function updateUpdaterStrings(root: string, names: NordBrandNames): void {
+  const updaterIni = path.join(root, "updater.ini");
+  if (!exists(updaterIni)) return;
+  const content = Deno.readTextFileSync(updaterIni);
+  const updated = content
+    .replace(/^Title=.*$/m, `Title=${names.shortName} Update`)
+    .replace(
+      /^Info=.*$/m,
+      `Info=${names.shortName} is installing your updates and will start in a few moments…`,
+    );
+  if (updated !== content) Deno.writeTextFileSync(updaterIni, updated);
+}
+
+export interface BrandingRunOptions {
+  /** Runtime root that contains `browser/` and `application.ini`. */
+  root?: string;
+  /** Resolve the packaging workflow's `obj-artifact-build-output/dist` tree. */
+  isCI?: boolean;
+}
+
+async function resolveCiRoot(): Promise<string> {
+  const distDir = resolveMachArtifactDistDir() ?? path.join(
+    path.resolve(PATHS.root, ".."),
+    "obj-artifact-build-output",
+    "dist",
+  );
+  if (Deno.env.get("CANON_PLATFORM") === "macOS-x86_64") {
+    try {
+      const candidates = [
+        distDir,
+        path.join(distDir, "nord"),
+        path.join(distDir, "noraneko"),
+        path.join(distDir, "floorp"),
+      ];
+      for (const candidateDir of candidates) {
+        try {
+          for await (const entry of Deno.readDir(candidateDir)) {
+            if (entry.isDirectory && entry.name.endsWith(".app")) {
+              const root = path.join(
+                candidateDir,
+                entry.name,
+                "Contents",
+                "Resources",
+              );
+              logger.info(`Resolved macOS Runtime root: ${root}`);
+              return root;
+            }
+          }
+        } catch {
+          // try next candidate directory
+        }
+      }
+    } catch (error) {
+      logger.warn(
+        `Could not inspect ${distDir} for a macOS app bundle: ${
+          error instanceof Error ? error.message : error
+        }`,
+      );
+    }
+  }
+  return path.join(distDir, "bin");
+}
+
+function isDaylightRuntime(root: string): boolean {
+  const candidates = [
+    path.join(
+      root,
+      "browser",
+      "localization",
+      "en-US",
+      "branding",
+      "brand.ftl",
+    ),
+    path.join(root, "application.ini"),
+  ];
+  for (const candidate of candidates) {
+    if (!exists(candidate)) continue;
+    try {
+      if (/daylight/i.test(Deno.readTextFileSync(candidate))) return true;
+    } catch {
+      // A missing or unreadable file just skips this hint.
+    }
+  }
+  return false;
+}
+
+function updateApplicationIdentity(
+  root: string,
+  names: NordBrandNames,
+): boolean {
+  const applicationIni = path.join(root, "application.ini");
+  if (!exists(applicationIni)) return false;
+
+  const content = Deno.readTextFileSync(applicationIni);
+  const newline = content.includes("\r\n") ? "\r\n" : "\n";
+  let inAppSection = false;
+  let changed = false;
+  const lines = content.split(/\r?\n/).map((line) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+      inAppSection = trimmed === "[App]";
+      return line;
+    }
+    if (!inAppSection) return line;
+    const replacements: Array<[RegExp, string]> = [
+      [/^Name\s*=/, `Name=${names.shortName}`],
+      [/^Vendor\s*=/, `Vendor=${names.vendorName}`],
+      [/^RemotingName\s*=/, `RemotingName=${names.remotingName}`],
+    ];
+    for (const [pattern, updated] of replacements) {
+      if (pattern.test(line)) {
+        if (line !== updated) changed = true;
+        return updated;
+      }
+    }
+    return line;
+  });
+  if (changed) {
+    Deno.writeTextFileSync(applicationIni, lines.join(newline));
+  }
+  return true;
+}
+
+/**
+ * Apply the Nord branding layer to an unpacked Runtime artifact.
+ *
+ * This covers the resource-level identity that does not require a rebuilt
+ * native Runtime: brand strings (properties/dtd/ftl), branding images and
+ * wordmarks, the about-dialog background, updater strings and the `[App] Name`
+ * field in application.ini. Generated folder/executable/app-bundle names are
+ * renamed by the initializer after extracting the Floorp Runtime base.
+ */
+export async function run(options: BrandingRunOptions = {}): Promise<void> {
+  const root = options.root ??
+    (options.isCI ? await resolveCiRoot() : BIN_DIR);
+
+  if (!exists(NORD_GECKO_ASSETS_DIR)) {
+    throw new Error(`Missing Nord branding assets: ${NORD_GECKO_ASSETS_DIR}`);
+  }
+
+  const contentDir = path.join(root, NORD_CONTENT_BRANDING_RELATIVE);
+  if (!exists(contentDir)) {
+    throw new Error(`Runtime branding directory not found: ${contentDir}`);
+  }
+
+  let copied = 0;
+  for (const [sourceName, targetName] of NORD_CONTENT_ASSETS) {
+    const source = path.join(NORD_GECKO_ASSETS_DIR, sourceName);
+    if (!exists(source)) {
+      throw new Error(`Missing Nord branding asset: ${source}`);
+    }
+    Deno.copyFileSync(source, path.join(contentDir, targetName));
+    copied += 1;
+  }
+
+  const daylight = isDaylightRuntime(root);
+  const names = daylight ? NORD_DAYLIGHT_BRAND_NAMES : NORD_STABLE_BRAND_NAMES;
+  const texts = daylight ? NORD_DAYLIGHT_BRAND_TEXTS : NORD_STABLE_BRAND_TEXTS;
+  for (const [key, relativePath] of BRAND_TEXT_PATHS) {
+    const target = path.join(root, relativePath);
+    Deno.mkdirSync(path.dirname(target), { recursive: true });
+    Deno.writeTextFileSync(target, texts[key]);
+  }
+
+  if (!updateApplicationIdentity(root, names)) {
+    logger.warn(
+      `application.ini not found under ${root}; skipped display name update`,
+    );
+  }
+  updateUpdaterStrings(root, names);
+
+  logger.success(
+    `Applied ${names.fullName} branding to ${root} (${copied} assets)`,
+  );
+}
+
+function parseCliArgs(args: string[]): BrandingRunOptions {
+  const options: BrandingRunOptions = {};
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index];
+    if (arg === "--root") {
+      const value = args[index + 1];
+      if (!value || value.startsWith("--")) {
+        throw new Error("--root requires a directory");
+      }
+      options.root = value;
+      index += 1;
+    } else if (arg === "--help" || arg === "-h") {
+      console.log(
+        "Usage: deno run -A tools/src/branding.ts [--root <runtime-root>]",
+      );
+      Deno.exit(0);
+    } else {
+      throw new Error(`Unknown argument: ${arg}`);
+    }
+  }
+  return options;
+}
+
+if (import.meta.main) {
+  await run(parseCliArgs([...Deno.args]));
+}

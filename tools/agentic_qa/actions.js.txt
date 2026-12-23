@@ -22,7 +22,7 @@ const [step, marker, done] = arguments;
   const visible = node => node?.checkVisibility({opacityProperty: true, visibilityProperty: true}) &&
     node.getBoundingClientRect().width > 0 && node.getBoundingClientRect().height > 0;
   const layout = () => vertical() && visible(gb.tabContainer) && visible(element("panel-sidebar-select-box")) &&
-    !!element("panel-sidebar-box") && prefs.getBoolPref("floorp.panelSidebar.enabled", false);
+    !!element("panel-sidebar-box") && prefs.getBoolPref("nord.panelSidebar.enabled", false);
   const active = url => gb.selectedBrowser.currentURI.spec === url &&
     !gb.selectedBrowser.webProgress.isLoadingDocument;
   const current = tab => {
@@ -74,9 +74,9 @@ const [step, marker, done] = arguments;
         gb.selectedTab === selected && gb.selectedBrowser === browser && browser.currentURI.spec === uri;
       prefs.setBoolPref("sidebar.verticalTabs", true);
       if (!await wait(() => rail() && preserved())) return { sidebar_toggled: false };
-      prefs.setBoolPref("floorp.panelSidebar.enabled", false);
+      prefs.setBoolPref("nord.panelSidebar.enabled", false);
       if (!await wait(() => !rail() && preserved())) return { sidebar_toggled: false };
-      prefs.setBoolPref("floorp.panelSidebar.enabled", true);
+      prefs.setBoolPref("nord.panelSidebar.enabled", true);
       const restored = await wait(() => rail() && element("panel-sidebar-box") && preserved());
       return { sidebar_toggled: restored };
     }

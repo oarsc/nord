@@ -9,7 +9,7 @@ and #3100 (`:-moz-lwtheme` selectors) were only found by users.
 ## What it captures
 
 For each design (`lepton`, `photon`, `protonfix`, `proton`, `fluerial`, set
-through `floorp.design.configs` → `globalConfigs.userInterface`) and each theme:
+through `nord.design.configs` → `globalConfigs.userInterface`) and each theme:
 
 | theme        | what it is                                                                 |
 | ------------ | -------------------------------------------------------------------------- |
@@ -72,10 +72,10 @@ combinations, about 20 s each) takes about 8–8.5 minutes and writes about 6 MB
 
 ```sh
 # 1. Before the bump: capture the current release as the baseline.
-deno task design-matrix run --exe /path/to/old/floorp.exe --out /tmp/dm-before
+deno task design-matrix run --exe /path/to/old/nord.exe --out /tmp/dm-before
 
 # 2. After the bump: capture the candidate and compare in one go.
-deno task design-matrix run --exe /path/to/new/floorp.exe --out /tmp/dm-after --baseline /tmp/dm-before
+deno task design-matrix run --exe /path/to/new/nord.exe --out /tmp/dm-after --baseline /tmp/dm-before
 
 # Re-compare two existing runs (e.g. with other limits).
 deno task design-matrix compare --baseline /tmp/dm-before --current /tmp/dm-after

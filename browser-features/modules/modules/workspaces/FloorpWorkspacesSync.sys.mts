@@ -297,7 +297,7 @@ let accountEpoch = 0;
 let accountAbort = new AbortController();
 let providerAbort = new AbortController();
 function workspacesEnabled(): boolean {
-  return Services.prefs.getBoolPref("floorp.workspaces.enabled", true);
+  return Services.prefs.getBoolPref("nord.workspaces.enabled", true);
 }
 function assertWorkspacesEnabled(): void {
   if (!workspacesEnabled()) {
@@ -448,7 +448,7 @@ async function legacyMigrationInput(accountUid: string): Promise<{
   };
 }
 function deviceId(): string {
-  const pref = "floorp.workspaces.sync.device-id";
+  const pref = "nord.workspaces.sync.device-id";
   const previous = Services.prefs.getStringPref(pref, "");
   if (isWorkspaceSyncId(previous)) return previous;
   const value = Services.uuid.generateUUID().toString().replace(/[{}]/g, "");
@@ -527,7 +527,7 @@ Services.obs.addObserver(() => {
     );
   }
 }, "weave:service:sync:start");
-Services.prefs.addObserver("floorp.workspaces.enabled", () => {
+Services.prefs.addObserver("nord.workspaces.enabled", () => {
   registrationChanged();
   if (!workspacesEnabled()) {
     // Native Sync only checks enabled before starting its network request.

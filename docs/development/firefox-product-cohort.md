@@ -1,6 +1,6 @@
 # Firefox product cohort
 
-This expands the Floorp product-side work beyond the first 17-case evidence
+This expands the Nord product-side work beyond the first 17-case evidence
 contract. It records 289 original paths: 127 Tabs, 92 modern SessionStore, 70
 legacy SessionStore. This is the union of all 288 previously selected paths and
 the 283 distinct paths found in local execution logs. An older aggregate of 194
@@ -30,7 +30,7 @@ python3 tools/firefox-product-tests/product_cohort.py \
 
 It emits serial browser-chrome argv arrays (default 16 originals per batch). It
 neither launches nor grants a check. An approved isolated supervisor must bind
-the reviewed Floorp commit, actual assembled noraneko artifact, strict Runtime
+the reviewed Nord commit, actual assembled noraneko artifact, strict Runtime
 and same-OBJDIR fixture/harness closure; provide its owned fresh
 profile/display, network and teardown safeguards; compare active native
 discovery to each planned batch; and keep original raw logs, actual process
@@ -58,7 +58,7 @@ in order, so no single job exceeds the hosted limit:
 1. `Get the latest Daily Debug Runtime` downloads the Linux x64 Runtime and
    common, mochitest and condprof test archives from the same complete
    prerelease. The selected Daily run is recorded in the workflow summary.
-2. `product assemble (linux-x86_64)` assembles the PR's Floorp changes around
+2. `product assemble (linux-x86_64)` assembles the PR's Nord changes around
    those precompiled Debug binaries. It uses the Daily's Runtime source
    revision for the matching Gecko resources and enables the crash reporter.
 3. `firefox-product-cohort (linux-x86_64)` verifies the compiled binary and
@@ -67,7 +67,7 @@ in order, so no single job exceeds the hosted limit:
    workflow checks test discovery, process exits and leak results.
 
    Each temporary mochitest profile receives an empty language-pack catalog
-   through a data URL and disables Floorp's remote notification feed. This
+   through a data URL and disables Nord's remote notification feed. This
    isolates startup requests from the network while the stock harness enforces
    its non-local connection restriction. When an icon is unavailable locally,
    sidebar panels use the built-in globe and new-tab shortcuts use their
@@ -76,10 +76,10 @@ in order, so no single job exceeds the hosted limit:
    parent-process leak total before exiting.
 
    Two original about-page tests run in a dedicated Firefox Home profile
-   using Floorp's supported `disableFloorpStart` setting. The BFCache test
+   using Nord's supported `disableFloorpStart` setting. The BFCache test
    assumes Firefox's content-process `about:home` implementation. Its batch
    also runs the about-page process isolation test, preserving stock
-   multi-case discovery. The other 287 originals run with Floorp Start
+   multi-case discovery. The other 287 originals run with Nord Start
    enabled. Each batch records its profile in `summary.json`.
 
 The assemble and test jobs download artifacts by the IDs returned by their
@@ -99,7 +99,7 @@ lists every case as `pass`, `fail`, `crash`, `incomplete`, `unexecuted` or
 ## Session history assertion control
 
 The Debug browser harness marks excess assertion counts as a known failure
-in `browser-test.js`. The Floorp runner treats them as unexpected by default.
+in `browser-test.js`. The Nord runner treats them as unexpected by default.
 For `browser_sessionStorage.js`, two parent assertions at
 `SessionHistoryEntry.cpp:1244` about replacing a child history entry also
 occur in the unassembled Daily Debug Runtime.

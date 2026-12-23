@@ -29,7 +29,7 @@ on:
   workflow_dispatch:
     inputs:
       deb_url:
-        description: "Direct download URL for the floorp-<version>.deb to publish"
+        description: "Direct download URL for the nord-<version>.deb to publish"
         type: string
         required: false
       nr_version:
@@ -92,13 +92,13 @@ jobs:
           fi
           mkdir -p ~/noraneko-publish/linux-deb
           cd ~/noraneko-publish/linux-deb
-          TARGET="floorp-${{ inputs.nr_version }}.deb"
+          TARGET="nord-${{ inputs.nr_version }}.deb"
           curl -L --fail -o "$TARGET" "${{ inputs.deb_url }}"
           sha256sum "$TARGET" > "$TARGET.sha256"
 
       - name: Validate legacy DEB filename
         if: ${{ !inputs.metadata_only }}
-        # Ensure we only accept the historical floorp-<version_display>.deb naming.
+        # Ensure we only accept the historical nord-<version_display>.deb naming.
         run: |
           set -eux
           NR_VERSION="${{ inputs.nr_version }}"
@@ -110,14 +110,14 @@ jobs:
             unzip -o *.zip || true
           fi
 
-          mapfile -t LEGACY_DEBS < <(find . -maxdepth 1 -type f -name "floorp-*.deb" | sort)
+          mapfile -t LEGACY_DEBS < <(find . -maxdepth 1 -type f -name "nord-*.deb" | sort)
           if [ "${#LEGACY_DEBS[@]}" -eq 0 ]; then
-            echo "Expected legacy-named floorp-<version_display>.deb in ~/noraneko-publish/linux-deb" >&2
+            echo "Expected legacy-named nord-<version_display>.deb in ~/noraneko-publish/linux-deb" >&2
             ls -la . || true
             exit 1
           fi
           if [ "${#LEGACY_DEBS[@]}" -gt 1 ]; then
-            echo "Multiple legacy floorp-*.deb files detected; refusing to continue" >&2
+            echo "Multiple legacy nord-*.deb files detected; refusing to continue" >&2
             printf '%s\n' "${LEGACY_DEBS[@]}"
             exit 1
           fi
@@ -126,7 +126,7 @@ jobs:
           echo "Found legacy DEB: $DEB_FILE"
 
           if [ -n "$NR_VERSION" ]; then
-            EXPECTED="./floorp-${NR_VERSION}.deb"
+            EXPECTED="./nord-${NR_VERSION}.deb"
             if [ "$DEB_FILE" != "$EXPECTED" ]; then
               echo "inputs.nr_version=$NR_VERSION but legacy artifact is $(basename "$DEB_FILE"); mismatch detected" >&2
               exit 1
@@ -188,12 +188,12 @@ jobs:
           echo "cd amd64" | tee -a "$WORKDIR/init_script.txt" "$WORKDIR/finish_script.txt" > /dev/null
           # Ensure binary transfer mode for .deb and compressed files
           echo "binary" | tee -a "$WORKDIR/init_script.txt" "$WORKDIR/finish_script.txt" > /dev/null
-          echo "mget floorp-*.deb" >> "$WORKDIR/init_script.txt"
+          echo "mget nord-*.deb" >> "$WORKDIR/init_script.txt"
 
           # Also prepare lftp-compatible scripts for debug (lftp has better debug output)
           echo "set ftp:passive-mode true" | tee -a "$WORKDIR/init_lftp.txt" "$WORKDIR/finish_lftp.txt" > /dev/null
           echo "cd amd64" | tee -a "$WORKDIR/init_lftp.txt" "$WORKDIR/finish_lftp.txt" > /dev/null
-          echo "mget floorp-*.deb" >> "$WORKDIR/init_lftp.txt"
+          echo "mget nord-*.deb" >> "$WORKDIR/init_lftp.txt"
 
           # Upload files to temporary names then rename to ensure atomic swaps
           DEB_NAME="${DEB_FILE##*/}"
@@ -253,7 +253,7 @@ jobs:
             set net:max-retries 3
             set cmd:fail-exit true
             cd amd64
-            cls -1B floorp-*.deb
+            cls -1B nord-*.deb
             quit
           LFTPEOF
 
@@ -262,7 +262,7 @@ jobs:
             exit 1
           fi
           while IFS= read -r name; do
-            if [[ ! "$name" =~ ^floorp-[a-zA-Z0-9.+~_-]+\.deb$ ]]; then
+            if [[ ! "$name" =~ ^nord-[a-zA-Z0-9.+~_-]+\.deb$ ]]; then
               echo "[publish_ppa] ERROR: Unexpected remote DEB filename: $name" >&2
               exit 1
             fi
@@ -281,11 +281,11 @@ jobs:
             set net:max-retries 3
             set cmd:fail-exit true
             cd amd64
-            mget floorp-*.deb
+            mget nord-*.deb
             quit
           LFTPEOF
 
-          find "$WORKDIR/archive" -maxdepth 1 -type f -name 'floorp-*.deb' -printf '%f\n' | sort > "$WORKDIR/downloaded-debs.txt"
+          find "$WORKDIR/archive" -maxdepth 1 -type f -name 'nord-*.deb' -printf '%f\n' | sort > "$WORKDIR/downloaded-debs.txt"
           if ! diff -u "$WORKDIR/expected-remote-debs.txt" "$WORKDIR/downloaded-debs.txt"; then
             echo "[publish_ppa] ERROR: Some remote DEBs were not downloaded; refusing to publish an incomplete index." >&2
             exit 1
@@ -296,13 +296,13 @@ jobs:
             echo "[publish_ppa] ERROR: The remote $DEB_NAME differs from the release artifact." >&2
             exit 1
           fi
-          for archive_deb in "$WORKDIR/archive"/floorp-*.deb; do
+          for archive_deb in "$WORKDIR/archive"/nord-*.deb; do
             [ "${archive_deb##*/}" = "$DEB_NAME" ] || mv "$archive_deb" "$WORKDIR/publish/"
           done
           cd "$WORKDIR/publish"
           printf '%s\n' "$DEB_NAME" >> "$WORKDIR/remote-debs.txt"
           sort -u "$WORKDIR/remote-debs.txt" > "$WORKDIR/expected-published-debs.txt"
-          find . -maxdepth 1 -type f -name 'floorp-*.deb' -printf '%f\n' | sort > "$WORKDIR/published-debs.txt"
+          find . -maxdepth 1 -type f -name 'nord-*.deb' -printf '%f\n' | sort > "$WORKDIR/published-debs.txt"
           if ! diff -u "$WORKDIR/expected-published-debs.txt" "$WORKDIR/published-debs.txt"; then
             echo "[publish_ppa] ERROR: Publish directory is missing a DEB." >&2
             exit 1

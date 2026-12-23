@@ -84,7 +84,7 @@ Deno.test("private preview attributes both separate artifact IDs and a native St
   const pin = parsePrivateCandidatePin(pinValue, floorp);
   verifyPrivateRuntime(pin, artifacts, native, source);
   const record = candidateReceipt(pin, source, "12.21.5", {
-    filename: "floorp-starlight-linux-x86_64-private.tar.xz",
+    filename: "nord-starlight-linux-x86_64-private.tar.xz",
     sha256: "c".repeat(64),
     size: 4321,
   });

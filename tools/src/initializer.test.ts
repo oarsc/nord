@@ -16,6 +16,7 @@ import {
   type LockedRuntimeOperations,
   pickRuntimeEntry,
   prepareDebugMacInfoPlist,
+  productRuntimeLayoutFor,
   resolveNativeRuntimeTarget,
   run,
   runtimeLayoutFor,
@@ -713,11 +714,11 @@ Deno.test("debug macOS Runtime plist commits final paths before staging swap", a
   try {
     const stageRoot = path.resolve(root, "runtime-debug-staging-test");
     const finalBinRoot = path.resolve(root, "dist", "bin");
-    const stagingDeveloperPath = path.join(stageRoot, "floorp");
+    const stagingDeveloperPath = path.join(stageRoot, "nord");
     const infoPlist = path.join(
       stageRoot,
-      "floorp",
-      "Floorp.app",
+      "nord",
+      "Nord.app",
       "Contents",
       "Info.plist",
     );
@@ -738,7 +739,7 @@ Deno.test("debug macOS Runtime plist commits final paths before staging swap", a
     await prepareDebugMacInfoPlist(stageRoot, finalBinRoot);
 
     const content = await Deno.readTextFile(infoPlist);
-    const finalDeveloperPath = path.join(finalBinRoot, "floorp");
+    const finalDeveloperPath = path.join(finalBinRoot, "nord");
     assertEquals(
       content.split(`<string>${finalDeveloperPath}</string>`).length - 1,
       2,
@@ -786,7 +787,7 @@ Deno.test("locked Runtime install validates then swaps and retains recovery stat
     );
     assert(await Deno.stat(`${result.backupPath}/applied_patches/marker`));
     assert(await Deno.stat(`${result.backupPath}/floorp/.git/config`));
-    const layout = runtimeLayoutFor(binRoot, artifact);
+    const layout = productRuntimeLayoutFor(binRoot, artifact);
     assertEquals((await Deno.stat(layout.executable)).isFile, true);
     assertEquals(await Deno.readTextFile(layout.legacyVersionFile), "002");
     assertEquals(
@@ -797,7 +798,7 @@ Deno.test("locked Runtime install validates then swaps and retains recovery stat
       true,
     );
     await assertRejects(() => Deno.stat(`${binRoot}/applied_patches`));
-    await assertRejects(() => Deno.stat(`${binRoot}/floorp/.git`));
+    await assertRejects(() => Deno.stat(`${binRoot}/nord/.git`));
     assertEquals(
       await Deno.readTextFile(
         `${result.controlBackupPath}/marionette-port.txt`,
@@ -838,13 +839,13 @@ Deno.test("locked macOS Runtime commits only final developer paths", async () =>
       operations: fakeLockedOperations(artifact, { nonce }),
     });
 
-    const layout = runtimeLayoutFor(binRoot, artifact);
+    const layout = productRuntimeLayoutFor(binRoot, artifact);
     const infoPlistPath = path.join(
       path.dirname(path.dirname(layout.applicationIni)),
       "Info.plist",
     );
     const content = await Deno.readTextFile(infoPlistPath);
-    const finalDeveloperPath = path.join(binRoot, "floorp");
+    const finalDeveloperPath = path.join(binRoot, "nord");
     assertEquals(
       content.split("MozillaDeveloperRepoPath").length - 1,
       1,
@@ -914,13 +915,13 @@ Deno.test("locked macOS Runtime preserves dollar replacement tokens in final dev
       }),
     });
 
-    const layout = runtimeLayoutFor(binRoot, artifact);
+    const layout = productRuntimeLayoutFor(binRoot, artifact);
     const infoPlistPath = path.join(
       path.dirname(path.dirname(layout.applicationIni)),
       "Info.plist",
     );
     const content = await Deno.readTextFile(infoPlistPath);
-    const finalDeveloperPath = path.join(binRoot, "floorp");
+    const finalDeveloperPath = path.join(binRoot, "nord");
     const escapedFinalDeveloperPath = finalDeveloperPath.replaceAll(
       "&",
       "&amp;",
@@ -1828,7 +1829,7 @@ Deno.test("matching locked Runtime marker still validates the installed tree", a
     });
     assertEquals(reused.reused, true);
 
-    const layout = runtimeLayoutFor(binRoot, artifact);
+    const layout = productRuntimeLayoutFor(binRoot, artifact);
     await Deno.writeFile(layout.executable, new Uint8Array());
     await assertRejects(
       () =>

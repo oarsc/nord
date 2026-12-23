@@ -102,16 +102,16 @@ export default class Pwa extends NoraComponentBase {
     (async () => {
       console.debug("Checking for startup SSB id...");
       try {
-        const id = Services.prefs.getCharPref("floorp.ssb.startup.id", "");
+        const id = Services.prefs.getCharPref("nord.ssb.startup.id", "");
         if (id) {
           const ssbObj = await ctx.getSsbObj(id);
           if (ssbObj) {
             await ctx.runSsbByUrl(ssbObj.start_url, ssbObj.userContextId);
           }
           try {
-            Services.prefs.clearUserPref("floorp.ssb.startup.id");
+            Services.prefs.clearUserPref("nord.ssb.startup.id");
           } catch (e) {
-            console.error("Failed to clear floorp.ssb.startup.id", e);
+            console.error("Failed to clear nord.ssb.startup.id", e);
           }
         }
       } catch (e) {

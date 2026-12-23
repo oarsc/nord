@@ -109,9 +109,9 @@ Deno.test({
       packageDaylight(out, verify(), async (workspace, appRoot) => {
         temp = workspace;
         if (mode === "prepare") throw new Error("prepare failed");
-        await Deno.mkdir(appRoot + "/floorp/modules", { recursive: true });
+        await Deno.mkdir(appRoot + "/nord/modules", { recursive: true });
         await Deno.writeTextFile(
-          appRoot + "/floorp/modules/UpdateUtils.sys.mjs",
+          appRoot + "/nord/modules/UpdateUtils.sys.mjs",
           'case "NORA_UPDATE_HOST": replacement = `REPLACE_THIS_NORA_UPDATE_HOST_TARGET_PLACEHOLDER`.trim(); break;',
         );
       }, async (app) => {
@@ -161,11 +161,11 @@ Deno.test({
       );
       assertEquals(result.publicationAuthorized, false);
       assertEquals(result.updateWriterEligible, false);
-      const filename = "floorp-daylight-linux-x86_64-private.tar.xz";
+      const filename = "nord-daylight-linux-x86_64-private.tar.xz";
       const archive = out + "/" + filename;
       assertEquals(result.archive, { filename, ...await sha256File(archive) });
       const read = (file: string) =>
-        checked("tar", ["-xJOf", archive, "floorp/" + file]);
+        checked("tar", ["-xJOf", archive, "nord/" + file]);
       assertEquals(
         (await read("modules/UpdateUtils.sys.mjs")).includes(
           "updates.floorp.app/browser/daylight/",

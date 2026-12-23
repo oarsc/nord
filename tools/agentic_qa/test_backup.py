@@ -116,7 +116,7 @@ class Backup(unittest.TestCase):
         self.assertEqual((CASE["fixture"], CASE["automation"]), ("fresh", "auto"))
         self.assertEqual((UPGRADE["fixture"], UPGRADE["automation"]), ("previous-stable", "browser"))
         self.assertEqual(CASE["steps"], ["startup", "recent-backup"])
-        self.assertFalse(backup.PREFS["floorp.workspaces.enabled"])
+        self.assertFalse(backup.PREFS["nord.workspaces.enabled"])
         for steps in (["startup", "recent-backup", "tabs"], ["startup", "navigate", "recent-backup"]):
             expected = {key: True for step in steps for key in OPERATIONS[step]}
             with self.subTest(steps=steps), self.assertRaises(ValueError):
