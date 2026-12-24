@@ -89,8 +89,8 @@ def brand_texts(name: str, daylight: bool) -> dict[str, str]:
 
 def polygons(source_svg: str) -> str:
     items = re.findall(r"<polygon[^>]*/>", source_svg)
-    if len(items) != 7:
-        raise RuntimeError(f"expected 7 icon polygons, found {len(items)}")
+    if not items:
+        raise RuntimeError("no icon polygons found in source SVG")
     return "\n".join(items)
 
 

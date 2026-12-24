@@ -2,8 +2,8 @@
 
 Generated brand assets for the Floorp → Nord rebranding, produced from
 [`source/nord-icono.svg`](source/nord-icono.svg) (the white icon variant
-supplied in `/home/oar/Downloads/nord-icono-white.svg`, SHA-256
-`312aacab703870996c0d5a0ecb546159a6da811ccc196c6a74d9bc440844afa9`).
+supplied in `/home/oar/Downloads/nord-icono-white2.svg`, SHA-256
+`da94ef03f56cf44998fb7f136f71992ba954e5e8822546aaaa3162c4b2c6c8a0`).
 
 This folder is the single source for the logo, favicon, icon set and installer
 icons. Nothing here is wired into the application or Runtime yet; later phases
@@ -98,6 +98,15 @@ It copies the `gecko/` assets into `chrome://branding/content/` (mapping
 `floorp-pb-toolbar-icon.ico`), writes the en-US `brand.properties`,
 `brand.dtd` and `brand.ftl` files, updates `updater.ini`, and sets
 `[App] Name=Nord` in `application.ini`.
+
+The Floorp Runtime Fluent transform rewrites literal `Firefox` to `Floorp` and
+`Mozilla` to `Ablaze` in formatted text. For `en-GB`, the Mozilla language pack
+therefore still rendered `Floorp` even with Nord's `en-US` files. `locales/en-GB/`
+holds the affected Fluent resources with visible literal `Firefox` values
+replaced by `Nord`; `branding.ts` copies them to `browser/nord-l10n/en-GB/` and
+generates that locale's `brand.ftl`. `NordLocaleOverrides.sys.mts` registers
+this directory as a shadow source after the active `en-GB` language pack, inside
+its metasource, so the overrides win without mutating the signed language pack.
 
 ## Firefox source branding
 
