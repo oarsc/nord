@@ -13,6 +13,16 @@ export const NORD_GECKO_ASSETS_DIR = path.join(
   "gecko",
 );
 
+export const NORD_LOCALE_OVERRIDES_DIR = path.join(
+  PATHS.root,
+  "branding",
+  "nord",
+  "locales",
+);
+
+/** Locale-override files live under `browser/nord-l10n/<locale>/` (resource://app/nord-l10n/). */
+export const NORD_L10N_OVERRIDES_RELATIVE = path.join("browser", "nord-l10n");
+
 export const NORD_CONTENT_BRANDING_RELATIVE = path.join(
   "browser",
   "chrome",
@@ -135,6 +145,71 @@ const BRAND_TEXT_PATHS: ReadonlyArray<
     path.join("browser", "localization", "en-US", "branding", "brand.ftl"),
   ],
 ];
+
+function updateToolkitBrandings(root: string): void {
+  const brandingsPath = path.join(
+    root,
+    "localization",
+    "en-US",
+    "toolkit",
+    "branding",
+    "brandings.ftl",
+  );
+  if (!exists(brandingsPath)) return;
+  const content = Deno.readTextFileSync(brandingsPath);
+  const updated = content.replace(
+    /^-firefoxlabs-brand-name\s*=.*$/m,
+    "-firefoxlabs-brand-name = Nord Labs",
+  );
+  if (updated !== content) Deno.writeTextFileSync(brandingsPath, updated);
+}
+
+async function copyLocaleOverrides(
+  root: string,
+  texts: NordBrandTexts,
+): Promise<void> {
+  if (!exists(NORD_LOCALE_OVERRIDES_DIR)) return;
+
+  const targetRoot = path.join(root, NORD_L10N_OVERRIDES_RELATIVE);
+  const copyTree = async (sourceDir: string, targetDir: string) => {
+    await Deno.mkdir(targetDir, { recursive: true });
+    for await (const entry of Deno.readDir(sourceDir)) {
+      const source = path.join(sourceDir, entry.name);
+      const target = path.join(targetDir, entry.name);
+      if (entry.isDirectory) {
+        await copyTree(source, target);
+      } else if (entry.isFile) {
+        await Deno.copyFile(source, target);
+      }
+    }
+  };
+
+  for await (const localeEntry of Deno.readDir(NORD_LOCALE_OVERRIDES_DIR)) {
+    if (
+      !localeEntry.isDirectory ||
+      !/^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/.test(localeEntry.name)
+    ) {
+      continue;
+    }
+    const targetLocaleDir = path.join(targetRoot, localeEntry.name);
+    try {
+      await Deno.remove(targetLocaleDir, { recursive: true });
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+    await copyTree(
+      path.join(NORD_LOCALE_OVERRIDES_DIR, localeEntry.name),
+      targetLocaleDir,
+    );
+    const brandFtlPath = path.join(
+      targetLocaleDir,
+      "branding",
+      "brand.ftl",
+    );
+    await Deno.mkdir(path.dirname(brandFtlPath), { recursive: true });
+    await Deno.writeTextFile(brandFtlPath, texts.ftl);
+  }
+}
 
 function updateUpdaterStrings(root: string, names: NordBrandNames): void {
   const updaterIni = path.join(root, "updater.ini");
@@ -306,6 +381,8 @@ export async function run(options: BrandingRunOptions = {}): Promise<void> {
     );
   }
   updateUpdaterStrings(root, names);
+  updateToolkitBrandings(root);
+  await copyLocaleOverrides(root, texts);
 
   logger.success(
     `Applied ${names.fullName} branding to ${root} (${copied} assets)`,

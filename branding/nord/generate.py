@@ -113,8 +113,8 @@ def sha256(path: Path) -> str:
 
 def parse_polygons(svg_text: str) -> list[str]:
     polygons = re.findall(r"<polygon[^>]*/>", svg_text)
-    if len(polygons) != 7:
-        raise ValueError(f"expected 7 polygons in source icon, found {len(polygons)}")
+    if not polygons:
+        raise ValueError("no polygons found in source icon")
     return polygons
 
 

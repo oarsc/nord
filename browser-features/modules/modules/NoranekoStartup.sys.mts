@@ -170,6 +170,17 @@ export function onFinalUIStartup(): void {
   ChromeUtils.importESModule(
     "resource://noraneko/modules/i18n/I18n-Utils.sys.mjs",
   );
+  try {
+    const { installNordLocaleOverrides } = ChromeUtils.importESModule(
+      "resource://noraneko/modules/i18n/NordLocaleOverrides.sys.mjs",
+    ) as { installNordLocaleOverrides: () => void };
+    installNordLocaleOverrides();
+  } catch (error) {
+    console.error(
+      "[NoranekoStartup] Failed to install Nord locale overrides:",
+      error,
+    );
+  }
 
   try {
     const { FloorpRemoteNotificationService } = ChromeUtils.importESModule(
