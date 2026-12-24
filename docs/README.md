@@ -1,6 +1,6 @@
 # Nord repository documentation
 
-See the [build guide](https://docs.floorp.app/docs/building/) to set up Nord locally and the [contribution guide](../.github/CONTRIBUTING.md) for contribution and localization workflows.
+See the build commands in the [README](../README.md#build-from-source) to set up Nord locally and the [contribution guide](../.github/CONTRIBUTING.md) for contribution and localization workflows.
 
 ## Development
 

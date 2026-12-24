@@ -1,6 +1,6 @@
 # Nord development
 
-Nord adds browser features to Firefox. Start with the [build guide](https://docs.floorp.app/docs/building/), the [contribution guide](.github/CONTRIBUTING.md), and the [repository documentation](docs/README.md).
+Nord adds browser features to Firefox. Start with the build commands below, the [contribution guide](.github/CONTRIBUTING.md), and the [repository documentation](docs/README.md).
 
 ## Commands
 
