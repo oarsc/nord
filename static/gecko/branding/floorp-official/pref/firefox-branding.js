@@ -4,10 +4,8 @@
 
 // This file contains branding-specific prefs.
 
-pref("startup.homepage_override_url", "https://blog.floorp.app");
-pref("floorp.startup.homepage_override_url.ja", "https://blog.floorp.app/ja");
-pref("startup.homepage_welcome_url", "about:welcome | https://blog.floorp.app");
-pref("startup.homepage_welcome_url.additional", "https://floorp.app/privacy");
+pref("startup.homepage_override_url", "https://github.com/oarsc/nord");
+pref("startup.homepage_welcome_url", "about:welcome");
 // Interval: Time between checks for a new version (in seconds)
 pref("app.update.interval", 43200); // 12 hours
 // Give the user x seconds to react before showing the big UI. default=192 hours
@@ -19,10 +17,10 @@ pref("app.update.promptWaitTime", 691200);
 // wizard.
 
 
-pref("app.update.url.manual", "https://floorp.app");
-pref("app.update.url.details", "https://blog.floorp.app/categories/release");
-pref("app.releaseNotesURL", "https://blog.floorp.app/categories/release");
-pref("app.releaseNotesURL.aboutDialog", "https://blog.floorp.app/categories/release");
+pref("app.update.url.manual", "https://github.com/oarsc/nord/releases");
+pref("app.update.url.details", "https://github.com/oarsc/nord/releases");
+pref("app.releaseNotesURL", "https://github.com/oarsc/nord/releases");
+pref("app.releaseNotesURL.aboutDialog", "https://github.com/oarsc/nord/releases");
 
 // The number of days a binary is permitted to be old
 // without checking for an update.  This assumes that

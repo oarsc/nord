@@ -1,260 +1,78 @@
 # Nord Browser
 
-A browser built for keeping the Open, Private and Sustainable Web alive. Based on Mozilla Firefox.
+Nord is a personal fork of [Floorp Browser](https://github.com/Floorp-Projects/Floorp),
+which is based on Mozilla Firefox. It keeps Floorp's feature layer and the
+prebuilt Floorp Runtime (`floorp-runtime`, unchanged) and applies its own
+name, icon and branding on top.
 
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![License][license-shield]][license-url]
-[![Crowdin](https://badges.crowdin.net/floorp-browser/localized.svg)](https://crowdin.com/project/floorp-browser)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Floorp-Projects/Floorp)
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-
-[contributors-shield]: https://img.shields.io/github/contributors/Floorp-Projects/Floorp.svg?style=for-the-badge
-[contributors-url]: https://github.com/Floorp-Projects/Floorp/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/Floorp-Projects/Floorp?style=for-the-badge
-[forks-url]: https://github.com/Floorp-Projects/Floorp/network/members
-[stars-shield]: https://img.shields.io/github/stars/Floorp-Projects/Floorp.svg?style=for-the-badge
-[stars-url]: https://github.com/Floorp-Projects/Floorp/stargazers
-[issues-shield]: https://img.shields.io/github/issues/Floorp-Projects/Floorp.svg?style=for-the-badge
-[issues-url]: https://github.com/Floorp-Projects/Floorp/issues
-[license-shield]: https://img.shields.io/github/license/Floorp-Projects/Floorp.svg?style=for-the-badge
-[license-url]: https://github.com/Floorp-Projects/Floorp/blob/main/LICENSE
-
-<!-- PROJECT LOGO -->
-<br />
 <div align="center">
-  <a href="https://github.com/Floorp-Projects/Floorp">
-    <img src="https://avatars.githubusercontent.com/u/94953125?s=200&v=4" alt="Logo" width="150" height="150">
-  </a>
-
-  <h3 align="center">Nord Browser </h3>
-
-  <p align="center">
-    A browser built for keeping the Open, Private and Sustainable Web alive. Based on Mozilla Firefox.
-    <br />
-    <br />
-    <a href="https://floorp.app">Official Site</a>
-    ・
-    <a href="#-download--install">Download</a>
-    ・
-    <a href="https://blog.floorp.app">Blog & Release Notes</a>
-    ・
-    <a href="https://discord.floorp.app">Official Discord</a>
-    ・
-    <a href="https://docs.floorp.app">Documentation</a>
-  </p>
+  <img src="branding/nord/logos/Nord_Logo_B_Light.svg" alt="Nord logo" width="150" height="150">
 </div>
 
-## 📄 Sponsorship
+## Status
 
-Nord Browser is a free and open-source project. If you like Nord Browser, please consider sponsoring us. Your sponsorship will help us to continue development and pay for the server costs. You may advertise if you continuously sponsor a minimum of $100 per month.
+Nord is a work in progress and a personal project. There are no official
+downloads, installers, package-manager entries or update channels yet:
+anything that previously pointed at Floorp's website, releases, winget /
+Scoop / Homebrew / Flatpak / AUR packages or sponsors was inherited from
+upstream and has been removed rather than rebranded.
 
-- [GitHub Sponsors](https://github.com/sponsors/Ryosuke-Asano)
+Automatic updates are disabled by default (`app.update.auto` and
+`app.update.service.enabled` in `static/gecko/pref/override.ini`) so a Nord
+build never updates itself into a Floorp build. To ship updates later, set
+up a Nord update channel (MAR signing keys plus an update host), point the
+update prefs at it and re-enable those prefs.
 
-<h2> 💕 Special Sponsors </h2>
-<div align="left" style="display: flex; flex-wrap: wrap;">
-  <a href="https://www.cube-soft.jp/" style="margin: 10px; overflow: hidden; padding: 0px 30px;">
-    <img src="https://avatars.githubusercontent.com/u/346808?s=200&v=4" alt="CubeSoft, Inc." width="100" height="100">
-    <h4 style="text-align: center;">CubeSoft, Inc.</h4>
-  </a>
-  <a href="https://1password.com/" style="margin: 10px; overflow: hidden; padding: 0px 30px;">
-    <img src="https://avatars.githubusercontent.com/1Password?s=200&v=4" alt="1Password" width="100" height="100">
-    <h4 style="text-align: center;">1Password</h4>
-  </a>
-  <a href="https://signpath.io/" style="margin: 10px; overflow: hidden; padding: 0px 30px;">
-    <img src="https://avatars.githubusercontent.com/u/34448643?s=200&v=4" alt="SignPath" width="100" height="100">
-    <h4 style="text-align: center;">SignPath</h4>
-  </a>
-</div>
+## Build from source
 
-## Infrastructure Sponsors
+Nord's dev workflow is orchestrated by `feles-build` (a Deno task). It
+downloads a prebuilt Floorp Runtime for your platform and builds Nord's
+assets on top of it; it does not compile Firefox from source.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/ishosting-light.svg">
-  <img src="docs/assets/sponsors/ishosting-dark.svg" alt="is*hosting" width="200" height="41">
-</picture>
-
-[is\*hosting](https://ishosting.com/en) supports Nord’s development, builds,
-and testing through its Hosting for Good program.
-
-## ⚡ Get Started
-
-### 💻 Supported Operating Systems & Requirements
-
-Nord Browser is available for Windows, macOS, and Linux. You can install it by running the installer or by extracting the archive.
-
-#### Windows
-
-- Windows 10 or later. (Windows 7 and 8 are not supported)
-
-- x86_64 CPU architecture. AArch64 is not supported.
-
-- Nord provides a `.exe` installer, `winget`, and `Scoop` installation options.
-
-Winget install command:
-
-```
-winget install Ablaze.Floorp
+```sh
+deno install --allow-scripts   # Install dependencies
+deno task feles-build dev      # Dev mode with HMR
+deno task feles-build stage    # Production assets, browser in dev mode
 ```
 
-Winget repository provided by [@Hibi_10000](https://github.com/Hibi-10000)
+See the [repository documentation](docs/README.md) for architecture,
+tests and feature-specific guides. The upstream
+[Floorp building guide](https://docs.floorp.app/docs/building/) describes
+the same `feles-build` workflow Nord inherits.
 
-Scoop install command:
+## Contributing
 
-```
-scoop bucket add extras
-scoop install extras/floorp
-```
+Please check [`CONTRIBUTING.md`](.github/CONTRIBUTING.md). Bugs specific to
+Nord belong in [this repository's issues](https://github.com/oarsc/nord/issues);
+bugs that also happen in Floorp or Firefox belong upstream.
 
-Scoop repository provided by [@SegoCode](https://github.com/SegoCode)
-
-**Nord has obtained a Certum Open Source Code Signing Certificate. The official Nord installer is signed by "Open Source Developer, Ryosuke Asano".**
-
-#### macOS
-
-- macOS 10.15 or later.
-
-- x86_64 CPU & ARM64 CPU architecture. Nord provides a Universal build for both architectures.
-
-Homebrew install command:
-
-```
-brew install --cask floorp
-```
-
-**After version 11.0.0, Nord has obtained Apple Notarization & Certification. This means that you can install Nord without any warning messages. Additionally, Nord now includes an auto-update system.**
-
-#### Linux
-
-- Debian-based distributions (such as Ubuntu and Linux Mint) and Arch-based distributions (such as Manjaro) are supported.
-
-- x86_64 & AArch64 CPU architecture.
-
-- Nord Browser Requirements: [Firefox system requirements](https://www.mozilla.org/firefox/system-requirements/)
-
-Supported package managers:
-
-- PPA (Ubuntu, Linux Mint, etc.): https://ppa.floorp.app
-- Flatpak (most Linux distributions): https://flathub.org/apps/one.ablaze.floorp
-- Tarball (most Linux distributions): https://github.com/Floorp-Projects/Floorp/releases/latest
-- AUR bin (Arch-based distributions): https://aur.archlinux.org/packages/floorp-bin/ **Unofficial**
-- AUR (Arch-based distributions): https://aur.archlinux.org/packages/floorp/ **Unofficial**
-- SBo bin (Slackware-based distributions): https://slackbuilds.org/repository/15.0/network/floorp-bin/ **Unofficial**
-
-### 📥 Download & 📦 Install
-
-You can download the latest version of Nord Browser from the official website: [Nord.app](https://floorp.app/download) or from the [GitHub Releases](https://github.com/Floorp-Projects/Floorp/releases) page.
-
----
-
-## 📖 Documentation
-
-For more detailed information and guidance, check out our [Nord Documentation Wiki](https://docs.floorp.app).
-
-### 📝 License
+## License
 
 [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/)
 
-- Floorp's name is a registered trademark of Floorp's developer, and Floorp's logo is protected by copyright. Nord is an independent fork of Floorp Browser and is not affiliated with Floorp's developers.
+- Floorp's name is a registered trademark of Floorp's developer, and
+  Floorp's logo is protected by copyright. Nord is an independent fork of
+  Floorp Browser and is not affiliated with Floorp's developers (Ablaze).
+- Nord Browser is based on Mozilla Firefox. Nord Browser is not affiliated
+  with Mozilla & Mozilla Firefox.
+- Nord uses Mozilla Firefox's source code and other open-source projects.
 
-- Nord Browser is based on Mozilla Firefox. Nord Browser is not affiliated with Mozilla & Mozilla Firefox.
+### License notices
 
-- Nord uses Mozilla Firefox's source code and other open-source projects. See [Nord License Notices](#-nord-license-notices-)
+Nord utilizes various open-source projects, including:
 
-### 📧 Contact
-
-- [Official Nord Twitter](https://twitter.com/Floorp_Browser)
-
-- [Official Nord Discord](https://discord.floorp.app)
-
-### 📜 Privacy Policy
-
-- [Nord Privacy Policy](https://floorp.app/privacy)
-
-### 📜 About Forks
-
-- Nord is independent of Mozilla Firefox. Nord is not affiliated with Mozilla & Mozilla Firefox.
-
-- Nord is a fork of [Floorp Browser](https://github.com/Floorp-Projects/Floorp) and is not affiliated with its developers.
-
----
-
-## 🌟 Contributing
-
-Please also check [`CONTRIBUTING.md`](https://github.com/Floorp-Projects/Floorp/blob/main/.github/CONTRIBUTING.md) for more details on how to contribute.
-
-For localization contributions, see [Localization](.github/CONTRIBUTING.md#localization).
-
-### 🧰 How to Start Development
-
-Nord's dev workflow is orchestrated by `feles-build` (a Deno task).
-
-To build and run Nord, follow the [Building section of the documentation](https://docs.floorp.app/docs/building/).
-
-For architecture, tests, and feature-specific guides, see the [repository documentation](docs/README.md).
-
-#### Useful commands
-
-- `deno task feles-build stage` (build production assets, run browser in dev mode)
-- `deno task feles-build build --phase before-mach` (production assets step)
-- `deno task feles-build build --phase after-mach` (post-build injection step)
-
-### 🐛 Reporting Bugs
-
-- If you find a bug, please report it to the [Issues](https://github.com/Floorp-Projects/Floorp/issues) page.
-
----
-
-## 📄 Nord License Notices 📄
-
-Nord utilizes various open-source projects. Below is a comprehensive list of the open-source projects used in Nord.
-
-Please note that while some of the software listed below is not included in Nord itself, it is instead downloaded from the internet. Additionally, Nord provides a list of recommended add-ons for users to install.
-
-### 🦊 Mozilla Firefox
-
-- [Mozilla Firefox](https://www.mozilla.org/en-US/firefox/new/)
-- [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/)
-- Authors: [Mozilla & Contributors](https://www.mozilla.org/credits/)
-
-### 🐈 NyanRus Noraneko (Testhead of Floorp 12)
-
-- [Noraneko](https://github.com/nyanrus/noraneko-runtime)
-- [Mozilla Public License 2.0](https://github.com/nyanrus/noraneko-runtime/blob/main/LICENSE)
-- Author: [NyanRus](https://github.com/nyanrus)
-
-### 🎨 Firefox UI FIX (Lepton)
-
-- [Firefox UI FIX (Lepton)](https://github.com/black7375/Firefox-UI-Fix)
-- [Mozilla Public License 2.0](https://github.com/black7375/Firefox-UI-Fix/blob/master/LICENSE)
-- Author: [black7375](https://github.com/black7375)
-
-### 📦 userChromeCSS Loader
-
-- [userChromeCSS Loader](floorp/browser/base/content/browser-chromeCSS.js)
-- [MIT](floorp/browser/base/content/browser-chromeCSS.js)
-- Author: Griever
-
-Notice: if you are a developer of "userChromeCSS Loader", please contact us so that we can add your name and website to the list.
-
-### 📦 Paxmod
-
-- [Paxmod](https://github.com/numirias/paxmod)
-- [MIT](https://github.com/numirias/paxmod/blob/master/LICENSE)
-- Author: [numirias](https://github.com/numirias/)
-
-Notice: If you are a maintainer of any listed component and your name or license is missing or incorrect, please contact us.
-
-### 📦 Fushra Pulse
-
-- [Fushra Pulse](https://pulsebrowser.app/)
-- [Mozilla Public License 2.0](https://github.com/pulse-browser/browser/blob/main/LICENSE)
-- Author: [Fushra](https://github.com/Fushra)
-
-## Star History
-
-[![Star History Chart](https://star-history.dera.page/svg?repos=Floorp-Projects/Floorp&type=date&legend=top-left)](https://star-history.dera.page/#Floorp-Projects/Floorp&type=date&legend=top-left)
+- [Mozilla Firefox](https://www.mozilla.org/en-US/firefox/new/) —
+  [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/), Mozilla & Contributors
+- [Noraneko](https://github.com/nyanrus/noraneko-runtime) (testhead of
+  Floorp 12) — [MPL 2.0](https://github.com/nyanrus/noraneko-runtime/blob/main/LICENSE),
+  author [NyanRus](https://github.com/nyanrus)
+- [Firefox UI FIX (Lepton)](https://github.com/black7375/Firefox-UI-Fix) —
+  [MPL 2.0](https://github.com/black7375/Firefox-UI-Fix/blob/master/LICENSE),
+  author [black7375](https://github.com/black7375)
+- userChromeCSS Loader — MIT
+- [Paxmod](https://github.com/numirias/paxmod) —
+  [MIT](https://github.com/numirias/paxmod/blob/master/LICENSE),
+  author [numirias](https://github.com/numirias/)
+- [Fushra Pulse](https://pulsebrowser.app/) —
+  [MPL 2.0](https://github.com/pulse-browser/browser/blob/main/LICENSE),
+  author [Fushra](https://github.com/Fushra)
