@@ -9,6 +9,7 @@ import { TabSizeSpecification } from "./sizeSpecification";
 import { TabDoubleClickClose } from "./doubleClickClose";
 import { TabPinnedTabCustomization } from "./pinnedTabCustomization";
 import { TabCloseButton } from "./closeButton";
+import { TabContextMenuCleanup } from "./contextMenu";
 import { noraComponent, NoraComponentBase } from "#features-chrome/utils/base";
 
 @noraComponent(import.meta.hot)
@@ -20,6 +21,7 @@ export default class Tab extends NoraComponentBase {
     new TabDoubleClickClose();
     new TabPinnedTabCustomization();
     new TabCloseButton();
+    new TabContextMenuCleanup();
     this.checkAndShowWelcomePage();
   }
 

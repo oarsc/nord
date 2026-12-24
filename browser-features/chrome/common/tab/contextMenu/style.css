@@ -1,0 +1,10 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Keep native menu nodes in place so Firefox and Nord features can still update
+ * their state, while the per-option preferences control visibility. */
+#tabContextMenu [data-nord-tab-context-option-hidden="true"],
+#tabContextMenu [data-nord-tab-context-separator-hidden="true"] {
+  display: none !important;
+}

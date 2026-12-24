@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+area: tab-context-menu-options
+items:
+  - id: option-toggles
+    spec: browser-features/chrome/common/tab/contextMenu/test/tabContextMenuCleanup.test.ts
+    purpose: Per-option browser.tabs.menu.* preferences hide or show the selected tab context-menu actions without leaving stray separators.
+    modes: [pr, stable]
+    targets: [linux-x64, windows-x64, macos-arm64, linux-arm64, macos-x64]
+    exclusions: {}
+    required: true
+    automation: auto
+    fixture: fresh
+    steps: [startup, tabs]
+    expect: { ready: true, tab_roundtrip: true }
+    observation: In about:config verify browser.tabs.menu.ai-chatbox, bookmark-tab, open-tab-in-external-browser, select-all-tabs, share, duplicate-tab and new-tab-to-right default to true and their actions appear in the tab context menu. Set each preference to false and verify only its action disappears with no dangling separators while other actions still work, including the selected-tab variants Bookmark Tabs and Duplicate Tabs.
+    cleanup: Quit Nord and discard the disposable profile.
