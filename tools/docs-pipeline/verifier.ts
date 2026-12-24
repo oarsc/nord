@@ -204,7 +204,7 @@ function verifyText(
   if (!SOURCE_PATH_PATTERN.test(text)) {
     issues.push({
       path: filePath,
-      message: "generated docs must include at least one Floorp source path",
+      message: "generated docs must include at least one Nord source path",
     });
   }
 
@@ -430,8 +430,8 @@ function normalizeVolatileGeneratedText(text: string): string {
       'floorp_commit: "__FLOORP_COMMIT__"',
     )
     .replace(
-      /^Inventory generated from Floorp commit `[^`]+`\.$/m,
-      "Inventory generated from Floorp commit `__FLOORP_COMMIT__`.",
+      /^Inventory generated from Nord commit `[^`]+`\.$/m,
+      "Inventory generated from Nord commit `__FLOORP_COMMIT__`.",
     );
 }
 

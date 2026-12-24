@@ -1,12 +1,12 @@
 ---
-title: "Floorp OS API Layer"
-sidebar_label: "Floorp OS API"
+title: "Nord OS API Layer"
+sidebar_label: "Nord OS API"
 floorp_commit: "ae4b9b8c41a09e91042b2f616089a5316ec907c8"
 generated: true
 ---
-# Floorp OS API Layer
+# Nord OS API Layer
 
-Floorp OS API is documented as a special integration layer for local applications, MCP servers, and other automation clients that need controlled access to Floorp browser state. It is not a normal settings page or chrome UI feature. The source inventory backs the local HTTP/JSON boundary, route namespaces, browser automation behavior, OS Automotor manager, and settings surface.
+Nord OS API is documented as a special integration layer for local applications, MCP servers, and other automation clients that need controlled access to Nord browser state. It is not a normal settings page or chrome UI feature. The source inventory backs the local HTTP/JSON boundary, route namespaces, browser automation behavior, OS Automotor manager, and settings surface.
 
 ## Ownership And Source Boundaries
 
@@ -20,14 +20,14 @@ The server, router, shared automation route registry, OS Automotor manager, and 
 
 ## Integration Boundary
 
-From the source inventory, Floorp OS API should be treated as a privileged local integration boundary rather than a web page feature. The route namespaces below describe the browser-facing surface that local clients can use. MCP-server usage is a docs requirement for this layer, but the current inventory does not define MCP packaging, authentication storage, or startup policy.
+From the source inventory, Nord OS API should be treated as a privileged local integration boundary rather than a web page feature. The route namespaces below describe the browser-facing surface that local clients can use. MCP-server usage is a docs requirement for this layer, but the current inventory does not define MCP packaging, authentication storage, or startup policy.
 
 Source-backed implementation boundaries:
 
 - HTTP server behavior is owned by `browser-features/modules/modules/os-server/server.sys.mts:6`.
 - Route registration and path matching are owned by `browser-features/modules/modules/os-server/router.sys.mts:49`.
 - Shared tab and scraper automation routes are owned by `browser-features/modules/modules/os-server/shared/routes.sys.mts:173`.
-- Floorp OS process management is owned by `browser-features/modules/modules/os-automotor/OSAutomotor-manager.sys.mts:6`.
+- Nord OS process management is owned by `browser-features/modules/modules/os-automotor/OSAutomotor-manager.sys.mts:6`.
 - The settings surface is owned by `browser-features/pages-settings/src/app/floorp-os/page.tsx:44`.
 
 ## Route Namespaces
@@ -84,11 +84,11 @@ Source: `browser-features/modules/modules/os-server/workspaces/routes.sys.mts`
 
 | Method | Route | Purpose |
 |---|---|---|
-| GET | `/workspaces` | Reads or switches Floorp workspace state. |
-| POST | `/workspaces/:id/switch` | Reads or switches Floorp workspace state. |
-| GET | `/workspaces/current` | Reads or switches Floorp workspace state. |
-| POST | `/workspaces/next` | Reads or switches Floorp workspace state. |
-| POST | `/workspaces/previous` | Reads or switches Floorp workspace state. |
+| GET | `/workspaces` | Reads or switches Nord workspace state. |
+| POST | `/workspaces/:id/switch` | Reads or switches Nord workspace state. |
+| GET | `/workspaces/current` | Reads or switches Nord workspace state. |
+| POST | `/workspaces/next` | Reads or switches Nord workspace state. |
+| POST | `/workspaces/previous` | Reads or switches Nord workspace state. |
 
 ### tabs shared automation
 
@@ -220,4 +220,4 @@ Visible tab automation and scraper automation intentionally share many route nam
 - `tools/os-test/run_verify_os_server_full_wrapper.ts`
 - `tools/dev-tool.ts`
 
-The full OS API verifier exercises real local HTTP calls against a running Floorp OS server. Use those verification sources when changing route behavior, browser automation semantics, or MCP integration assumptions.
+The full OS API verifier exercises real local HTTP calls against a running Nord OS server. Use those verification sources when changing route behavior, browser automation semantics, or MCP integration assumptions.

@@ -31,7 +31,7 @@ export async function seedCodexDocs(
       sidebar_label: sidebarLabelForPage(pagePath),
       body: !DETERMINISTIC_PAGES.has(pagePath)
         ? prosePageStub(pagePath, inventory)
-        : "This page is generated deterministically from the Floorp inventory.",
+        : "This page is generated deterministically from the Nord inventory.",
     })),
   };
 
@@ -127,9 +127,9 @@ function buildCodexGenerationPrompt(
   );
 
   return [
-    "# Floorp Developer Docs Architecture Authoring Task",
+    "# Nord Developer Docs Architecture Authoring Task",
     "",
-    "You are updating generated English MDX pages under Floorp's docs directory.",
+    "You are updating generated English MDX pages under Nord's docs directory.",
     "This is a narrow CI documentation generation step, not a repository development session.",
     "Do not apply repository four-phase workflows, do not spawn subagents, do not run tests, and do not perform broad repository searches.",
     "Use only the inventory, the source files listed below, and the target MDX page.",
@@ -151,7 +151,7 @@ function buildCodexGenerationPrompt(
     "- Edit only the output files listed above.",
     "- Keep the existing frontmatter.",
     "- Write English developer documentation.",
-    "- Cite Floorp source paths inline for architectural claims.",
+    "- Cite Nord source paths inline for architectural claims.",
     "- Use only exact file paths from the allowed source list as citations; do not cite directories.",
     "- Do not invent commands, APIs, files, ports, or behavior.",
     "- Do not include LLM service endpoint URLs, keys, prompt payloads, raw model responses, or secret values.",
@@ -232,7 +232,7 @@ function titleForPage(pagePath: string): string {
     case "development/directories/tools-and-ci.mdx":
       return "Tools & CI Directories";
     case "development/directories/floorp-os-api.mdx":
-      return "Floorp OS API Layer";
+      return "Nord OS API Layer";
     case "development/directories/static-gecko.mdx":
       return "Static Gecko Directory";
     case "development/features/browser-features/overview.mdx":
@@ -305,7 +305,7 @@ function sidebarLabelForPage(pagePath: string): string {
     case "development/directories/tools-and-ci.mdx":
       return "Tools & CI";
     case "development/directories/floorp-os-api.mdx":
-      return "Floorp OS API";
+      return "Nord OS API";
     case "development/directories/static-gecko.mdx":
       return "Static Gecko";
     case "development/features/browser-features/overview.mdx":
