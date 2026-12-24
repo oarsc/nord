@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+area: tab-close-button
+items:
+  - id: hide-close-button
+    spec: browser-features/chrome/common/tab/closeButton/test/tabCloseButton.test.ts
+    purpose: Enabling browser.tabs.closeButton hides the cross from tabs while keyboard shortcuts and middle-click continue to close them.
+    modes: [pr, stable]
+    targets: [linux-x64, windows-x64, macos-arm64, linux-arm64, macos-x64]
+    exclusions: {}
+    required: true
+    automation: auto
+    fixture: fresh
+    steps: [startup, tabs]
+    expect: { ready: true, tab_roundtrip: true }
+    observation: In about:config verify browser.tabs.closeButton defaults to false and tabs show their close cross. Set it to true and verify the cross disappears from open and newly opened tabs in horizontal and vertical layouts. Close one tab with Ctrl+W (Cmd+W on macOS) and another with a middle-click, then verify both close and the remaining tabs still work.
+    cleanup: Quit Nord and discard the disposable profile.

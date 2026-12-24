@@ -1,0 +1,13 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Hide only the close affordance. Tabs remain closable through keyboard
+ * shortcuts and middle-click because no command or event handler is removed.
+ * The extra selectors mirror hidden-tab-close-button.css so the preference
+ * still wins over Lepton's clipped-tab hover rules. */
+#tabbrowser-tabs .tab-close-button,
+#main-window #tabbrowser-tabs :is(#tabbrowser-arrowscrollbox, #pinned-tabs-container) .tab-close-button,
+.floorp-stack-tab-close {
+  display: none !important;
+}
