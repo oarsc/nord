@@ -30,7 +30,7 @@ items:
     fixture: fresh
     steps:
       - Use only a disposable offline VM with no host integration or shared folders. With Floorp closed create the edit profile per tools/agentic_qa/README.md. Start the candidate with this profile. Allow guest-only launcher updates. Do not launch an app.
-      - Verify floorp.browser.ssb.enabled is true, pwa_container_support has variant enabled and the browser menu lists both apps under Web Apps. Confirm Settings > Web Apps shows a Container button on QA Red App. Block if missing. Force enrollment alone does not establish the variant.
+      - Verify nord.browser.ssb.enabled is true, pwa_container_support has variant enabled and the browser menu lists both apps under Web Apps. Confirm Settings > Web Apps shows a Container button on QA Red App. Block if missing. Force enrollment alone does not establish the variant.
       - Use Rename App on QA Blue App and enter QA Ocean. Confirm Rename. Before navigating check that the dialog closes, QA Ocean replaces the old name and QA Red App is unchanged.
       - Create a disposable QA container. In Settings > Web Apps change QA Red App to that container and Save. Reopen Settings and verify both rows.
       - Remove only the disposable container in Settings. Reopen Web Apps and use the inline reset on Red. Quit, restart and inspect Web Apps and the stored entries.

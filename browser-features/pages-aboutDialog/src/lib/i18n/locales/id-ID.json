@@ -1,6 +1,6 @@
 {
   "aboutDialog": {
-    "ariaLabel": "Tentang Floorp",
+    "ariaLabel": "Tentang Nord",
     "version": "Versi",
     "channel": {
       "nightly": "Nightly",
@@ -35,12 +35,12 @@
     },
     "links": {
       "releaseNotes": "Catatan Rilis",
-      "help": "Bantuan Floorp",
+      "help": "Bantuan Nord",
       "feedback": "Kirim Umpan Balik",
       "licensing": "Lisensi",
       "terms": "Ketentuan Layanan",
       "privacy": "Kebijakan Privasi"
     },
-    "trademark": "Nama Floorp merupakan merek dagang di Jepang."
+    "trademark": "Nama Nord merupakan merek dagang di Jepang."
   }
 }

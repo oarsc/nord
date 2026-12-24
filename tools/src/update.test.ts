@@ -11,7 +11,7 @@ import {
 import * as path from "@std/path";
 
 const alphaMarUrl =
-  "https://github.com/Floorp-Projects/Floorp/releases/download/alpha/floorp-windows-x86_64-full.mar";
+  "https://github.com/Floorp-Projects/Floorp/releases/download/alpha/nord-windows-x86_64-full.mar";
 const signedWindowsMetadata = {
   schema_version: 2,
   version: "148.0",
@@ -23,8 +23,8 @@ const signedWindowsMetadata = {
   arch: "x86_64",
   mar: {
     url:
-      "https://github.com/Floorp-Projects/Floorp/releases/download/v12.1.0/floorp-windows-x86_64-full.mar",
-    name: "floorp-windows-x86_64-full.mar",
+      "https://github.com/Floorp-Projects/Floorp/releases/download/v12.1.0/nord-windows-x86_64-full.mar",
+    name: "nord-windows-x86_64-full.mar",
     size: 12345678,
     sha512: "0123456789abcdef".repeat(8),
   },
@@ -151,7 +151,7 @@ Deno.test("generateUpdateXml escapes attribute values without adding XML nodes",
       metaPath,
       JSON.stringify({
         ...signedWindowsMetadata,
-        version_display: `Floorp "test" <candidate> & 'quoted'`,
+        version_display: `Nord "test" <candidate> & 'quoted'`,
       }),
     );
     generateUpdateXml(
@@ -162,7 +162,7 @@ Deno.test("generateUpdateXml escapes attribute values without adding XML nodes",
     const xml = Deno.readTextFileSync(outputPath);
     assert(
       xml.includes(
-        'displayVersion="Floorp &quot;test&quot; &lt;candidate&gt; &amp; &apos;quoted&apos;"',
+        'displayVersion="Nord &quot;test&quot; &lt;candidate&gt; &amp; &apos;quoted&apos;"',
       ),
       xml,
     );
@@ -210,7 +210,7 @@ Deno.test("offline snapshot XML carries separate Gecko, machine and display valu
     xml,
     `<?xml version="1.0" encoding="UTF-8"?>
 <updates>
-  <update type="minor" displayVersion="Floorp Daylight Snapshot 2026-12-09" appVersion="162.0b1" platformVersion="162.0b1" buildID="20261208175451" appVersion2="12.21.5-daylight.456" buildID2="019afa12-3456-7123-8123-0123456789ab">
+  <update type="minor" displayVersion="Nord Daylight Snapshot 2026-12-09" appVersion="162.0b1" platformVersion="162.0b1" buildID="20261208175451" appVersion2="12.21.5-daylight.456" buildID2="019afa12-3456-7123-8123-0123456789ab">
     <patch type="complete" URL="https://updates.example.test/daylight.mar?one=1&amp;two=2" size="1234" hashFunction="sha512" hashValue="${snapshotArtifact.mar.sha512}"/>
   </update>
 </updates>

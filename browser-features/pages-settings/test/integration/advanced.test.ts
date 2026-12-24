@@ -23,9 +23,9 @@ import {
   writes,
 } from "../../../../libs/ui/test/page-fixture.ts";
 import { route, toggle } from "./settings.test.ts";
-const GESTURE = "floorp.mousegesture.config";
-const SHORTCUT = "floorp.keyboardshortcut.config";
-const DESIGN = "floorp.design.configs";
+const GESTURE = "nord.mousegesture.config";
+const SHORTCUT = "nord.keyboardshortcut.config";
+const DESIGN = "nord.design.configs";
 const chromeExtrasFields = [
   ["autohide-tab", "autohideTab"],
   ["autohide-navbar", "autohideNavbar"],
@@ -240,7 +240,7 @@ export async function runAdvancedTests() {
   tests.push({
     name: "Tab auto unload toggles, edits numbers, and manages patterns",
     fn: async () => {
-      const key = "floorp.tabs.autoUnload";
+      const key = "nord.tabs.autoUnload";
       await route("features/performance", "#tab-auto-unload-enabled");
       await toggle("#tab-auto-unload-enabled", key, "enabled");
 
@@ -286,7 +286,7 @@ export async function runAdvancedTests() {
       await gesture();
       await toggle(
         '[data-setting="mouse-gesture-enabled"]',
-        "floorp.mousegesture.enabled",
+        "nord.mousegesture.enabled",
       );
       await gesture();
       assert(
@@ -296,7 +296,7 @@ export async function runAdvancedTests() {
       );
       await toggle(
         '[data-setting="mouse-gesture-enabled"]',
-        "floorp.mousegesture.enabled",
+        "nord.mousegesture.enabled",
       );
     },
   });
@@ -496,13 +496,13 @@ export async function runAdvancedTests() {
     name: "Keyboard enabled state saves and reloads",
     fn: async () => {
       await route("features/shortcuts", "#enable-shortcuts");
-      await toggle("#enable-shortcuts", "floorp.keyboardshortcut.enabled");
+      await toggle("#enable-shortcuts", "nord.keyboardshortcut.enabled");
       await route("features/shortcuts", "#enable-shortcuts");
       assert(
         !element<HTMLInputElement>("#enable-shortcuts").checked,
         "Shortcut enable reload",
       );
-      await toggle("#enable-shortcuts", "floorp.keyboardshortcut.enabled");
+      await toggle("#enable-shortcuts", "nord.keyboardshortcut.enabled");
     },
   });
   tests.push({
@@ -577,12 +577,12 @@ export async function runAdvancedTests() {
       for (const mode of ["disabled", "support", "blocking"]) {
         await click(`input[name=release-notes-mode][value=${mode}]`);
         assertEquals(
-          prefs.get("floorp.releaseNotes.mode"),
+          prefs.get("nord.releaseNotes.mode"),
           mode,
           "Release notes save",
         );
         assertEquals(
-          prefs.get("floorp.releaseNotes.choiceConfirmed"),
+          prefs.get("nord.releaseNotes.choiceConfirmed"),
           true,
           "Consent saved",
         );
@@ -601,7 +601,7 @@ export async function runAdvancedTests() {
       for (const policy of ["always", "never", "default"]) {
         await input("main select", policy);
         assertEquals(
-          prefs.get("floorp.experiments.participationPolicy"),
+          prefs.get("nord.experiments.participationPolicy"),
           policy,
           "Policy save",
         );

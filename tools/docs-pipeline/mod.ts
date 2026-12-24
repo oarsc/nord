@@ -25,8 +25,8 @@ const HELP = `
 Usage: deno task docs-pipeline <command> [options]
 
 Commands:
-  collect    Generate deterministic Floorp docs inventory JSON
-  generate   Generate Floorp developer docs MDX from an inventory
+  collect    Generate deterministic Nord docs inventory JSON
+  generate   Generate Nord developer docs MDX from an inventory
   verify     Verify inventory and optional generated MDX
   audit      Audit generated MDX with an OpenAI-compatible LLM
   codex-seed Generate deterministic docs and a Codex architecture prompt

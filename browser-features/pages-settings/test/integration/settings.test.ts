@@ -21,11 +21,11 @@ import {
 } from "../../../../libs/ui/test/page-fixture.ts";
 import i18n from "../../src/lib/i18n/i18n.ts";
 
-const DESIGN = "floorp.design.configs";
-const WORKSPACES = "floorp.workspaces.v4.config";
-const PANEL = "floorp.panelSidebar.config";
-const PWA = "floorp.browser.ssb.config";
-const MEMORY = "floorp.memory.idleReclaim";
+const DESIGN = "nord.design.configs";
+const WORKSPACES = "nord.workspaces.v4.config";
+const PANEL = "nord.panelSidebar.config";
+const PWA = "nord.browser.ssb.config";
+const MEMORY = "nord.memory.idleReclaim";
 async function dismissDialog() {
   document.dispatchEvent(
     new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
@@ -329,7 +329,7 @@ export async function runPageTests() {
     name:
       "Vertical tabs disable the stack switch without changing its saved preference",
     fn: async () => {
-      const key = "floorp.tabstacks.enabled";
+      const key = "nord.tabstacks.enabled";
       const previous = prefs.get(key);
       prefs.set(key, true);
       try {
@@ -479,8 +479,8 @@ export async function runPageTests() {
   });
   for (
     const [id, key] of [
-      ["split-view-dnd-create", "floorp.splitView.dragToSplitCreate.enabled"],
-      ["enable-tab-stacks", "floorp.tabstacks.enabled"],
+      ["split-view-dnd-create", "nord.splitView.dragToSplitCreate.enabled"],
+      ["enable-tab-stacks", "nord.tabstacks.enabled"],
       ["taskbar-tab-previews", "browser.taskbar.previews.enable"],
     ]
   ) {
@@ -514,7 +514,7 @@ export async function runPageTests() {
   });
   for (
     const [routeName, id, key, path] of [
-      ["workspaces", "enable-workspaces", "floorp.workspaces.enabled", ""],
+      ["workspaces", "enable-workspaces", "nord.workspaces.enabled", ""],
       ["workspaces", "close-popup", WORKSPACES, "closePopupAfterClick"],
       ["workspaces", "show-name", WORKSPACES, "showWorkspaceNameOnToolbar"],
       [
@@ -524,9 +524,9 @@ export async function runPageTests() {
         "exitOnLastTabClose",
       ],
       ["workspaces", "manage-bms", WORKSPACES, "manageOnBms"],
-      ["sidebar", "enable-panel", "floorp.panelSidebar.enabled", ""],
+      ["sidebar", "enable-panel", "nord.panelSidebar.enabled", ""],
       ["sidebar", "auto-unload", PANEL, "autoUnload"],
-      ["webapps", "enable-pwa", "floorp.browser.ssb.enabled", ""],
+      ["webapps", "enable-pwa", "nord.browser.ssb.enabled", ""],
       ["webapps", "show-toolbar", PWA, "showToolbar"],
       ["performance", "idle-memory-reclaim-enabled", MEMORY, "enabled"],
     ]

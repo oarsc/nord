@@ -43,7 +43,7 @@ export class NRWebContentModifierParent extends JSWindowActorParent {
               win.PopupNotifications.show(
                 this.browsingContext.topFrameElement,
                 "floorp-content-modified",
-                "Floorp.app content has been modified",
+                "Nord.app content has been modified",
                 "tab",
                 null,
                 null,

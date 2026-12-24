@@ -264,7 +264,7 @@ function generationMessages(
     {
       role: "system",
       content: [
-        "You generate source-backed developer documentation for Floorp.",
+        "You generate source-backed developer documentation for Nord.",
         "Return only valid JSON.",
         "Do not invent commands, APIs, file paths, or behavior.",
         "Every architecture claim must cite source paths from the inventory.",
@@ -276,7 +276,7 @@ function generationMessages(
         "For authored architecture and directory pages, prefer comprehensive nested explanations over shallow summaries when the inventory provides enough source evidence.",
         "Never describe the OS server or router as Hono, Express, Fastify, or another web framework unless that framework appears in an allowed source path or inventory summary.",
         "Never describe Window Actor option fields such as parent, child, matches, includeChrome, or allFrames unless those exact fields appear in the inventory.",
-        "For Floorp OS API details, distinguish route inventory from operational security behavior; do not invent MCP setup steps, token locations, body limits, timeouts, auth flows, or error mappings unless the inventory explicitly includes those facts.",
+        "For Nord OS API details, distinguish route inventory from operational security behavior; do not invent MCP setup steps, token locations, body limits, timeouts, auth flows, or error mappings unless the inventory explicitly includes those facts.",
         "Use real Markdown newlines. Do not include literal \\n or \\t escape sequences in MDX body text.",
         "Write English Docusaurus-compatible MDX body content.",
       ].join("\n"),
@@ -284,7 +284,7 @@ function generationMessages(
     {
       role: "user",
       content: JSON.stringify({
-        task: "Generate Floorp developer docs as Docusaurus-compatible MDX.",
+        task: "Generate Nord developer docs as Docusaurus-compatible MDX.",
         output_schema: {
           pages: [
             {
@@ -311,7 +311,7 @@ function singlePageMessages(
     {
       role: "system",
       content: [
-        "You write source-backed developer documentation for Floorp.",
+        "You write source-backed developer documentation for Nord.",
         "Return only the MDX body for the requested page.",
         "Do not include frontmatter, JSON, Markdown code fences around the whole page, imports, exports, JSX, or MDX expressions.",
         "Do not invent commands, APIs, file paths, or behavior.",
@@ -321,7 +321,7 @@ function singlePageMessages(
         "Do not present known drift strings as current commands or APIs.",
         "Never describe the OS server or router as Hono, Express, Fastify, or another web framework unless that framework appears in the allowed citation list.",
         "Never describe Window Actor option fields such as parent, child, matches, includeChrome, or allFrames unless the inventory explicitly includes those fields.",
-        "For Floorp OS API details, distinguish route inventory from operational security behavior; do not invent MCP setup steps, token locations, body limits, timeouts, auth flows, or error mappings unless the inventory explicitly includes those facts.",
+        "For Nord OS API details, distinguish route inventory from operational security behavior; do not invent MCP setup steps, token locations, body limits, timeouts, auth flows, or error mappings unless the inventory explicitly includes those facts.",
         "Write English Docusaurus-compatible MDX body content.",
         "Prefer comprehensive nested explanations over shallow summaries when the inventory provides enough source evidence.",
       ].join("\n"),
@@ -329,7 +329,7 @@ function singlePageMessages(
     {
       role: "user",
       content: JSON.stringify({
-        task: "Generate one Floorp developer docs page.",
+        task: "Generate one Nord developer docs page.",
         page_path: pagePath,
         page_title: titleForPage(pagePath),
         output:
@@ -811,7 +811,7 @@ function deterministicPagePlaceholder(pagePath: string): GeneratedPage {
     title: titleForPage(pagePath),
     sidebar_label: sidebarLabelForPage(pagePath),
     body:
-      "This page is generated deterministically from the Floorp docs inventory.",
+      "This page is generated deterministically from the Nord docs inventory.",
   };
 }
 
@@ -842,7 +842,7 @@ function titleForPage(pagePath: string): string {
     case "development/directories/tools-and-ci.mdx":
       return "Tools & CI Directories";
     case "development/directories/floorp-os-api.mdx":
-      return "Floorp OS API Layer";
+      return "Nord OS API Layer";
     case "development/directories/static-gecko.mdx":
       return "Static Gecko Directory";
     case "development/features/browser-features/overview.mdx":
@@ -912,7 +912,7 @@ function sidebarLabelForPage(pagePath: string): string {
     case "development/directories/tools-and-ci.mdx":
       return "Tools & CI";
     case "development/directories/floorp-os-api.mdx":
-      return "Floorp OS API";
+      return "Nord OS API";
     case "development/directories/static-gecko.mdx":
       return "Static Gecko";
     case "development/features/browser-features/overview.mdx":
@@ -1089,7 +1089,7 @@ function buildArchitectureOverview(inventory: DocsInventory): string {
   return [
     "# Architecture Overview",
     "",
-    "Floorp layers Firefox/Gecko configuration, privileged Firefox ESM modules, the startup bridge, browser chrome features, full-page settings UI, and the Floorp OS API into one browser application. This overview is generated from the docs inventory so counts and source paths stay aligned with the repository.",
+    "Nord layers Firefox/Gecko configuration, privileged Firefox ESM modules, the startup bridge, browser chrome features, full-page settings UI, and the Nord OS API into one browser application. This overview is generated from the docs inventory so counts and source paths stay aligned with the repository.",
     "",
     "## Layer Map",
     "",
@@ -1152,15 +1152,15 @@ function buildArchitectureOverview(inventory: DocsInventory): string {
     "",
     `The settings app is represented by \`browser-features/pages-settings/src/App.tsx\` and currently exposes ${inventory.features.settingsRoutes.length} collected routes. Use the generated settings catalog for route-to-component ownership.`,
     "",
-    "## Floorp OS API",
+    "## Nord OS API",
     "",
-    `The Floorp OS API route inventory is rooted at \`${inventory.floorpOsApi.server.path}\` and \`${inventory.floorpOsApi.router.path}\`. The current inventory lists ${routeCount} concrete route rows across ${inventory.floorpOsApi.routeModules.length} route namespaces.`,
+    `The Nord OS API route inventory is rooted at \`${inventory.floorpOsApi.server.path}\` and \`${inventory.floorpOsApi.router.path}\`. The current inventory lists ${routeCount} concrete route rows across ${inventory.floorpOsApi.routeModules.length} route namespaces.`,
     "",
     "| Namespace | Routes | Source |",
     "|---|---:|---|",
     ...routeNamespaceRows,
     "",
-    "The docs pipeline treats Floorp OS API as a special integration layer for local applications, MCP servers, and other automation clients. Source-backed route behavior remains owned by the server, router, shared routes, OS Automotor manager, and settings page sources listed in the Floorp OS API page.",
+    "The docs pipeline treats Nord OS API as a special integration layer for local applications, MCP servers, and other automation clients. Source-backed route behavior remains owned by the server, router, shared routes, OS Automotor manager, and settings page sources listed in the Nord OS API page.",
     "",
     "## Commands And CI",
     "",
@@ -1515,9 +1515,9 @@ function buildFloorpOsApiPage(inventory: DocsInventory): string {
     .join(", ");
 
   return [
-    "# Floorp OS API Layer",
+    "# Nord OS API Layer",
     "",
-    "Floorp OS API is documented as a special integration layer for local applications, MCP servers, and other automation clients that need controlled access to Floorp browser state. It is not a normal settings page or chrome UI feature. The source inventory backs the local HTTP/JSON boundary, route namespaces, browser automation behavior, OS Automotor manager, and settings surface.",
+    "Nord OS API is documented as a special integration layer for local applications, MCP servers, and other automation clients that need controlled access to Nord browser state. It is not a normal settings page or chrome UI feature. The source inventory backs the local HTTP/JSON boundary, route namespaces, browser automation behavior, OS Automotor manager, and settings surface.",
     "",
     "## Ownership And Source Boundaries",
     "",
@@ -1556,7 +1556,7 @@ function buildFloorpOsApiPage(inventory: DocsInventory): string {
     "",
     "## Integration Boundary",
     "",
-    "From the source inventory, Floorp OS API should be treated as a privileged local integration boundary rather than a web page feature. The route namespaces below describe the browser-facing surface that local clients can use. MCP-server usage is a docs requirement for this layer, but the current inventory does not define MCP packaging, authentication storage, or startup policy.",
+    "From the source inventory, Nord OS API should be treated as a privileged local integration boundary rather than a web page feature. The route namespaces below describe the browser-facing surface that local clients can use. MCP-server usage is a docs requirement for this layer, but the current inventory does not define MCP packaging, authentication storage, or startup policy.",
     "",
     "Source-backed implementation boundaries:",
     "",
@@ -1578,7 +1578,7 @@ function buildFloorpOsApiPage(inventory: DocsInventory): string {
         inventory.floorpOsApi.sharedAutomationRoutes.line,
       )
     }\`.`,
-    `- Floorp OS process management is owned by \`${
+    `- Nord OS process management is owned by \`${
       formatSource(
         inventory.floorpOsApi.automotorManager.path,
         inventory.floorpOsApi.automotorManager.line,
@@ -1626,7 +1626,7 @@ function buildFloorpOsApiPage(inventory: DocsInventory): string {
       `- \`${formatSource(entry.path, entry.line)}\``
     ),
     "",
-    "The full OS API verifier exercises real local HTTP calls against a running Floorp OS server. Use those verification sources when changing route behavior, browser automation semantics, or MCP integration assumptions.",
+    "The full OS API verifier exercises real local HTTP calls against a running Nord OS server. Use those verification sources when changing route behavior, browser automation semantics, or MCP integration assumptions.",
   ].join("\n");
 }
 
@@ -1646,7 +1646,7 @@ function buildStaticGeckoPage(inventory: DocsInventory): string {
   return [
     "# Static Gecko Directory",
     "",
-    "Floorp's static Gecko area contains tracked Gecko-facing configuration that belongs below the ESM, bridge, chrome UI, and pages layers. In the generated architecture inventory, the Firefox Base layer is represented by the preference override source.",
+    "Nord's static Gecko area contains tracked Gecko-facing configuration that belongs below the ESM, bridge, chrome UI, and pages layers. In the generated architecture inventory, the Firefox Base layer is represented by the preference override source.",
     "",
     "## Source Boundaries",
     "",
@@ -1667,7 +1667,7 @@ function buildStaticGeckoPage(inventory: DocsInventory): string {
     "",
     "## Preference Overrides",
     "",
-    "`static/gecko/pref/override.ini` is the source path used by the architecture inventory for Floorp's Firefox Base layer. Developer docs should cite this file when explaining Floorp defaults that are applied below browser chrome features.",
+    "`static/gecko/pref/override.ini` is the source path used by the architecture inventory for Nord's Firefox Base layer. Developer docs should cite this file when explaining Nord defaults that are applied below browser chrome features.",
     "",
     "## Version And Packaging Relationship",
     "",
@@ -1695,7 +1695,7 @@ function buildSourceInventory(inventory: DocsInventory): string {
   return [
     "# Source Inventory",
     "",
-    `Inventory generated from Floorp commit \`${inventory.floorpCommit}\`.`,
+    `Inventory generated from Nord commit \`${inventory.floorpCommit}\`.`,
     "",
     "## Source Precedence",
     "",
@@ -1717,10 +1717,10 @@ function buildSourceInventory(inventory: DocsInventory): string {
     `| Window Actor registration | \`${inventory.architecture.windowActors.source.path}\` |`,
     `| Startup bridge loader | \`${inventory.architecture.bridgeLoader.source.path}\` |`,
     `| Loader dev server | \`${inventory.architecture.loaderDevServer.source.path}\` |`,
-    `| Floorp OS local server | \`${inventory.floorpOsApi.server.path}\` |`,
-    `| Floorp OS router | \`${inventory.floorpOsApi.router.path}\` |`,
-    `| Floorp OS shared automation routes | \`${inventory.floorpOsApi.sharedAutomationRoutes.path}\` |`,
-    `| Floorp OS Automotor manager | \`${inventory.floorpOsApi.automotorManager.path}\` |`,
+    `| Nord OS local server | \`${inventory.floorpOsApi.server.path}\` |`,
+    `| Nord OS router | \`${inventory.floorpOsApi.router.path}\` |`,
+    `| Nord OS shared automation routes | \`${inventory.floorpOsApi.sharedAutomationRoutes.path}\` |`,
+    `| Nord OS Automotor manager | \`${inventory.floorpOsApi.automotorManager.path}\` |`,
     "",
     "## Command Sources",
     "",
@@ -1733,7 +1733,7 @@ function buildSourceInventory(inventory: DocsInventory): string {
     `- Static chrome features: \`browser-features/chrome/static\` (${inventory.features.chromeStatic.length} entries)`,
     `- Settings routes: \`browser-features/pages-settings/src/App.tsx\` (${inventory.features.settingsRoutes.length} routes)`,
     `- Window Actors: \`browser-features/modules/modules/BrowserGlue.sys.mts\` (${inventory.features.windowActors.length} actors)`,
-    `- Floorp OS API routes: \`browser-features/modules/modules/os-server\` (${
+    `- Nord OS API routes: \`browser-features/modules/modules/os-server\` (${
       inventory.floorpOsApi.routeModules.reduce(
         (sum, module) => sum + module.routes.length,
         0,
@@ -1832,7 +1832,7 @@ function buildCiTestReference(inventory: DocsInventory): string {
     "",
     `Triggers: ${formatList(browserWorkflow?.triggers ?? [])}`,
     "",
-    "The browser integration workflow validates the canonical Runtime lock, checks host and synchronization tooling, prepares the locked Firefox browser tests, starts a virtual display, launches Floorp through `feles-build test`, waits for Marionette, and runs the combined all-layer suite against that instance. Linux x64 runs the browser suite on every PR. The required macOS check runs on Linux and verifies the result of a separate Mac job when selected by `.github/scripts/native_ci.py`. That job builds the App Shim and runs all colocated test layers in Floorp. A missing diff selects both Mac and Windows. Nightly and full manual runs cover every platform, including Linux ARM64.",
+    "The browser integration workflow validates the canonical Runtime lock, checks host and synchronization tooling, prepares the locked Firefox browser tests, starts a virtual display, launches Nord through `feles-build test`, waits for Marionette, and runs the combined all-layer suite against that instance. Linux x64 runs the browser suite on every PR. The required macOS check runs on Linux and verifies the result of a separate Mac job when selected by `.github/scripts/native_ci.py`. That job builds the App Shim and runs all colocated test layers in Nord. A missing diff selects both Mac and Windows. Nightly and full manual runs cover every platform, including Linux ARM64.",
     "",
     "```bash",
     ...browserCommands,

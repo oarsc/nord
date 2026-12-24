@@ -5,7 +5,7 @@
  * Real process/session regression for #2890. Run against a built Floorp or the
  * dev overlay with its servers running (MODE=dev, never the colocated runner).
  *
- * deno run -A tools/tab-stacks-session-regression.ts --binary <floorp.exe>
+ * deno run -A tools/tab-stacks-session-regression.ts --binary <nord.exe>
  *
  * Windows only: process identity includes the executable and creation time.
  * Profiles and evidence are retained under _dist/tab-stacks-session-regression.
@@ -28,7 +28,7 @@ const args = parseArgs(Deno.args, {
 });
 if (args.help) {
   console.log(
-    "deno run -A tools/tab-stacks-session-regression.ts [--binary <floorp.exe>] [--output <new directory>]\n" +
+    "deno run -A tools/tab-stacks-session-regression.ts [--binary <nord.exe>] [--output <new directory>]\n" +
       `Default binary: ${BIN_PATH_EXE}\n` +
       "Requires Windows and a built Floorp overlay. For development, build MODE=dev and leave its Vite servers running; MODE=test is rejected.\n" +
       "Creates its own profile and port, then quits/relaunches and force-terminates only its owned browser. Evidence remains under _dist.\n" +
@@ -187,8 +187,8 @@ const prefs: Record<string, string | number | boolean> = {
   "browser.tabs.groups.enabled": true,
   "sidebar.revamp": false,
   "sidebar.verticalTabs": false,
-  "floorp.tabstacks.enabled": true,
-  "floorp.workspaces.enabled": false,
+  "nord.tabstacks.enabled": true,
+  "nord.workspaces.enabled": false,
   "nora.dev.allow_http_loader": true,
   "security.chrome_baseline_csp.enabled": false,
   "security.disallow_privileged_https_script_loads": false,
@@ -528,9 +528,9 @@ function fixtureScript(windowIndex: number): string {
        inBackground:true}));
     const stack = gb.addTabGroup(tabs.slice(0,2), {label:"2890 stack ${windowIndex}"});
     const plain = gb.addTabGroup(tabs.slice(2), {label:"2890 native ${windowIndex}"});
-    const kinds = JSON.parse(Services.prefs.getStringPref("floorp.tabstacks.groupKinds", "{}"));
+    const kinds = JSON.parse(Services.prefs.getStringPref("nord.tabstacks.groupKinds", "{}"));
     kinds[plain.id] = "group";
-    Services.prefs.setStringPref("floorp.tabstacks.groupKinds", JSON.stringify(kinds));
+    Services.prefs.setStringPref("nord.tabstacks.groupKinds", JSON.stringify(kinds));
     gb.selectedTab = tabs[0];
     gb.removeTabs(old, {animate:false});
     return true;

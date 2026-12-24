@@ -6,7 +6,7 @@ import time
 from settings_ui import ControlUnavailable, Mismatch, controls
 
 
-PREFS = {"floorp.workspaces.enabled": False, "intl.locale.requested": "en-US"}
+PREFS = {"nord.workspaces.enabled": False, "intl.locale.requested": "en-US"}
 # Keep the two clicks well inside the normal 15 s SessionStore interval.
 # A slow driver cannot demonstrate an immediate backup.
 CLICK_WINDOW_MS = 5000
@@ -18,7 +18,7 @@ MANUAL = """Array.from(document.querySelectorAll('li')).filter(row =>
 
 def save(client, pages, capture):
     see, wait, click, open_page = controls(client)
-    if not see('!Services.prefs.getBoolPref("floorp.workspaces.enabled")'):
+    if not see('!Services.prefs.getBoolPref("nord.workspaces.enabled")'):
         raise Mismatch("unexpected-workspace-mode")
     try:
         client.context("content")

@@ -212,7 +212,7 @@ class WebApps(unittest.TestCase):
                 ctx.launch.assert_called_once_with()
                 self.assertEqual(ctx.prefs["browser.startup.homepage"], self.pages.first)
                 self.assertEqual(ctx.prefs["browser.startup.page"], 1)
-                self.assertIs(ctx.prefs["floorp.browser.ssb.enabled"], True)
+                self.assertIs(ctx.prefs["nord.browser.ssb.enabled"], True)
 
     @patch("auto_apps.platform.system", return_value="Windows")
     @patch("browser._bind_settings_tab")

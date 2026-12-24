@@ -5,7 +5,7 @@ Never copy a snapshot into a running profile.
 
 - For `common.session`, verify the extra normal window opens and closes.
   For `panel-sidebar.restored-tabs`, navigate locally, enable
-  `sidebar.verticalTabs`, toggle `floorp.panelSidebar.enabled` off and on,
+  `sidebar.verticalTabs`, toggle `nord.panelSidebar.enabled` off and on,
   and open and close a temporary tab. The selected tab, browser and URL
   must survive each toggle. Leave the panel enabled.
 - In either case, and for `common.upgrade`, let M be

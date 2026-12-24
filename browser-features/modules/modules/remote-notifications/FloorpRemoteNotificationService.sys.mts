@@ -31,8 +31,8 @@ const { setTimeout, clearTimeout } = ChromeUtils.importESModule(
   "resource://gre/modules/Timer.sys.mjs",
 );
 
-const FEED_URL_PREF = "floorp.notifications.feedUrl";
-const ENABLED_PREF = "floorp.notifications.enabled";
+const FEED_URL_PREF = "nord.notifications.feedUrl";
+const ENABLED_PREF = "nord.notifications.enabled";
 const DISABLE_ENV = "FLOORP_DISABLE_REMOTE_NOTIFICATIONS";
 const SNAPSHOT_CHANNEL: SnapshotNotificationChannel | undefined =
   AppConstants.MOZ_UPDATE_CHANNEL === "daylight" ||
@@ -40,11 +40,11 @@ const SNAPSHOT_CHANNEL: SnapshotNotificationChannel | undefined =
     ? AppConstants.MOZ_UPDATE_CHANNEL
     : undefined;
 const HISTORY_PREF = SNAPSHOT_CHANNEL
-  ? `floorp.notifications.history.v2.${SNAPSHOT_CHANNEL}`
-  : "floorp.notifications.history.v1";
-const LAST_CHECK_PREF = "floorp.notifications.lastCheck";
-const INITIAL_DELAY_PREF = "floorp.notifications.initialDelayMs";
-const INTERVAL_PREF = "floorp.notifications.intervalHours";
+  ? `nord.notifications.history.v2.${SNAPSHOT_CHANNEL}`
+  : "nord.notifications.history.v1";
+const LAST_CHECK_PREF = "nord.notifications.lastCheck";
+const INITIAL_DELAY_PREF = "nord.notifications.initialDelayMs";
+const INTERVAL_PREF = "nord.notifications.intervalHours";
 const DEFAULT_FEED_URL = notificationFeedUrl(SNAPSHOT_CHANNEL);
 const CACHE_FILE = SNAPSHOT_CHANNEL
   ? `floorp-remote-notifications-cache-v2-${SNAPSHOT_CHANNEL}.json`
@@ -325,7 +325,7 @@ function readPrefValue(
 function currentDesignInterface(): string | null {
   try {
     const parsed = JSON.parse(
-      prefString("floorp.design.configs", ""),
+      prefString("nord.design.configs", ""),
     ) as unknown;
     if (typeof parsed !== "object" || parsed === null) return null;
     const globalConfigs = (parsed as Record<string, unknown>).globalConfigs;

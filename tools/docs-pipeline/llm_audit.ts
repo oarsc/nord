@@ -147,20 +147,20 @@ function buildAuditMessages(
     {
       role: "system",
       content: [
-        "You are a read-only publication QA reviewer for Floorp developer documentation.",
+        "You are a read-only publication QA reviewer for Nord developer documentation.",
         "Return only a JSON object.",
         "Do not reveal secrets, environment values, endpoint URLs, raw prompts, or raw model responses.",
         "The allowed JSON keys are pass, blocking_findings, warnings, and recommendation.",
-        "Treat source-backed usefulness as blocking when a page makes uncited architecture claims, invents commands, invents APIs, or is too vague to help a Floorp contributor.",
+        "Treat source-backed usefulness as blocking when a page makes uncited architecture claims, invents commands, invents APIs, or is too vague to help a Nord contributor.",
         "Public configuration key names such as DOCS_LLM_BASE_URL, DOCS_LLM_MODEL, DOCS_LLM_API_KEY, DOCS_AUDIT_LLM_MODEL, and DOCS_AUDIT_LLM_API_KEY may be mentioned as names only.",
-        "Project docs requirements intentionally frame Floorp OS API as an integration layer for local applications, MCP servers, and other automation clients. Treat MCP as allowed client framing only when the docs do not invent MCP packaging, authentication storage, startup policy, token files, body limits, timeouts, or error mappings.",
+        "Project docs requirements intentionally frame Nord OS API as an integration layer for local applications, MCP servers, and other automation clients. Treat MCP as allowed client framing only when the docs do not invent MCP packaging, authentication storage, startup policy, token files, body limits, timeouts, or error mappings.",
       ].join("\n"),
     },
     {
       role: "user",
       content: JSON.stringify({
         task:
-          "Audit generated English Docusaurus MDX for source-backed Floorp contributor usefulness.",
+          "Audit generated English Docusaurus MDX for source-backed Nord contributor usefulness.",
         expected_schema: {
           pass: true,
           blocking_findings: [],

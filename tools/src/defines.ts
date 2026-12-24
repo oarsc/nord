@@ -7,9 +7,19 @@ import * as path from "@std/path";
  * Modernized for ESNext + latest TypeScript while preserving Deno APIs.
  */
 
+/**
+ * Product-facing layout uses Nord names for generated folders, executables,
+ * app bundles, installers and archives. The locked/debug Runtime archives are
+ * still Floorp-built, so their internal layout keeps `runtime_base_name`
+ * / `runtime_display_name` while installing and packaging.
+ */
 export const BRANDING = {
-  base_name: "floorp",
-  display_name: "Floorp",
+  base_name: "nord",
+  display_name: "Nord",
+  brand_name: "Nord",
+  daylight_brand_name: "Nord Daylight",
+  runtime_base_name: "floorp",
+  runtime_display_name: "Floorp",
   dev_suffix: "noraneko-dev",
 } as const;
 
@@ -68,6 +78,26 @@ export const BIN_PATH = path.join(BIN_DIR, BRANDING.base_name);
 
 export const PROD_BIN_DIR = "../obj-artifact-build-output/dist/bin";
 
+/**
+ * Resolve the localized mach artifact directory when the current checkout is
+ * nested inside a full Firefox/Floorp source tree (CI) or built in place.
+ */
+export function resolveMachArtifactDistDir(): string | undefined {
+  const candidates = [
+    path.resolve(PROJECT_ROOT, "..", "obj-artifact-build-output", "dist"),
+    path.join(PROJECT_ROOT, "obj-artifact-build-output", "dist"),
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (Deno.statSync(candidate).isDirectory) return candidate;
+    } catch {
+      // try next layout
+    }
+  }
+  return undefined;
+}
+
+
 export const BIN_PATH_EXE =
   PLATFORM !== "darwin"
     ? BIN_PATH + (PLATFORM === "windows" ? ".exe" : "-bin")
@@ -110,7 +140,7 @@ export type BinArchive =
 export function getBinArchive(): BinArchive {
   if (PLATFORM === "windows") {
     return {
-      filename: `${BRANDING.base_name}-windows-x86_64-moz-artifact.zip`,
+      filename: `${BRANDING.runtime_base_name}-windows-x86_64-moz-artifact.zip`,
       format: "zip",
       platform: "windows",
       architecture: "x86_64",
@@ -121,7 +151,7 @@ export function getBinArchive(): BinArchive {
     // Map Deno arch to expected strings
     const denoArch = Deno.build.arch;
     return {
-      filename: `${BRANDING.base_name}-linux-${denoArch}-moz-artifact.tar.xz`,
+      filename: `${BRANDING.runtime_base_name}-linux-${denoArch}-moz-artifact.tar.xz`,
       format: "tar.xz",
       platform: "linux",
       architecture: denoArch as "x86_64" | "aarch64",
@@ -130,7 +160,7 @@ export function getBinArchive(): BinArchive {
 
   if (PLATFORM === "darwin") {
     return {
-      filename: `${BRANDING.base_name}-macOS-universal-moz-artifact.dmg`,
+      filename: `${BRANDING.runtime_base_name}-macOS-universal-moz-artifact.dmg`,
       format: "dmg",
       platform: "darwin",
       architecture: "universal",

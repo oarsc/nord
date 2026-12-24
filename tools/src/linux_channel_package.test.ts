@@ -9,8 +9,8 @@ function applicationIni(profile: string, remote: string) {
   return [
     "; Runtime packaging data",
     "[App]",
-    "Name=Floorp",
-    "Vendor=Ablaze",
+    "Name=Nord",
+    "Vendor=Nord",
     `BuildID=${buildId}`,
     `Profile=${profile}`,
     `RemotingName=${remote}`,
@@ -22,17 +22,17 @@ function applicationIni(profile: string, remote: string) {
 Deno.test("the deployed Stable package stays on its existing DEB path and entry points", () => {
   const stable = planLinuxChannelPackage(
     "stable",
-    applicationIni("Floorp", "floorp"),
+    applicationIni("Nord", "nord"),
     buildId,
   );
-  assertEquals(stable.packageName, "floorp");
-  assertEquals(stable.installDirectory, "/usr/lib/floorp");
-  assertEquals(stable.command, "/usr/bin/floorp");
-  assertEquals(stable.debLauncher, "/usr/lib/floorp/firefox");
-  assertEquals(stable.desktopId, "floorp.desktop");
-  assertEquals(stable.desktopIconName, "floorp");
-  assertEquals(stable.wmClass, "floorp");
-  assertEquals(stable.dbusInterface, "org.mozilla.floorp");
+  assertEquals(stable.packageName, "nord");
+  assertEquals(stable.installDirectory, "/usr/lib/nord");
+  assertEquals(stable.command, "/usr/bin/nord");
+  assertEquals(stable.debLauncher, "/usr/lib/nord/firefox");
+  assertEquals(stable.desktopId, "nord.desktop");
+  assertEquals(stable.desktopIconName, "nord");
+  assertEquals(stable.wmClass, "nord");
+  assertEquals(stable.dbusInterface, "org.mozilla.nord");
   assertEquals(stable.files, []);
 });
 
@@ -43,8 +43,8 @@ Deno.test("each snapshot binds one package, installer directory, desktop entry, 
       "Starlight",
     ]]
   ) {
-    const slug = `floorp-${flavor}`;
-    const profile = `Floorp-${label}`;
+    const slug = `nord-${flavor}`;
+    const profile = `Nord-${label}`;
     const plan = planLinuxChannelPackage(
       flavor,
       applicationIni(profile, slug),
@@ -54,15 +54,15 @@ Deno.test("each snapshot binds one package, installer directory, desktop entry, 
     assertEquals(plan.installDirectory, `/usr/lib/${slug}`);
     assertEquals(plan.command, `/usr/bin/${slug}`);
     assertEquals(plan.debLauncher, `/usr/lib/${slug}/firefox`);
-    assertEquals(plan.runtimeExecutable, `/usr/lib/${slug}/floorp`);
+    assertEquals(plan.runtimeExecutable, `/usr/lib/${slug}/nord`);
     assertEquals(plan.desktopId, `${slug}.desktop`);
     assertEquals(plan.desktopIconName, slug);
     assertEquals(plan.wmClass, slug);
     assertEquals(plan.runtimeProfile, profile);
-    assertEquals(plan.dbusInterface, `org.mozilla.floorp_${flavor}`);
-    assertEquals(plan.dbusObjectPath, `/org/mozilla/floorp_${flavor}/Remote`);
+    assertEquals(plan.dbusInterface, `org.mozilla.nord_${flavor}`);
+    assertEquals(plan.dbusObjectPath, `/org/mozilla/nord_${flavor}/Remote`);
     assertEquals(plan.files.map(({ path }) => path), [
-      "templates/floorp.desktop",
+      "templates/nord.desktop",
       "runtime/firefox",
       `runtime/${slug}`,
       "templates/postinst.in",
@@ -77,7 +77,7 @@ Deno.test("each snapshot binds one package, installer directory, desktop entry, 
     assertEquals(desktop.mode, 0o644);
     assertEquals(debLauncher.mode, 0o755);
     assertEquals(tarLauncher.mode, 0o755);
-    assert(desktop.content.includes(`Name=Floorp ${label}\n`));
+    assert(desktop.content.includes(`Name=Nord ${label}\n`));
     assert(desktop.content.includes(`Exec=/usr/bin/${slug} %u\n`));
     assert(
       desktop.content.includes(`Exec=/usr/bin/${slug} --private-window %u\n`),
@@ -85,9 +85,9 @@ Deno.test("each snapshot binds one package, installer directory, desktop entry, 
     assert(desktop.content.includes("DBusActivatable=false\n"));
     assert(desktop.content.includes(`StartupWMClass=${slug}\n`));
     assert(
-      debLauncher.content.includes(`MOZ_DBUS_APP_NAME=floorp_${flavor}\n`),
+      debLauncher.content.includes(`MOZ_DBUS_APP_NAME=nord_${flavor}\n`),
     );
-    assert(debLauncher.content.includes('exec "${target%/*}/floorp" "$@"'));
+    assert(debLauncher.content.includes('exec "${target%/*}/nord" "$@"'));
     const mime = desktop.content.split("\n").find((line) =>
       line.startsWith("MimeType=")
     )?.slice("MimeType=".length).split(";");
@@ -112,8 +112,8 @@ Deno.test("each snapshot binds one package, installer directory, desktop entry, 
 });
 
 Deno.test("wrong or ambiguous Runtime identity is rejected before rendering any overlay", () => {
-  const stableIni = applicationIni("Floorp", "floorp");
-  const daylightIni = applicationIni("Floorp-Daylight", "floorp-daylight");
+  const stableIni = applicationIni("Nord", "nord");
+  const daylightIni = applicationIni("Nord-Daylight", "nord-daylight");
   assertThrows(
     () => planLinuxChannelPackage("beta", stableIni, buildId),
     Error,
@@ -134,8 +134,8 @@ Deno.test("wrong or ambiguous Runtime identity is rejected before rendering any 
       planLinuxChannelPackage(
         "daylight",
         daylightIni.replace(
-          "RemotingName=floorp-daylight",
-          "RemotingName=floorp",
+          "RemotingName=nord-daylight",
+          "RemotingName=nord",
         ),
         buildId,
       ),
@@ -151,7 +151,7 @@ Deno.test("wrong or ambiguous Runtime identity is rejected before rendering any 
     () =>
       planLinuxChannelPackage(
         "daylight",
-        daylightIni.replace("Name=Floorp", "Name=Floorp\nName=Another"),
+        daylightIni.replace("Name=Nord", "Name=Nord\nName=Another"),
         buildId,
       ),
     Error,

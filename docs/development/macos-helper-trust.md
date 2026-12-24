@@ -1,11 +1,11 @@
 # macOS privileged helper signing
 
-Floorp's macOS app and privileged helpers must authorize each other's Developer
+Nord's macOS app and privileged helpers must authorize each other's Developer
 ID signatures. A valid bundle signature or notarization result alone does not
 establish that ServiceManagement will accept the helper.
 
 The production policy binds the app's bundle identifier and each helper's full
-identifier to Floorp team `DV2U35YBHT`, the Apple anchor, and the Developer ID
+identifier to Nord team `DV2U35YBHT`, the Apple anchor, and the Developer ID
 certificate extensions. `org.mozilla.updater` and `org.mozilla.dmgInstallHelper`
 are executable identifiers, not filenames with an extension to strip. The
 standalone LaunchServices copies receive explicit scoped rcodesign identifiers.

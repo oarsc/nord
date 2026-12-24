@@ -17,26 +17,26 @@ import type {
   SelectableCommand,
 } from "./types.ts";
 
-export const COMMAND_PALETTE_ENABLED_PREF = "floorp.commandPalette.enabled";
-export const COMMAND_PALETTE_RECENT_PREF = "floorp.commandPalette.recentCommands";
-export const COMMAND_PALETTE_FREQUENCY_PREF = "floorp.commandPalette.commandFrequency";
-export const COMMAND_PALETTE_WIDTH_PREF = "floorp.commandPalette.width";
-export const COMMAND_PALETTE_MAX_HEIGHT_PREF = "floorp.commandPalette.maxHeight";
-export const COMMAND_PALETTE_OFFSET_TOP_PREF = "floorp.commandPalette.offsetTop";
-export const COMMAND_PALETTE_HORIZONTAL_ALIGN_PREF = "floorp.commandPalette.horizontalAlign";
-export const COMMAND_PALETTE_FONT_SIZE_PREF = "floorp.commandPalette.fontSize";
-export const COMMAND_PALETTE_SHOW_TABS_PREF = "floorp.commandPalette.showTabs";
-export const COMMAND_PALETTE_SHOW_HISTORY_PREF = "floorp.commandPalette.showHistory";
-export const COMMAND_PALETTE_SHOW_BOOKMARKS_PREF = "floorp.commandPalette.showBookmarks";
-export const COMMAND_PALETTE_CATEGORY_PRIORITY_PREF = "floorp.commandPalette.categoryPriority";
+export const COMMAND_PALETTE_ENABLED_PREF = "nord.commandPalette.enabled";
+export const COMMAND_PALETTE_RECENT_PREF = "nord.commandPalette.recentCommands";
+export const COMMAND_PALETTE_FREQUENCY_PREF = "nord.commandPalette.commandFrequency";
+export const COMMAND_PALETTE_WIDTH_PREF = "nord.commandPalette.width";
+export const COMMAND_PALETTE_MAX_HEIGHT_PREF = "nord.commandPalette.maxHeight";
+export const COMMAND_PALETTE_OFFSET_TOP_PREF = "nord.commandPalette.offsetTop";
+export const COMMAND_PALETTE_HORIZONTAL_ALIGN_PREF = "nord.commandPalette.horizontalAlign";
+export const COMMAND_PALETTE_FONT_SIZE_PREF = "nord.commandPalette.fontSize";
+export const COMMAND_PALETTE_SHOW_TABS_PREF = "nord.commandPalette.showTabs";
+export const COMMAND_PALETTE_SHOW_HISTORY_PREF = "nord.commandPalette.showHistory";
+export const COMMAND_PALETTE_SHOW_BOOKMARKS_PREF = "nord.commandPalette.showBookmarks";
+export const COMMAND_PALETTE_CATEGORY_PRIORITY_PREF = "nord.commandPalette.categoryPriority";
 export const COMMAND_PALETTE_MAX_RESULTS_PER_CATEGORY_PREF =
-  "floorp.commandPalette.maxResultsPerCategory";
-export const COMMAND_PALETTE_MAX_BOOKMARK_SUGGESTIONS_PREF = "floorp.commandPalette.maxBookmarkSuggestions";
-export const COMMAND_PALETTE_MAX_HISTORY_SUGGESTIONS_PREF = "floorp.commandPalette.maxHistorySuggestions";
-export const COMMAND_PALETTE_MAX_TABS_RESULTS_PREF = "floorp.commandPalette.maxTabsResults";
-export const COMMAND_PALETTE_SHORTCUTS_PREF = "floorp.commandPalette.shortcuts";
+  "nord.commandPalette.maxResultsPerCategory";
+export const COMMAND_PALETTE_MAX_BOOKMARK_SUGGESTIONS_PREF = "nord.commandPalette.maxBookmarkSuggestions";
+export const COMMAND_PALETTE_MAX_HISTORY_SUGGESTIONS_PREF = "nord.commandPalette.maxHistorySuggestions";
+export const COMMAND_PALETTE_MAX_TABS_RESULTS_PREF = "nord.commandPalette.maxTabsResults";
+export const COMMAND_PALETTE_SHORTCUTS_PREF = "nord.commandPalette.shortcuts";
 export const COMMAND_PALETTE_SELECTABLE_COMMANDS_PREF =
-  "floorp.commandPalette.selectableCommands";
+  "nord.commandPalette.selectableCommands";
 
 export type CommandPaletteHorizontalAlign = "center" | "left" | "right";
 

@@ -51,13 +51,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     (async () => {
       try {
         const hidden = await rpc.getBoolPref(
-          "floorp.os.hidden",
+          "nord.os.hidden",
         );
-        // Show Floorp OS section when floorp.os.hidden is false
+        // Show Floorp OS section when nord.os.hidden is false
         if (mounted) setIsFloorpOSVisible(!hidden);
       } catch (e) {
         console.error(
-          "failed to get pref floorp.os.hidden",
+          "failed to get pref nord.os.hidden",
           e,
         );
         if (mounted) setIsFloorpOSVisible(false);
@@ -112,11 +112,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       url: "/features/command-palette",
       icon: Command,
     },
-    // Floorp OS entry is conditional based on pref floorp.os.hidden
+    // Floorp OS entry is conditional based on pref nord.os.hidden
     ...(isFloorpOSVisible
       ? [
         {
-          title: "Floorp OS",
+          title: "Nord OS",
           url: "/features/floorp-os",
           icon: Cpu,
         },

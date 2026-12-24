@@ -64,7 +64,7 @@ jobs:
           PPA_PUBLIC_SHA256=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["candidateSHA256"])' "$PPA_FIXTURE/hold-regression-result.json")
           PPA_PUBLIC_DEBIAN_VERSION=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["candidate"])' "$PPA_FIXTURE/hold-regression-result.json")
           curl -fsSL --connect-timeout 15 --max-time 180 \
-            "https://ppa.floorp.app/amd64/floorp-$PPA_PUBLIC_PRODUCT_VERSION.deb" -o "$RUNNER_TEMP/ppa-candidate.deb"
+            "https://ppa.floorp.app/amd64/nord-$PPA_PUBLIC_PRODUCT_VERSION.deb" -o "$RUNNER_TEMP/ppa-candidate.deb"
           test "$(sha256sum "$RUNNER_TEMP/ppa-candidate.deb" | cut -d' ' -f1)" = "$PPA_PUBLIC_SHA256"
           test "$(dpkg-deb -f "$RUNNER_TEMP/ppa-candidate.deb" Version)" = "$PPA_PUBLIC_DEBIAN_VERSION"
           echo "Verified public DEB $PPA_PUBLIC_DEBIAN_VERSION against authenticated index SHA256 $PPA_PUBLIC_SHA256."

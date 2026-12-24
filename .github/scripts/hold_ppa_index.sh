@@ -35,10 +35,10 @@ lftp -u "$PPA_FTP_USER","$PPA_FTP_PASS" "$PPA_FTP_URL" > "$PPA_WORKDIR/before-de
   set net:max-retries 3
   set cmd:fail-exit true
   cd amd64
-  cls -1B floorp-*.deb
+  cls -1B nord-*.deb
   quit
 LFTPEOF
-grep -Fx "floorp-$PPA_CANDIDATE.deb" "$PPA_WORKDIR/before-debs.txt" >/dev/null
+grep -Fx "nord-$PPA_CANDIDATE.deb" "$PPA_WORKDIR/before-debs.txt" >/dev/null
 
 printf '%s\n' "$GPG_SEC" > "$PPA_WORKDIR/signing-key.asc"
 gpg --batch --import "$PPA_WORKDIR/signing-key.asc"
@@ -57,7 +57,7 @@ python3 "$PPA_SCRIPT_DIR/ppa_index.py" filter "$PPA_POLICY" Packages \
   --report "$PPA_WORKDIR/hold-result.json"
 PPA_CANDIDATE_VERSION=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["expectedCandidate"])' "$PPA_WORKDIR/hold-result.json")
 curl -sSfL --connect-timeout 15 --max-time 180 \
-  -o "$PPA_WORKDIR/candidate.deb" "https://ppa.floorp.app/amd64/floorp-$PPA_CANDIDATE.deb"
+  -o "$PPA_WORKDIR/candidate.deb" "https://ppa.floorp.app/amd64/nord-$PPA_CANDIDATE.deb"
 PPA_DOWNLOADED_SHA256=$(sha256sum "$PPA_WORKDIR/candidate.deb" | cut -d' ' -f1)
 test "$PPA_DOWNLOADED_SHA256" = "$PPA_CANDIDATE_SHA256"
 test "$(dpkg-deb -f "$PPA_WORKDIR/candidate.deb" Version)" = "$PPA_CANDIDATE_VERSION"
@@ -114,7 +114,7 @@ lftp -u "$PPA_FTP_USER","$PPA_FTP_PASS" "$PPA_FTP_URL" > "$PPA_WORKDIR/after-deb
   set net:max-retries 3
   set cmd:fail-exit true
   cd amd64
-  cls -1B floorp-*.deb
+  cls -1B nord-*.deb
   quit
 LFTPEOF
 sort "$PPA_WORKDIR/before-debs.txt" > "$PPA_WORKDIR/before-debs-sorted.txt"
@@ -155,7 +155,7 @@ python3 "$PPA_SCRIPT_DIR/ppa_index.py" verify-release "$PPA_WORKDIR/public"
 python3 "$PPA_SCRIPT_DIR/ppa_index.py" apt-candidates "$PPA_WORKDIR/public/Packages" "$PPA_CANDIDATE" 12.20.0
 python3 "$PPA_SCRIPT_DIR/ppa_index.py" apt-candidates "$PPA_WORKDIR/public/Packages" "$PPA_CANDIDATE" 12.20.0~build1
 curl -sSfL --connect-timeout 15 --max-time 180 \
-  -o "$PPA_WORKDIR/candidate.deb" "https://ppa.floorp.app/amd64/floorp-$PPA_CANDIDATE.deb"
+  -o "$PPA_WORKDIR/candidate.deb" "https://ppa.floorp.app/amd64/nord-$PPA_CANDIDATE.deb"
 PPA_DOWNLOADED_SHA256=$(sha256sum "$PPA_WORKDIR/candidate.deb" | cut -d' ' -f1)
 test "$PPA_DOWNLOADED_SHA256" = "$PPA_CANDIDATE_SHA256"
 test "$(dpkg-deb -f "$PPA_WORKDIR/candidate.deb" Version)" = "$PPA_CANDIDATE_VERSION"

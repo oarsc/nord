@@ -5,8 +5,8 @@
             "installComplete": "Installatie voltooid"
         },
         "installer": {
-            "title": "Floorp Installer",
-            "description": "Installeer Floorp browser en start een privacy-gerichte, snelle en aanpasbare browse-ervaring.",
+            "title": "Nord Installer",
+            "description": "Installeer Nord browser en start een privacy-gerichte, snelle en aanpasbare browse-ervaring.",
             "adminRights": "Installeer met beheerdersrechten",
             "adminRightsEnabled": "Installeer voor alle gebruikers met beheerdersrechten.",
             "adminRightsDisabled": "Alleen installeren voor huidige gebruiker.",
@@ -31,14 +31,14 @@
         },
         "exitConfirmation": {
             "title": "Installatie annuleren?",
-            "message": "Als u het installatieproces annuleert, wordt Floorp niet geïnstalleerd.",
+            "message": "Als u het installatieproces annuleert, wordt Nord niet geïnstalleerd.",
             "cancelButton": "Annuleren",
             "confirmButton": "Installatie annuleren"
         },
         "complete": {
             "success": "Installatie Succesvol",
             "error": "Installatie mislukt",
-            "launchCheckbox": "Start Floorp browser na installatie",
+            "launchCheckbox": "Start Nord browser na installatie",
             "closeButton": "Installatieprogramma sluiten",
             "countdownMessage": "Installatieprogramma wordt afgesloten in {{count}} seconden",
             "legacyDownloadMessage": "U kunt ook de oudere installateur proberen.",
@@ -47,39 +47,39 @@
     },
     "slides": {
         "slide1": {
-            "title": "Welkom bij Floorp",
-            "description": "Welkom bij de nieuwste versie van Floorp, een webbrowser ontwikkeld met een focus op ontwikkeling en onderzoek in Japan. De volgende inhoud is slechts een deel van het project."
+            "title": "Welkom bij Nord",
+            "description": "Welkom bij de nieuwste versie van Nord, een webbrowser ontwikkeld met een focus op ontwikkeling en onderzoek in Japan. De volgende inhoud is slechts een deel van het project."
         },
         "slide2": {
             "title": "Regelmatige updates",
-            "description": "Floorp wordt continu onderhouden en bijgewerkt, zelfs als een op gemeenschap gebaseerd project. We leveren veilig browsen in overeenstemming met het beginsel dat het internet voor iedereen vrij toegankelijk moet zijn."
+            "description": "Nord wordt continu onderhouden en bijgewerkt, zelfs als een op gemeenschap gebaseerd project. We leveren veilig browsen in overeenstemming met het beginsel dat het internet voor iedereen vrij toegankelijk moet zijn."
         },
         "slide3": {
             "title": "Nieuwste functies",
-            "description": "De nieuwste versie van Floorp maakt gebruik van geavanceerde webfuncties die zijn ontwikkeld door Mozilla's Firefox. Het is ook opnieuw ontworpen om tools die iedereen wenst gemakkelijk toegankelijk te maken."
+            "description": "De nieuwste versie van Nord maakt gebruik van geavanceerde webfuncties die zijn ontwikkeld door Mozilla's Firefox. Het is ook opnieuw ontworpen om tools die iedereen wenst gemakkelijk toegankelijk te maken."
         },
         "slide4": {
             "title": "Geavanceerde aanpassing",
-            "description": "Uitgerust met talloze aanpassingsopties om de privacy beter te bewaren dan je standaardbrowser. Met Floorp kun je de configuratie van je voorkeur realiseren."
+            "description": "Uitgerust met talloze aanpassingsopties om de privacy beter te bewaren dan je standaardbrowser. Met Nord kun je de configuratie van je voorkeur realiseren."
         },
         "slide5": {
             "title": "Vecht voor jou",
-            "description": "Floorp blokkeert schadelijke tracking. Wij houden de werking van de website en de rechten van de gebruikers in evenwicht en werken aan het verbeteren van het web zowel in functionaliteit als privacy."
+            "description": "Nord blokkeert schadelijke tracking. Wij houden de werking van de website en de rechten van de gebruikers in evenwicht en werken aan het verbeteren van het web zowel in functionaliteit als privacy."
         }
     },
     "rust": {
         "success": {
-            "downloaded_dev_mode": "Floorp-installer is gedownload (ontwikkelmodus)",
-            "installation_complete": "De installatie van Floorp is succesvol voltooid."
+            "downloaded_dev_mode": "Nord-installer is gedownload (ontwikkelmodus)",
+            "installation_complete": "De installatie van Nord is succesvol voltooid."
         },
         "errors": {
-            "installer_not_found": "Ophalen Floorp-installatieprogramma mislukt.",
+            "installer_not_found": "Ophalen Nord-installatieprogramma mislukt.",
             "download_failed": "Fout tijdens downloaden: {{0}}",
             "signature_verification_failed": "Handtekeningcontrole mislukt. Uitvoering afgebroken wegens veiligheid.",
             "signature_verification_error": "Fout tijdens handtekeningcontrole: {{0}}",
             "installer_exit_code": "Installatieprogramma gestopt met code {{0}}",
             "installer_execution": "Fout bij uitvoeren installatieprogramma: {{0}}",
-            "browser_not_found": "Floorp-browser niet gevonden. De installatie is succesvol voltooid, maar het uitvoerbare bestand van de browser kan niet worden gevonden.",
+            "browser_not_found": "Nord-browser niet gevonden. De installatie is succesvol voltooid, maar het uitvoerbare bestand van de browser kan niet worden gevonden.",
             "browser_launch_failed": "Browser starten mislukt: {{0}}",
             "file_not_found": "Bestand niet gevonden: {{0}}",
             "not_a_file": "Path is geen bestand: {{0}}",
@@ -90,7 +90,7 @@
             "admin_install_failed": "Installatie met beheerdersrechten mislukt. Exit-code: {{0}}",
             "user_installer_launch": "Starten installatieproces met gebruikersrechten mislukt: {{0}}",
             "user_installer_execution": "Er is een fout opgetreden tijdens het uitvoeren van het installatieprogramma met gebruikersrechten: {{0}}",
-            "cpu_not_supported": "CPU ondersteunt geen SSE4.1. Processor met SSE4.1-ondersteuning vereist voor Floorp.",
+            "cpu_not_supported": "CPU ondersteunt geen SSE4.1. Processor met SSE4.1-ondersteuning vereist voor Nord.",
             "cpu_check_failed": "Controle CPU-vereisten mislukt. Controleer systeemvereisten."
         }
     }

@@ -14,7 +14,7 @@ export {
   precedes,
 } from "./merge.ts";
 
-export const NOTES_PREF_NAME = "floorp.browser.note.memos";
+export const NOTES_PREF_NAME = "nord.browser.note.memos";
 
 export interface NotesData {
   ids?: string[];

@@ -11,7 +11,7 @@ URL = "https://example.invalid/floorp-qa"
 NAMES = ("QA Blue App", "QA Red App")
 # Match buildSsbKey(start_url, userContextId). No native app or shortcut is
 # installed. Disable launcher management before Floorp first sees the profile.
-PREFS = {"floorp.browser.ssb.enabled": False, "intl.locale.requested": "en-US"}
+PREFS = {"nord.browser.ssb.enabled": False, "intl.locale.requested": "en-US"}
 STORE = json.dumps({
     f"{URL}:{i}": dict(id=f"qa-sample-{i}", name=name, short_name=name, start_url=URL,
                         scope=URL, userContextId=i,
@@ -35,10 +35,10 @@ def edit_preferences():
     assignments = {"pwa_container_support": dict(installId="floorp-qa", variantId="enabled",
                                                     assignedAt=datetime.now(timezone.utc).isoformat())}
     return {
-        "floorp.browser.ssb.enabled": True,
-        "floorp.experiments.participationPolicy": "default",
-        "floorp.experiments.disabled": "[]",
-        "floorp.experiments.assignments.v1": json.dumps(assignments),
+        "nord.browser.ssb.enabled": True,
+        "nord.experiments.participationPolicy": "default",
+        "nord.experiments.disabled": "[]",
+        "nord.experiments.assignments.v1": json.dumps(assignments),
         "intl.locale.requested": "en-US",
     }
 
@@ -63,7 +63,7 @@ def check_store(path):
 
 def cancel(client, on_prompt):
     see, wait, click, open_page = controls(client)
-    if not see('!Services.prefs.getBoolPref("floorp.browser.ssb.enabled")'):
+    if not see('!Services.prefs.getBoolPref("nord.browser.ssb.enabled")'):
         raise Mismatch("unexpected-launcher-management")
     listed = """location.hash === '#/features/webapps' &&
         typeof window.NRGetInstalledApps === 'function' &&

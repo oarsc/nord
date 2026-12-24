@@ -12,6 +12,9 @@ import {
   shouldShowReleaseNotesChoice,
 } from "../common/release-notes.ts";
 import { launchDevPorts } from "../common/dev-port-offset.ts";
+import { migrateLegacyFloorpPrefs } from "./pref-migration.sys.mts";
+
+migrateLegacyFloorpPrefs();
 
 /** Launch-local dev port resolver: dev/test URLs of
  * this launch resolve to the ports actually in use, not the base table. */
@@ -121,7 +124,7 @@ function initializeVersionInfo(): void {
 
   const nowVersion = AppConstants.MOZ_APP_VERSION_DISPLAY;
   const oldVersionPref = Services.prefs.getStringPref(
-    "floorp.startup.oldVersion",
+    "nord.startup.oldVersion",
     undefined,
   );
 
@@ -135,12 +138,12 @@ function initializeVersionInfo(): void {
       releaseNotesAudience(
         isFirstRun,
         oldVersionPref,
-        Services.prefs.getBoolPref("floorp.browser.welcome.page.shown", false),
+        Services.prefs.getBoolPref("nord.browser.welcome.page.shown", false),
       ),
     );
   }
 
-  Services.prefs.setStringPref("floorp.startup.oldVersion", nowVersion);
+  Services.prefs.setStringPref("nord.startup.oldVersion", nowVersion);
 }
 
 export function onFinalUIStartup(): void {
@@ -167,6 +170,17 @@ export function onFinalUIStartup(): void {
   ChromeUtils.importESModule(
     "resource://noraneko/modules/i18n/I18n-Utils.sys.mjs",
   );
+  try {
+    const { installNordLocaleOverrides } = ChromeUtils.importESModule(
+      "resource://noraneko/modules/i18n/NordLocaleOverrides.sys.mjs",
+    ) as { installNordLocaleOverrides: () => void };
+    installNordLocaleOverrides();
+  } catch (error) {
+    console.error(
+      "[NoranekoStartup] Failed to install Nord locale overrides:",
+      error,
+    );
+  }
 
   try {
     const { FloorpRemoteNotificationService } = ChromeUtils.importESModule(
@@ -308,7 +322,7 @@ async function createDefaultUserChromeFiles(): Promise<void> {
       `
 /*************************************************************************************************************************************************************************************************************************************************************
 
-"userChrome.css" is a custom CSS file that can be used to specify CSS style rules for Floorp's interface (NOT internal site) using "chrome" privileges.
+"userChrome.css" is a custom CSS file that can be used to specify CSS style rules for Nord's interface (NOT internal site) using "chrome" privileges.
 For instance, if you want to hide the tab bar, you can use the following CSS rule:
 
 **************************************
@@ -337,7 +351,7 @@ Quote: https://userChrome.org | https://github.com/topics/userchrome
       `
 /*************************************************************************************************************************************************************************************************************************************************************
 
-"userContent.css" is a custom CSS file that can be used to specify CSS style rules for Floorp's internal site using "chrome" privileges.
+"userContent.css" is a custom CSS file that can be used to specify CSS style rules for Nord's internal site using "chrome" privileges.
 For instance, if you want to apply CSS at "about:newtab" and "about:home", you can use the following CSS rule:
 
 ***********************************************************************
@@ -369,6 +383,15 @@ async function isResourceAvailable(url: string): Promise<boolean> {
   }
 }
 
+/** Only dev/test launches have the Vite servers and loader opt-in. */
+function devAboutPageFallbackAllowed(): boolean {
+  try {
+    return Services.prefs.getBoolPref("nora.dev.allow_http_loader", false);
+  } catch {
+    return false;
+  }
+}
+
 // Only for dev build
 async function setupNoranekoNewTab(): Promise<void> {
   const { AboutNewTab } = ChromeUtils.importESModule(
@@ -380,8 +403,12 @@ async function setupNoranekoNewTab(): Promise<void> {
       "chrome://noraneko-newtab/content/index.html",
     )) === false
   ) {
-    // Fallback for dev build about:newtab if file doesn't exist
-    AboutNewTab.newTabURL = launchDevPort.httpOrigin("newtab", "/");
+    if (devAboutPageFallbackAllowed()) {
+      // Fallback for dev build about:newtab if file doesn't exist
+      AboutNewTab.newTabURL = launchDevPort.httpOrigin("newtab", "/");
+    } else {
+      console.error("[noraneko] Missing packaged newtab page resource");
+    }
   }
 }
 
@@ -398,7 +425,7 @@ async function checkNewtabUserPreference(): Promise<boolean> {
   }
 
   const result = Services.prefs.getStringPref(
-    "floorp.design.configs",
+    "nord.design.configs",
     undefined,
   );
 
@@ -425,12 +452,21 @@ const getCustomAboutPages = async (): Promise<Record<string, string>> => {
     welcome: "chrome://noraneko-welcome/content/index.html",
   };
 
-  // Check and fallback for Dev Mode
+  // Check and fallback for Dev Mode only; packaged builds must not silently
+  // send about:hub/about:welcome to a non-running Vite server.
   if (!(await isResourceAvailable(customAboutPages.hub))) {
-    customAboutPages.hub = launchDevPort.httpOrigin("settings", "/");
+    if (devAboutPageFallbackAllowed()) {
+      customAboutPages.hub = launchDevPort.httpOrigin("settings", "/");
+    } else {
+      console.error("[noraneko] Missing packaged settings/hub page resource");
+    }
   }
   if (!(await isResourceAvailable(customAboutPages.welcome))) {
-    customAboutPages.welcome = launchDevPort.httpOrigin("welcome", "/");
+    if (devAboutPageFallbackAllowed()) {
+      customAboutPages.welcome = launchDevPort.httpOrigin("welcome", "/");
+    } else {
+      console.error("[noraneko] Missing packaged welcome page resource");
+    }
   }
 
   if (await checkNewtabUserPreference()) {
@@ -438,9 +474,13 @@ const getCustomAboutPages = async (): Promise<Record<string, string>> => {
     customAboutPages["home"] = "chrome://noraneko-newtab/content/index.html";
     // Fallback for newtab in about pages map (though AboutNewTab handles the actual newtab url)
     if (!(await isResourceAvailable(customAboutPages["newtab"]))) {
-      const localhostNewTab = launchDevPort.httpOrigin("newtab", "/");
-      customAboutPages["newtab"] = localhostNewTab;
-      customAboutPages["home"] = localhostNewTab;
+      if (devAboutPageFallbackAllowed()) {
+        const localhostNewTab = launchDevPort.httpOrigin("newtab", "/");
+        customAboutPages["newtab"] = localhostNewTab;
+        customAboutPages["home"] = localhostNewTab;
+      } else {
+        console.error("[noraneko] Missing packaged newtab page resource");
+      }
     }
   }
 

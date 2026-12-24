@@ -84,7 +84,7 @@ export class CommandPaletteService {
    * Cache the win-independent command catalogue (gesture + step commands;
    * tab commands are excluded because they depend on live window state and
    * are unsuitable for @prefix shortcut binding) into the
-   * `floorp.commandPalette.selectableCommands` pref. The settings page reads
+   * `nord.commandPalette.selectableCommands` pref. The settings page reads
    * this (read-only) to populate its shortcut command picker.
    *
    * Idempotent — safe to call on every init / HMR reload. Labels reflect the

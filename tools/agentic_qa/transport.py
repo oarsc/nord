@@ -15,11 +15,11 @@ from pr_build import REPOSITORY, github_api
 
 LIMIT = 512 * 1024**2
 PACKAGES = {
-    "linux-x64": "floorp-linux-x86_64.tar.xz",
-    "linux-arm64": "floorp-linux-aarch64.tar.xz",
-    "macos-arm64": "floorp-macOS-universal.dmg",
-    "macos-x64": "floorp-macOS-universal.dmg",
-    "windows-x64": "floorp-windows-x86_64.installer.exe",
+    "linux-x64": "nord-linux-x86_64.tar.xz",
+    "linux-arm64": "nord-linux-aarch64.tar.xz",
+    "macos-arm64": "nord-macOS-universal.dmg",
+    "macos-x64": "nord-macOS-universal.dmg",
+    "windows-x64": "nord-windows-x86_64.installer.exe",
 }
 
 

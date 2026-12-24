@@ -28,8 +28,8 @@ Cookie・認証状態そのものは同期しない。
 コレクション、native Sync の条件付き書き込みによる移行所有権、
 削除前の永続保護を実装した。仕様書の利用者向けの合意は変更していない。
 
-実装ベースは Floorp `c122afebbdbb4627a3d342c5b8d969686024c7e9`、 Runtime は
-`0ac255739cdd64e100cd6913329247421b0ec2ea`（Gecko 159）。 完全な Linux Floorp
+実装ベースは Nord `c122afebbdbb4627a3d342c5b8d969686024c7e9`、 Runtime は
+`0ac255739cdd64e100cd6913329247421b0ec2ea`（Gecko 159）。 完全な Linux Nord
 アプリと隔離プロフィールで、native 暗号化・ページ取得・CAS・
 中断再開を含む移行試験と、削除 lifecycle 試験を実施した。 実施済みケースと証拠は
 [QA 記録](qa-report.md) に記載する。 実アカウントでの Linux

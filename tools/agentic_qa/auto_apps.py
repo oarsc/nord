@@ -30,7 +30,7 @@ def until(label, probe, seconds=20):
 WINDOWS = """
 const wins = Array.from(Services.wm.getEnumerator("navigator:browser"));
 const {PrivateBrowsingUtils} = ChromeUtils.importESModule("resource://gre/modules/PrivateBrowsingUtils.sys.mjs");
-if (wins.length !== 2 || Services.prefs.getBoolPref("floorp.workspaces.enabled") ||
+if (wins.length !== 2 || Services.prefs.getBoolPref("nord.workspaces.enabled") ||
     Services.prefs.getIntPref("browser.startup.page") !== 3) return null;
 const rows = [];
 for (const w of wins) {
@@ -189,8 +189,8 @@ def seed_windows(client, pages, urls):
 def two_windows(ctx):
     from browser import _session_bytes, session
 
-    ctx.prefs.update({"floorp.workspaces.enabled": False, "browser.startup.page": 3,
-                      "browser.tabs.warnOnCloseOtherTabs": False, "floorp.browser.ssb.enabled": False})
+    ctx.prefs.update({"nord.workspaces.enabled": False, "browser.startup.page": 3,
+                      "browser.tabs.warnOnCloseOtherTabs": False, "nord.browser.ssb.enabled": False})
     urls = [ctx.pages.first, ctx.pages.last, urljoin(ctx.pages.first, "one"), urljoin(ctx.pages.first, "two")]
     stages = {}
     for label in ("before", "after"):
@@ -293,7 +293,7 @@ def start_settings(ctx, client, *, source_page="first"):
     require(client.script("""
         const {PwaContainerExperiment} = ChromeUtils.importESModule(
             "resource://noraneko/modules/pwa/PwaContainerExperiment.sys.mjs");
-        return Services.prefs.getBoolPref("floorp.browser.ssb.enabled") &&
+        return Services.prefs.getBoolPref("nord.browser.ssb.enabled") &&
             PwaContainerExperiment.isEnabled();
     """) is True, "missing-web-app-experiment")
 

@@ -86,10 +86,10 @@ def _install(package, root, expected, *, native_shortcuts=False):
     elif platform.system() == "Darwin":
         mount = root / "mount"
         mount.mkdir()
-        app = root / "Floorp.app"
+        app = root / "Nord.app"
         run(["hdiutil", "attach", "-readonly", "-nobrowse", "-mountpoint", mount, package])
         try:
-            run(["ditto", mount / "Floorp.app", app])
+            run(["ditto", mount / "Nord.app", app])
         finally:
             run(["hdiutil", "detach", mount])
         info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
@@ -104,7 +104,7 @@ def _install(package, root, expected, *, native_shortcuts=False):
         run(f'"{package}" -y /S /InstallDirectoryPath="{install}" /DesktopShortcut=false '
             f'/DesktopLauncher=false /StartMenuShortcut={start} /PrivateBrowsingShortcut=false '
             '/TaskbarShortcut=false /MaintenanceService=false /RegisterDefaultAgent=false')
-        binary = install / "floorp.exe"
+        binary = install / "nord.exe"
     binary = binary.resolve(strict=True)
     if not binary.is_relative_to(root):
         raise ValueError("Unexpected executable")

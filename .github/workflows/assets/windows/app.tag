@@ -1,4 +1,4 @@
 ;!@Install@!UTF-8!
-Title="Ablaze Floorp"
+Title="Nord"
 RunProgram="setup.exe"
 ;!@InstallEnd@!

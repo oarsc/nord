@@ -649,7 +649,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          resources=_dist/bin/floorp/Floorp.app/Contents/Resources
+          resources=_dist/bin/nord/Nord.app/Contents/Resources
           for dir in "$resources" "$resources/browser"; do
             if [[ -f "$dir/omni.ja" ]]; then
               python3 -m zipfile -e "$dir/omni.ja" "$dir"

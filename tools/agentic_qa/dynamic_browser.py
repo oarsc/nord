@@ -94,20 +94,20 @@ if (arguments[2] === "inspect_workspace") {
 if (arguments[2] === "inspect_sidebar") {
     const prefs = Services.prefs, box = item("sidebar-box");
     if (!box || typeof sidebar?.isOpen !== "boolean" ||
-        prefs.getPrefType("floorp.panelSidebar.enabled") !== prefs.PREF_BOOL) return {unsupported:true};
+        prefs.getPrefType("nord.panelSidebar.enabled") !== prefs.PREF_BOOL) return {unsupported:true};
     inspection.sidebarOpen = sidebar.isOpen;
     inspection.sidebarVisible = visible(box);
-    inspection.panelEnabled = prefs.getBoolPref("floorp.panelSidebar.enabled");
+    inspection.panelEnabled = prefs.getBoolPref("nord.panelSidebar.enabled");
 }
 if (arguments[2] === "inspect_tab_style") {
     const prefs = Services.prefs;
     // Never infer the stored style from Firefox or normalize an invalid value.
-    if (prefs.getPrefType("floorp.design.configs") !== prefs.PREF_STRING ||
-        !prefs.prefHasUserValue("floorp.design.configs") ||
+    if (prefs.getPrefType("nord.design.configs") !== prefs.PREF_STRING ||
+        !prefs.prefHasUserValue("nord.design.configs") ||
         prefs.getPrefType("sidebar.verticalTabs") !== prefs.PREF_BOOL ||
         prefs.getPrefType("sidebar.revamp") !== prefs.PREF_BOOL) return {unsupported:true};
     try {
-        const design = JSON.parse(prefs.getStringPref("floorp.design.configs"));
+        const design = JSON.parse(prefs.getStringPref("nord.design.configs"));
         inspection.tabbarStyle = design.tabbar?.tabbarStyle;
     } catch { return {unsupported:true}; }
     inspection.vertical = prefs.getBoolPref("sidebar.verticalTabs");
@@ -144,7 +144,7 @@ if (arguments[2] === "inspect_active") {
 }
 if (vertical !== Services.prefs.getBoolPref("sidebar.verticalTabs", false) ||
     (vertical && !item("vertical-tabs")?.contains(strip)) ||
-    !!rail !== Services.prefs.getBoolPref("floorp.panelSidebar.enabled", false)) return null;
+    !!rail !== Services.prefs.getBoolPref("nord.panelSidebar.enabled", false)) return null;
 return {
     id:id(w), windows:windows.length, private:pbu.isWindowPrivate(w),
     tabs:g.tabs.length, selected:Array.from(g.tabs).indexOf(t)+1, page,
@@ -198,7 +198,7 @@ switch (op) {
     Services.prefs.setBoolPref("sidebar.verticalTabs", op === "vertical_on"); break;
   case "panel_on":
   case "panel_off":
-    Services.prefs.setBoolPref("floorp.panelSidebar.enabled", op === "panel_on"); break;
+    Services.prefs.setBoolPref("nord.panelSidebar.enabled", op === "panel_on"); break;
   default: return false;
 }
 return true;

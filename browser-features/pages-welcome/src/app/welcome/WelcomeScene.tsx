@@ -10,7 +10,7 @@ import {
   Sun,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { FloorpBrand } from "../../../../../libs/ui/brand.tsx";
+import { NordBrand } from "../../../../../libs/ui/brand.tsx";
 import styles from "./welcome-scene.module.css";
 
 const icons = [Globe, Settings, Rocket];
@@ -63,7 +63,7 @@ export function WelcomeScene() {
             <i>⋯</i>
           </div>
           <div className={styles.canvas}>
-            <FloorpBrand onDark />
+            <NordBrand onDark />
             <div className={styles.search}>
               <Globe size={18} />
               <span />

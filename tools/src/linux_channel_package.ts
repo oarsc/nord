@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 const DISPLAY_NAMES = {
-  stable: "Floorp",
-  daylight: "Floorp Daylight",
-  starlight: "Floorp Starlight",
+  stable: "Nord",
+  daylight: "Nord Daylight",
+  starlight: "Nord Starlight",
 } as const;
 
 type Flavor = keyof typeof DISPLAY_NAMES;
@@ -82,12 +82,12 @@ target=$(readlink -f -- "$0")
 export MOZ_APP_LAUNCHER=${entry}
 export MOZ_DBUS_APP_NAME=${dbusName}
 unset MOZ_APP_REMOTINGNAME XUL_APP_FILE
-exec "\${target%/*}/floorp" "$@"
+exec "\${target%/*}/nord" "$@"
 `;
 
   return [
     // Mach selects the template by [App] Name and installs it by package name.
-    { path: "templates/floorp.desktop", mode: 0o644, content: desktop },
+    { path: "templates/nord.desktop", mode: 0o644, content: desktop },
     { path: "runtime/firefox", mode: 0o755, content: launcher(command) },
     {
       path: `runtime/${packageName}`,
@@ -118,13 +118,13 @@ export function planLinuxChannelPackage(
   const flavor = requestedFlavor as Flavor;
   const displayName = DISPLAY_NAMES[flavor];
   const stable = flavor === "stable";
-  const packageName = stable ? "floorp" : `floorp-${flavor}`;
+  const packageName = stable ? "nord" : `nord-${flavor}`;
   const runtimeProfile = displayName.replace(" ", "-");
   const fields = readAppSection(applicationIni);
   for (
     const [key, expected] of Object.entries({
-      Name: "Floorp",
-      Vendor: "Ablaze",
+      Name: "Nord",
+      Vendor: "Nord",
       BuildID: expectedBuildId,
       Profile: runtimeProfile,
       RemotingName: packageName,
@@ -137,7 +137,7 @@ export function planLinuxChannelPackage(
     }
   }
 
-  const dbusName = stable ? "floorp" : `floorp_${flavor}`;
+  const dbusName = stable ? "nord" : `nord_${flavor}`;
   const dbusInterface = `org.mozilla.${dbusName}`;
   const installDirectory = `/usr/lib/${packageName}`;
   return {
@@ -149,8 +149,8 @@ export function planLinuxChannelPackage(
     installDirectory,
     command: `/usr/bin/${packageName}`,
     debLauncher: `${installDirectory}/firefox`,
-    runtimeExecutable: `${installDirectory}/floorp`,
-    tarLauncher: stable ? "floorp" : packageName,
+    runtimeExecutable: `${installDirectory}/nord`,
+    tarLauncher: stable ? "nord" : packageName,
     runtimeProfile,
     desktopId: `${packageName}.desktop`,
     desktopIconName: packageName,

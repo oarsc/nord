@@ -12,8 +12,8 @@ import type {
   NotesStorageService,
 } from "../../browser-features/modules/common/notes-storage-types.ts";
 
-const NOTES = "floorp.browser.note.memos";
-const BASE = "floorp.browser.note.syncState";
+const NOTES = "nord.browser.note.memos";
+const BASE = "nord.browser.note.syncState";
 const note = (content = "base", updatedAt = 1): Note => ({
   id: "note-a",
   title: "A",

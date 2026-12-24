@@ -84,7 +84,7 @@ const DEFAULT_SETTINGS: NewTabSettings = {
       { url: "https://www.cube-soft.jp/", title: "Cubesoft (Sponsor)" },
       {
         url: "https://docs.floorp.app/docs/features/",
-        title: "Floorp Support",
+        title: "Nord Support",
       },
     ],
     blocked: [],
@@ -120,7 +120,7 @@ export async function saveNewTabSettings(
       };
 
       await rpc.setStringPref(
-        "floorp.newtab.configs",
+        "nord.newtab.configs",
         JSON.stringify(newSettings),
       );
     })();
@@ -136,7 +136,7 @@ export async function saveNewTabSettings(
 
 export async function getNewTabSettings(): Promise<NewTabSettings> {
   try {
-    const result = await rpc.getStringPref("floorp.newtab.configs");
+    const result = await rpc.getStringPref("nord.newtab.configs");
     if (!result) {
       return DEFAULT_SETTINGS;
     }

@@ -303,7 +303,7 @@ jobs:
           } finally {
             $process.Dispose()
           }
-          if (Test-Path -LiteralPath (Join-Path $root 'floorp.exe')) { throw 'Mixed installation' }
+          if (Test-Path -LiteralPath (Join-Path $root 'nord.exe')) { throw 'Mixed installation' }
           foreach ($name in 'floorp-daylight.exe','updater.exe') {
             $file = Join-Path $root $name
             Assert-DaylightSignature $file

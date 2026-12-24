@@ -8,7 +8,7 @@ import {
   ReleaseNotesPrompt,
   SetupReleaseNotesProvider,
 } from "./components/ReleaseNotesChoice.tsx";
-import { FloorpBrand } from "../../../libs/ui/brand.tsx";
+import { NordBrand } from "../../../libs/ui/brand.tsx";
 import setup from "./setup.module.css";
 import { welcomeSteps } from "./components/steps.ts";
 
@@ -36,7 +36,7 @@ function WelcomeShell() {
       </a>
       <header className={setup.header}>
         <div className={setup.brand}>
-          <FloorpBrand onDark />
+          <NordBrand onDark />
         </div>
         <ProgressBar />
       </header>
@@ -78,7 +78,7 @@ function WelcomeShell() {
 
 export default function App() {
   useEffect(() => {
-    void rpc.setBoolPref("floorp.browser.welcome.page.shown", true)
+    void rpc.setBoolPref("nord.browser.welcome.page.shown", true)
       .catch((error) =>
         console.error("[Welcome] Failed to mark page shown", error)
       );

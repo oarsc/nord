@@ -13,9 +13,9 @@
 native 移行・削除フックの先行実証を反映し、残る統合・受け入れを進める。 Cookie
 転送、サイト割り当てルールの同期、モバイル対応は今回の実装に含めない。
 
-実装ベースは Floorp `c122afebbdbb4627a3d342c5b8d969686024c7e9`、 Runtime
+実装ベースは Nord `c122afebbdbb4627a3d342c5b8d969686024c7e9`、 Runtime
 `0ac255739cdd64e100cd6913329247421b0ec2ea`（Gecko 159）。 分離した作業 checkout
-と完全な Linux Floorp アプリで作業している。
+と完全な Linux Nord アプリで作業している。
 この文書は実装順序と残る公開条件を管理し、下のテスト行列を一括合格とは扱わない。
 
 ## 2. 分割と依存関係
@@ -46,7 +46,7 @@ P0 → P1 → P2 → P3 を基本順序とする。P4 の native フックは P0
 - TabClose より前に、アカウント・実体・同期 tabId を記録できる共通点を決める。
 - 永続化失敗・キャンセル・中断で、不完全な保護のまま削除を進めない経路を検証する。
 - 起動時の実体照合、数値 ID の再利用、無効化後の再有効化も確認する。
-- Runtime 変更は Floorp 側の patch で保持し、ロック先に対して適用を検証する。
+- Runtime 変更は Nord 側の patch で保持し、ロック先に対して適用を検証する。
 
 成果物は「正式な操作経路 → フック → 最初の閉鎖 → 保存 →
 復旧」の一覧と再現ケースとする。
@@ -133,7 +133,7 @@ ContextualIdentityService、削除 UI/API、native Sync の出力を観測する
 以下は参照版の
 [workspace-sync README](https://github.com/Floorp-Projects/Floorp/blob/c122afebbdbb4627a3d342c5b8d969686024c7e9/tools/workspace-sync/README.md)
 およびタスク定義に基づく検証コマンドである。実施済みと未実施は次節の記録で区別する。
-新機能を含む checkout と対応する完全な Floorp アプリを使い、bare Runtime
+新機能を含む checkout と対応する完全な Nord アプリを使い、bare Runtime
 で代用しない。
 
 ```sh
@@ -155,7 +155,7 @@ workspace adapter を一部に使うため、 production UI
 
 ### 6.1 実施済みの検証記録
 
-2026-10-28、上記 Runtime に対応する完全な Linux Floorp
+2026-10-28、上記 Runtime に対応する完全な Linux Nord
 アプリと新規プロフィールで実施した。 以下の `_dist/`
 は作業環境内の証拠であり、チェックイン対象の製品データではない。
 
@@ -182,7 +182,7 @@ QA app preparation は Linux と macOS
 
 ```sh
 python3 tools/workspace-sync/prepare-acceptance-app.py \
-  --source-app /Applications/Floorp.app \
+  --source-app /Applications/Nord.app \
   --build-root /absolute/path/to/matching/build-checkout \
   --output-root /absolute/path/to/new/qa-directory
 python3 tools/workspace-sync/launch-acceptance-apps.py \

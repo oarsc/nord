@@ -52,7 +52,7 @@ class TestProductCohort(TestCase):
             self.assertIn(str(self.product), job["argv"])
             prefs = [
                 "extensions.getAddons.langpacks.url=data:;base64,eyJyZXN1bHRzIjpbXX0%3D",
-                "floorp.notifications.enabled=false",
+                "nord.notifications.enabled=false",
                 "toolkit.shutdown.fastShutdownStage=0",
             ]
             if job["product_profile"] == "firefox-home":

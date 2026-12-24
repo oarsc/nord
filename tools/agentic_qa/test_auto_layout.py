@@ -241,7 +241,7 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(len(attempts), 2)
         self.assertEqual(attempts[0]["browser.startup.page"], 3)
         self.assertEqual(attempts[1], {"marionette.port": 1234})
-        store = json.loads(attempts[0]["floorp.workspaces.v4.store"])
+        store = json.loads(attempts[0]["nord.workspaces.v4.store"])
         self.assertEqual([row["name"] for _, row in store["data"]], ["A", "B"])
         self.assertEqual([c.args[0] for c in second.snap.call_args_list],
                          CHECKPOINT_VIEWS[key].split() + ["contact"])
