@@ -4,38 +4,7 @@ name: "(CI) Docs LLM Pipeline"
 
 on:
   workflow_dispatch:
-  schedule:
-    # Weekly Monday 00:00 JST. GitHub schedules run on the default branch.
-    - cron: "0 15 * * 0"
   pull_request:
-    paths:
-      - "deno.json"
-      - "tools/docs-pipeline/**"
-      - "tools/feles-build.ts"
-      - "tools/dev-tool.ts"
-      - "tools/src/colocated_test_runner.ts"
-      - "tools/src/browser_test_collector.ts"
-      - "browser-features/chrome/README.md"
-      - "browser-features/chrome/common/**"
-      - "browser-features/chrome/static/**"
-      - "browser-features/modules/modules/BrowserGlue.sys.mts"
-      - "browser-features/modules/modules/os-server/**"
-      - "browser-features/modules/modules/os-automotor/**"
-      - "browser-features/pages-settings/src/App.tsx"
-      - "browser-features/pages-settings/src/app/floorp-os/**"
-      - "browser-features/pages-settings/src/main.tsx"
-      - "browser-features/pages-settings/vite.config.ts"
-      - "bridge/startup/src/chrome_root.ts"
-      - "bridge/loader-features/vite.config.ts"
-      - "bridge/loader-features/loader/index.ts"
-      - "bridge/loader-features/loader/modules.ts"
-      - "bridge/loader-features/loader/modules-hooks.ts"
-      - "static/gecko/pref/override.ini"
-      - "tools/os-test/**"
-      - "docs/development/**"
-      - ".github/workflows/**"
-  push:
-    branches: [main]
     paths:
       - "deno.json"
       - "tools/docs-pipeline/**"

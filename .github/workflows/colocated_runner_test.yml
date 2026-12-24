@@ -3,8 +3,6 @@
 name: "(CI) 🧪 Browser Integration + Runner Tests"
 
 on:
-  schedule:
-    - cron: '23 4 * * *'
   workflow_call:
     secrets:
       PAT:
@@ -27,11 +25,7 @@ on:
         description: Run only the six development workspace regressions
         type: boolean
         default: false
-  merge_group:
-    types: [checks_requested]
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
