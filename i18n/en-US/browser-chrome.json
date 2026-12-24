@@ -668,5 +668,35 @@
       "reservedHistorySearch": "Search History"
     }
   },
-  "commandPaletteReadings": {}
+  "commandPaletteReadings": {},
+  "tabDataCleaner": {
+    "menu": {
+      "label": "Manage page data…"
+    },
+    "dialog": {
+      "title": "Manage page data",
+      "unsupportedPage": "This page cannot be managed.",
+      "close": "Close",
+      "pageData": {
+        "heading": "Page data",
+        "description": "Deletes storage, IndexedDB, service workers and cache for this page.",
+        "button": "Delete page data"
+      },
+      "forget": {
+        "heading": "Forget recent activity",
+        "description": "Deletes cookies and history for this page from the selected period, then closes only this tab. This cannot be undone.",
+        "fiveMinutes": "Last 5 minutes",
+        "twoHours": "Last 2 hours",
+        "twentyFourHours": "Last 24 hours",
+        "allTime": "All time"
+      },
+      "status": {
+        "working": "Working…",
+        "dataDeleted": "Page data deleted.",
+        "partialError": "Some page data could not be deleted.",
+        "forgetDone": "Cookies and history deleted. Closing this tab…",
+        "error": "Could not complete the action: {{error}}"
+      }
+    }
+  }
 }
