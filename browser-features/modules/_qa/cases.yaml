@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MPL-2.0
+area: pref-migration
+items:
+  - id: legacy-prefs-restart
+    spec: tools/src/pref_migration.test.ts
+    purpose: A profile with legacy floorp.* user preferences keeps its settings after migrating to nord.* and restarting Nord.
+    modes: [pr, stable]
+    targets: [linux-x64, windows-x64, macos-arm64, linux-arm64, macos-x64]
+    exclusions: {}
+    required: true
+    automation: auto
+    fixture: fresh
+    steps: [startup, prefs, restart, restore]
+    expect:
+      ready: true
+      pref_changed: true
+      tabs_seeded: true
+      clean_restart: true
+      pref_saved: true
+      session_restored: true
+      tab_order: true
+      tab_selected: true
+      closed_tab_absent: true
+    observation: Before startup seed legacy floorp.* boolean, integer and string user preferences plus an existing nord.* value; verify values copied to nord.*, legacy user entries cleared, existing nord.* preserved, and the migrated preference and tab state after a clean restart.
+    cleanup: Quit Nord and remove the disposable profile with its seeded legacy preferences.

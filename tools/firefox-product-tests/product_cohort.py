@@ -15,7 +15,7 @@ MANIFESTS = {
     "sessionstore-oldformat": "browser/components/sessionstore/test/browser_oldformat.toml",
 }
 TEST_NAME = re.compile(r"browser_[A-Za-z0-9_.-]+[.]js\Z")
-FIREFOX_HOME_PREF = 'floorp.design.configs={"uiCustomization":{"disableFloorpStart":true}}'
+FIREFOX_HOME_PREF = 'nord.design.configs={"uiCustomization":{"disableFloorpStart":true}}'
 
 
 def under(root: Path, relative: str) -> Path:
@@ -99,7 +99,7 @@ def commands(cohorts, support, python, product, output, batch_size):
     support = support.resolve(strict=True)
     harness = under(support, "mochitest/runtests.py")
     binary = product.resolve(strict=True)
-    if binary.name not in {"floorp", "floorp-bin", "floorp.exe"} or not binary.is_file():
+    if binary.name not in {"floorp", "floorp-bin", "floorp.exe", "nord", "nord-bin", "nord.exe"} or not binary.is_file():
         raise ValueError("explicit Floorp executable required, not an implicit default")
     for name in ("bin", "certs", "modules"):
         if not (support / name).is_dir():
@@ -121,7 +121,7 @@ def commands(cohorts, support, python, product, output, batch_size):
                 "--setenv", "MOZ_AUTOMATION=1",
                 # Match Mozilla's empty add-on discovery response in the test profile.
                 "--setpref", "extensions.getAddons.langpacks.url=data:;base64,eyJyZXN1bHRzIjpbXX0%3D",
-                "--setpref", "floorp.notifications.enabled=false",
+                "--setpref", "nord.notifications.enabled=false",
                 # The optimized build must finish shutdown to write the parent leak total.
                 "--setpref", "toolkit.shutdown.fastShutdownStage=0",
                 *profile_options,

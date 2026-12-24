@@ -5,7 +5,7 @@
 
 // deno-lint-ignore no-namespace
 export namespace PanelSidebarStaticNames {
-  export const panelSidebarDataPrefName = "floorp.panelSidebar.data";
-  export const panelSidebarConfigPrefName = "floorp.panelSidebar.config";
-  export const panelSidebarEnabledPrefName = "floorp.panelSidebar.enabled";
+  export const panelSidebarDataPrefName = "nord.panelSidebar.data";
+  export const panelSidebarConfigPrefName = "nord.panelSidebar.config";
+  export const panelSidebarEnabledPrefName = "nord.panelSidebar.enabled";
 }

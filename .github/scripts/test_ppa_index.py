@@ -16,11 +16,11 @@ from ppa_index import candidate_version, filter_index, latest_candidate, paragra
 DIGEST = "f" * 64
 
 
-def record(version, package="floorp", filename_version=None):
+def record(version, package="nord", filename_version=None):
     filename_version = version if filename_version is None else filename_version
     return (
         f"Package: {package}\nVersion: {version}\nArchitecture: amd64\n"
-        f"Filename: ./floorp-{filename_version}.deb\nSize: 113309570\nSHA256: {DIGEST}\n"
+        f"Filename: ./nord-{filename_version}.deb\nSize: 113309570\nSHA256: {DIGEST}\n"
         "Description: Test metadata\n continuation retained\n\n"
     ).encode()
 
@@ -42,7 +42,7 @@ class PpaIndexTests(unittest.TestCase):
         other = record("12.20.0~build1", "other-package", "12.20.0")
         after, removed = filter_index(older + candidate + held + other, {"12.20.0"}, "12.19.0", DIGEST)
         self.assertEqual(after, older + candidate + other)
-        self.assertEqual(removed, ["floorp-12.20.0.deb"])
+        self.assertEqual(removed, ["nord-12.20.0.deb"])
         self.assertEqual(candidate_version(after, "12.19.0"), "12.19.0~build1")
         self.assertEqual(filter_index(after, {"12.20.0"}, "12.19.0", DIGEST), (after, []))
 
@@ -81,7 +81,7 @@ class PpaIndexTests(unittest.TestCase):
         before = record("12.18.1") + record("12.19.0") + record("12.20.0") + record("12.20.0", "other-package")
         after, removed = filter_index(before, {"12.20.0"}, "12.19.0", DIGEST)
         self.assertEqual(after, record("12.18.1") + record("12.19.0") + record("12.20.0", "other-package"))
-        self.assertEqual(removed, ["floorp-12.20.0.deb"])
+        self.assertEqual(removed, ["nord-12.20.0.deb"])
 
     def test_repeated_withholding_is_idempotent(self):
         after, _ = filter_index(record("12.19.0") + record("12.20.0"), {"12.20.0"})
@@ -109,7 +109,7 @@ class PpaIndexTests(unittest.TestCase):
             filter_index(record("12.20.0"), {"12.20.0"})
 
     def test_record_validation(self):
-        for before in [record("12.19.0").replace(b"floorp-12.19.0.deb", b"../escape.deb"),
+        for before in [record("12.19.0").replace(b"nord-12.19.0.deb", b"../escape.deb"),
                        record("12.19.0").replace(b"Architecture: amd64", b"Architecture: arm64"),
                        record("12.19.0").replace(DIGEST.encode(), b"invalid"),
                        record("12.19.0").replace(b"Version: 12.19.0", b"Version: 12.19.0\nVersion: duplicate")]:

@@ -52,8 +52,8 @@ export interface IdleMemoryReclaimStats {
   totalFreedBytes: number;
 }
 
-export const IDLE_MEMORY_RECLAIM_PREF = "floorp.memory.idleReclaim";
-export const IDLE_MEMORY_RECLAIM_STATS_PREF = "floorp.memory.idleReclaim.stats";
+export const IDLE_MEMORY_RECLAIM_PREF = "nord.memory.idleReclaim";
+export const IDLE_MEMORY_RECLAIM_STATS_PREF = "nord.memory.idleReclaim.stats";
 
 export const DEFAULT_SETTINGS: IdleMemoryReclaimSettings = {
   enabled: false,

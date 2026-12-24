@@ -3,10 +3,10 @@
 Status: implementation contract, authenticated two-client cloud acceptance and
 physical Mac-to-Windows round-trip acceptance passed.
 
-Floorp Desktop uses Firefox Sync's authenticated, encrypted transport for an
+Nord Desktop uses Firefox Sync's authenticated, encrypted transport for an
 independent `floorp-workspaces` collection. The engine version is `1`; its
 switch is `services.sync.engine.floorp-workspaces`. It is enabled by default,
-but does not run while `floorp.workspaces.enabled` is false. Signing into a
+but does not run while `nord.workspaces.enabled` is false. Signing into a
 Mozilla Account and enabling Firefox Sync are prerequisites for transport.
 
 A workspace's context menu has **Sync This Workspace and Its Tabs**. This is a
@@ -247,7 +247,7 @@ builds also passed at this revision.
 
 Authenticated cloud acceptance on 2026-10-18 passed eight scenarios with two
 independent QA app processes/profiles on one Mac and a dedicated Mozilla
-Account. The copied complete Floorp apps used production Chrome/ESM outputs and
+Account. The copied complete Nord apps used production Chrome/ESM outputs and
 the native registration patch. Tests exercised actual HTTPS Sync transport,
 bidirectional metadata/tab changes, concurrent additions, close versus stale
 reorder, empty workspaces, local opt-out/re-selection and parent deletion.
@@ -284,7 +284,7 @@ deduplication is applied to web tabs. These additional local restart checks do
 not claim authenticated multi-device restart coverage.
 
 Normal production package acceptance also passed using locked Runtime
-`daily-1155` / `7dd619742b25567e479eeda97ae071d10542ad0b` and Floorp tree
+`daily-1155` / `7dd619742b25567e479eeda97ae071d10542ad0b` and Nord tree
 `fbc1e274676fd45f966f30978eef5b5e647c0465`. This used the normal upstream/common
 and packaging patches, production before/after-mach asset stages, Gecko's
 artifact-mode `mach configure`, `mach build` and `mach package`, the production

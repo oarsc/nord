@@ -19,6 +19,19 @@ import {
 } from "./browser_launcher.ts";
 import { PATHS } from "./defines.ts";
 
+const LINUX_WINDOW_IDENTITY_ARGS = Deno.build.os === "linux"
+  ? ["--name", "nord", "--class", "nord"]
+  : [];
+
+function profilePathFromCommand(command: readonly string[]): string {
+  const index = command.indexOf("--profile");
+  const value = index >= 0 ? command[index + 1] : undefined;
+  if (value === undefined) {
+    throw new Error("Browser command is missing --profile");
+  }
+  return value;
+}
+
 function assertPrivateMode(filePath: string): void {
   if (Deno.build.os === "windows") return;
   const mode = Deno.lstatSync(filePath).mode;
@@ -68,6 +81,7 @@ Deno.test("isolated browser launch owns a fresh private profile and Marionette p
     assertNotEquals(launch.profilePath, PATHS.profile_test);
     assertEquals(launch.command, [
       "/opt/floorp/Floorp",
+      ...LINUX_WINDOW_IDENTITY_ARGS,
       "--profile",
       launch.profilePath,
       "--marionette",
@@ -504,7 +518,7 @@ Deno.test("isolated browser pair removes the first profile if the second spawn f
     "second browser spawn failed",
   );
   assertEquals(commands.length, 2);
-  const firstProfilePath = commands[0][2];
+  const firstProfilePath = profilePathFromCommand(commands[0]);
   assertThrows(
     () => Deno.lstatSync(firstProfilePath),
     Deno.errors.NotFound,
@@ -543,8 +557,8 @@ Deno.test("isolated browser pair attempts both stops and retains only an unverif
       },
     },
   );
-  const firstProfilePath = commands[0][2];
-  const secondProfilePath = commands[1][2];
+  const firstProfilePath = profilePathFromCommand(commands[0]);
+  const secondProfilePath = profilePathFromCommand(commands[1]);
   try {
     await assertRejects(() => pair.stop(), AggregateError, "Failed to stop");
     assertEquals(Deno.lstatSync(firstProfilePath).isDirectory, true);
@@ -598,11 +612,11 @@ Deno.test("isolated browser pair retries after one verified stop fails", async (
     await pair.stop();
     assertEquals(firstStopAttempts, 2);
     assertThrows(
-      () => Deno.lstatSync(commands[0][2]),
+      () => Deno.lstatSync(profilePathFromCommand(commands[0])),
       Deno.errors.NotFound,
     );
     assertThrows(
-      () => Deno.lstatSync(commands[1][2]),
+      () => Deno.lstatSync(profilePathFromCommand(commands[1])),
       Deno.errors.NotFound,
     );
   } finally {
@@ -652,8 +666,8 @@ Deno.test("isolated browser pair retains a profile whose ownership capture fails
     Error,
     "could not capture second",
   );
-  const firstProfilePath = commands[0][2];
-  const secondProfilePath = commands[1][2];
+  const firstProfilePath = profilePathFromCommand(commands[0]);
+  const secondProfilePath = profilePathFromCommand(commands[1]);
   try {
     assertThrows(
       () => Deno.lstatSync(firstProfilePath),
@@ -698,6 +712,16 @@ Deno.test("browser command retains the ordinary single-profile default", () => {
   const command = browserCommand({ marionette: false });
   assertEquals(command.includes("--marionette"), false);
   assertEquals(command.includes("--no-remote"), false);
+});
+
+Deno.test("Linux browser command launches with the Nord window identity", () => {
+  const command = browserCommand({ marionette: false });
+  assertEquals(command, [
+    command[0],
+    ...LINUX_WINDOW_IDENTITY_ARGS,
+    "--profile",
+    PATHS.profile_test,
+  ]);
 });
 
 for (

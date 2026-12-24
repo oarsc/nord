@@ -149,7 +149,7 @@ function testInvalidCurrentDataShapeFallsBack(): void {
 }
 
 function testMalformedLegacyDataDoesNotAbortStartup(): void {
-  const prefName = "floorp.browser.sidebar2.data";
+  const prefName = "nord.browser.sidebar2.data";
   const hadUserValue = Services.prefs.prefHasUserValue(prefName);
   const previousValue = Services.prefs.getStringPref(prefName, "");
   try {
@@ -165,9 +165,9 @@ function testMalformedLegacyDataDoesNotAbortStartup(): void {
 }
 
 function testMigrationRollsBackFailedPreferenceWrites(): void {
-  const legacyPref = "floorp.browser.sidebar2.data";
-  const dataPref = "floorp.panelSidebar.data";
-  const configPref = "floorp.panelSidebar.config";
+  const legacyPref = "nord.browser.sidebar2.data";
+  const dataPref = "nord.panelSidebar.data";
+  const configPref = "nord.panelSidebar.config";
   const legacyValue = JSON.stringify({
     data: { legacy: { url: "https://example.com", width: 320 } },
     index: ["legacy"],

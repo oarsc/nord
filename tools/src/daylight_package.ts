@@ -12,13 +12,13 @@ export async function packageDaylight(
   build: (app: string, workspace: string) => Promise<void>,
 ) {
   const workspace = await Deno.makeTempDir({
-    prefix: "floorp-local-daylight-",
+    prefix: "nord-local-daylight-",
   });
   try {
     const appRoot = path.join(workspace, "app");
     await Deno.mkdir(appRoot);
     await prepare(workspace, appRoot);
-    const app = path.join(appRoot, "floorp");
+    const app = path.join(appRoot, "nord");
     const updateUtils = path.join(app, "modules/UpdateUtils.sys.mjs");
     const routed = bindDaylightRoute(await Deno.readTextFile(updateUtils));
     await Deno.writeTextFile(updateUtils, routed);
@@ -32,9 +32,9 @@ export async function packageDaylight(
     if (await Deno.readTextFile(updateUtils) !== routed) {
       throw new Error("Daylight route changed during packaging");
     }
-    const filename = "floorp-daylight-linux-x86_64-private.tar.xz";
+    const filename = "nord-daylight-linux-x86_64-private.tar.xz";
     const packaged = path.join(workspace, filename);
-    await checked("tar", ["-cJf", packaged, "-C", appRoot, "floorp"]);
+    await checked("tar", ["-cJf", packaged, "-C", appRoot, "nord"]);
     const result = {
       ...receipt,
       archive: { filename, ...await sha256File(packaged) },

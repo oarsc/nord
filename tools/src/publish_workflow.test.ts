@@ -142,15 +142,15 @@ Deno.test("stable publisher keeps its protected release boundaries", async () =>
   // The exact 16-asset allowlist and public-asset expectation must stay in
   // sync; a later gate patch must not silently shrink either list.
   const expectedAssets = [
-    "floorp-linux-aarch64-full.mar",
-    "floorp-linux-aarch64.tar.xz",
-    "floorp-linux-x86_64-full.mar",
-    "floorp-linux-x86_64.tar.xz",
-    "floorp-mac-universal-full.mar",
-    "floorp-macOS-universal.dmg",
-    "floorp-stub.installer.exe",
-    "floorp-windows-x86_64-full.mar",
-    "floorp-windows-x86_64.installer.exe",
+    "nord-linux-aarch64-full.mar",
+    "nord-linux-aarch64.tar.xz",
+    "nord-linux-x86_64-full.mar",
+    "nord-linux-x86_64.tar.xz",
+    "nord-mac-universal-full.mar",
+    "nord-macOS-universal.dmg",
+    "nord-stub.installer.exe",
+    "nord-windows-x86_64-full.mar",
+    "nord-windows-x86_64.installer.exe",
     "hashes.txt",
     "linux-aarch64-meta.json",
     "linux-meta.json",
@@ -164,7 +164,7 @@ Deno.test("stable publisher keeps its protected release boundaries", async () =>
   }
   assertStringIncludes(
     publish,
-    "floorp-${process.env.FLOORP_VERSION}.deb",
+    "nord-${process.env.FLOORP_VERSION}.deb",
   );
 });
 

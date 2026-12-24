@@ -4,7 +4,7 @@ Run from the repository root after installing its normal dependencies:
 
 ```sh
 deno run -A tools/workspace-sync/verify-browser.ts \
-  --binary /Applications/Floorp.app/Contents/MacOS/floorp
+  --binary /Applications/Nord.app/Contents/MacOS/nord
 ```
 
 Use a complete Floorp application with Gecko 158 or later, not a bare Gecko
@@ -205,7 +205,7 @@ copies of a complete installed Floorp application:
 
 ```sh
 python3 tools/workspace-sync/prepare-acceptance-app.py \
-  --source-app /Applications/Floorp.app \
+  --source-app /Applications/Nord.app \
   --build-root /absolute/path/to/matching/build-checkout \
   --output-root /absolute/path/to/new/qa-directory
 python3 tools/workspace-sync/launch-acceptance-apps.py \
@@ -372,10 +372,10 @@ CANON_PLATFORM=macOS-x86_64 deno task feles-build build --phase after-mach
 ./mach package
 ./mach python -m mozbuild.action.unpack_dmg /path/to/generated.dmg /path/to/unpacked
 python3 noraneko/tools/app-shim/sync-omnijar-patches.py --sync \
-  --resources /path/to/unpacked/Floorp.app/Contents/Resources \
+  --resources /path/to/unpacked/Nord.app/Contents/Resources \
   --patch-dir noraneko/tools/patches
 python3 noraneko/tools/app-shim/sync-omnijar-patches.py --verify \
-  --resources /path/to/unpacked/Floorp.app/Contents/Resources \
+  --resources /path/to/unpacked/Nord.app/Contents/Resources \
   --patch-dir noraneko/tools/patches
 ```
 

@@ -310,7 +310,7 @@ def main():
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     if os.environ.get('GITHUB_RUN_ATTEMPT')!='1' or head!=os.environ.get('GITHUB_SHA'):raise ValueError('Original source/attempt required')
     lock=json.loads((ROOT/'floorp-runtime.lock.json').read_text());artifact=next(a for a in lock['artifacts'] if a['platform']=='linux' and a['architecture']=='x86_64')
-    binary=ROOT/'_dist/bin/floorp/floorp-bin';ini=configparser.ConfigParser();ini.read(binary.parent/'application.ini')
+    binary=ROOT/'_dist/bin/nord/nord-bin';ini=configparser.ConfigParser();ini.read(binary.parent/'application.ini')
     if ini['App']['Version']!=artifact['version'] or ini['App']['BuildID']!=artifact['buildId']:raise ValueError('Locked Runtime version/BuildID differs')
     hashes={p:digest(ROOT/p) for p in SOURCE_PATHS}
     receipt={'schema':'qa3-workspace-restart-development-v1','scope':'ORDINARY_DEVELOPMENT_E2E','status':'FAIL_DEVELOPMENT_ONLY','floorpHead':head,'run':int(os.environ['GITHUB_RUN_ID']),'attempt':1,'expectedCaseCount':2,'runtimeSource':lock['source']['commit'],'runtimeArtifact':artifact['asset'],'runtimeBuildID':artifact['buildId'],'runtimeVersion':artifact['version'],'sourceHashes':hashes,'nativeProductQualification':'UNVERIFIED','compileProfileQualification':'UNVERIFIED','publicationAuthorized':False,'nativeForcedCleanup':False,'cases':[],'originalError':None,'cleanupError':None}
@@ -355,7 +355,7 @@ def main():
         if profile.exists() or profile.is_symlink():raise ValueError('Previous synthetic profile survived case boundary')
         profile.mkdir(parents=True,mode=0o700);nonce=uuid.uuid4().hex
         write_json(profile/'qa3-restart-profile.json',{'nonce':nonce,'case':caseid,'head':head});os.chmod(profile/'qa3-restart-profile.json',0o600)
-        (profile/'prefs.js').write_text('user_pref("floorp.workspaces.enabled", true);\nuser_pref("browser.startup.page", 3);\nuser_pref("marionette.port", 2828);\n')
+        (profile/'prefs.js').write_text('user_pref("nord.workspaces.enabled", true);\nuser_pref("browser.startup.page", 3);\nuser_pref("marionette.port", 2828);\n')
         return nonce,profile_identity(profile)
     def boot(label,control,proc=None,record=None,scope_receipt=None,evidence_output=None):
         nonlocal native_track,native_root

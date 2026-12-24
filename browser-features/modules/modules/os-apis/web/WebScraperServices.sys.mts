@@ -40,7 +40,7 @@ interface WebScraperActor {
 const SCRAPER_ACTOR_SETS: Set<XULBrowserElement> = new Set();
 
 function _perfLog(label: string, ms: number) {
-  if (!Services.prefs.getBoolPref("floorp.os.perf.log", false)) return;
+  if (!Services.prefs.getBoolPref("nord.os.perf.log", false)) return;
   console.debug(`[Floorp OS-Perf] IPC ${label} ${ms}ms`);
 }
 const FRAME = new HiddenFrame();

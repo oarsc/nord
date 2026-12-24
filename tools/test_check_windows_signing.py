@@ -30,7 +30,7 @@ class WindowsSigningTests(unittest.TestCase):
         for root in (self.before, self.after):
             (root / self.nested).parent.mkdir(parents=True)
             (root / "setup.exe").write_bytes(fixture(root == self.after, 0x10B))
-            (root / "core/floorp.exe").write_bytes(fixture(root == self.after))
+            (root / "core/nord.exe").write_bytes(fixture(root == self.after))
             (root / self.nested).write_bytes(fixture(root == self.after))
             (root / "core/vendor.dll").write_bytes(fixture(True))
 
@@ -58,11 +58,11 @@ class WindowsSigningTests(unittest.TestCase):
             check(self.before, self.after)
 
     def test_required_executables(self):
-        for name in ("setup.exe", "core/floorp.exe"):
+        for name in ("setup.exe", "core/nord.exe"):
             with self.subTest(name=name):
                 for root in (self.before, self.after):
                     (root / name).unlink()
-                with self.assertRaisesRegex(ValueError, "Missing core/floorp.exe or setup.exe"):
+                with self.assertRaisesRegex(ValueError, "Missing core/nord.exe or setup.exe"):
                     check(self.before, self.after)
                 for root in (self.before, self.after):
                     (root / name).write_bytes(fixture(root == self.after))

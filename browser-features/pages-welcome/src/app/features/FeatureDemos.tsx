@@ -232,7 +232,7 @@ export function PanelDemo() {
         {t("featureDemo.panelSidebar.instruction")}
       </p>
       <div className={styles.stageShell} data-demo-viewport>
-        <DemoChrome title="Floorp" address="en.wikipedia.org/wiki/Floorp" />
+        <DemoChrome title="Nord" address="en.wikipedia.org/wiki/Nord" />
         <div className={styles.panelBrowser} data-open={open}>
           <div className={styles.article}>
             <BookOpen size={30} />

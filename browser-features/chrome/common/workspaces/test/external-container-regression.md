@@ -11,7 +11,7 @@ For real external URL opens:
   local container mappings. Cold launches and new windows retain external
   requests on owned `about:blank` placeholders until
   `floorp-workspace-container-ready`; the site is not requested before then.
-  Builds without `floorp.workspaces.containerSync.enabled` retain the older
+  Builds without `nord.workspaces.containerSync.enabled` retain the older
   persisted default-workspace fallback.
 - Firefox's host guesses, including a valid guess of **0**, retain precedence.
 - Explicit container 0/N in normal link/tab APIs retains precedence.
@@ -68,7 +68,7 @@ With that development browser running on an exclusive test display:
 ```sh
 deno run --frozen -A tools/os-test/verify_workspace_external_containers.ts --port 2828
 deno run --frozen -A tools/os-test/verify_workspace_external_containers.ts \
-  --binary /absolute/path/to/patched/floorp-bin
+  --binary /absolute/path/to/patched/nord-bin
 ```
 
 The hot runner creates two temporary public identities and a private HTTP

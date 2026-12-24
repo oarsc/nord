@@ -1,6 +1,6 @@
 import { rpc } from "@/lib/rpc/rpc.ts";
 
-export const TAB_STACKS_ENABLED_PREF = "floorp.tabstacks.enabled";
+export const TAB_STACKS_ENABLED_PREF = "nord.tabstacks.enabled";
 
 export interface TabStacksSettings {
   enabled: boolean;

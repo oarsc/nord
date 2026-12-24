@@ -74,13 +74,13 @@ jobs:
           deno run --allow-read tools/src/release_provenance.ts \
             validate-release-bundle --bundle-dir "$BUNDLE_DIR" --production
           mkdir "$PUBLISH_DIR"
-          cp "$BUNDLE_DIR/floorp-windows-x86_64.installer.exe" \
-            "$BUNDLE_DIR/floorp-windows-x86_64-full.mar" "$PUBLISH_DIR/"
+          cp "$BUNDLE_DIR/nord-windows-x86_64.installer.exe" \
+            "$BUNDLE_DIR/nord-windows-x86_64-full.mar" "$PUBLISH_DIR/"
           deno eval '
             import { generateUpdateXml } from "./tools/src/update.ts";
             generateUpdateXml(Deno.args[0], Deno.args[1], Deno.args[2]);
           ' "$BUNDLE_DIR/win-meta.json" "$PUBLISH_DIR/WINNT_x86_64-msvc-x64.update.xml" \
-            "https://github.com/$GITHUB_REPOSITORY/releases/download/alpha/floorp-windows-x86_64-full.mar"
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/alpha/nord-windows-x86_64-full.mar"
 
       - name: Deploy to GitHub Releases
         uses: softprops/action-gh-release@v2

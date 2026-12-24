@@ -114,7 +114,7 @@ async function testCompletedResizePersists(): Promise<void> {
         "completed resize should update panel data",
       );
       const saved = JSON.parse(
-        Services.prefs.getStringPref("floorp.panelSidebar.data"),
+        Services.prefs.getStringPref("nord.panelSidebar.data"),
       ) as { data: { id: string; width: number }[] };
       assertEquals(
         saved.data.find((panel) => panel.id === testPanelId)?.width,
@@ -425,7 +425,7 @@ function assertDockedWidth(width: number): void {
     "floating resize must preserve the docked width, including the global-width sentinel",
   );
   const saved = JSON.parse(
-    Services.prefs.getStringPref("floorp.panelSidebar.data"),
+    Services.prefs.getStringPref("nord.panelSidebar.data"),
   ) as { data: { id: string; width: number }[] };
   assertEquals(
     saved.data.find((panel) => panel.id === testPanelId)?.width,

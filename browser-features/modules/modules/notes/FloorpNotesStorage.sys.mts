@@ -13,8 +13,8 @@ import {
 } from "../../common/notes-record.ts";
 import { mergeNotesThreeWay } from "../../../pages-notes/src/lib/merge.ts";
 
-const NOTES_PREF = "floorp.browser.note.memos";
-const BASE_PREF = "floorp.browser.note.syncState";
+const NOTES_PREF = "nord.browser.note.memos";
+const BASE_PREF = "nord.browser.note.syncState";
 const CONTEXT_CHANGED = "floorp-notes:context-changed";
 const ACCOUNT_TOPICS = [
   "weave:service:start-over",

@@ -23,7 +23,7 @@ import { buildSsbKey } from "../../../../libs/pwa/ssbKeyUtils.ts";
 import type { Panel } from "../../../chrome/common/panel-sidebar/utils/type.ts";
 import { route } from "./settings.test.ts";
 import { management } from "./management-bridge.ts";
-const panels = () => json("floorp.panelSidebar.data").data as Panel[];
+const panels = () => json("nord.panelSidebar.data").data as Panel[];
 export async function runManagementTests() {
   await until(
     () => document.querySelector('a[href="/features/design"]'),
@@ -81,7 +81,7 @@ export async function runManagementTests() {
       await input("#panel-zoomLevel", "1.25");
       await input("#panel-userContextId", "1");
       await click("input[name=userAgent]");
-      faults.write = "floorp.panelSidebar.data";
+      faults.write = "nord.panelSidebar.data";
       try {
         await button("Save");
         await until(
@@ -273,13 +273,13 @@ export async function runManagementTests() {
     },
   });
   tests.push({
-    name: "Floorp OS failed enable, enable, disable and reload",
+    name: "Nord OS failed enable, enable, disable and reload",
     fn: async () => {
       await route("features/floorp-os", "main button");
       await pause();
       management.fail = "os";
       try {
-        await button("Enable Floorp OS");
+        await button("Enable Nord OS");
         assert(!management.osEnabled, "Failed enable changed OS state");
         await until(
           () => document.body.textContent!.includes("Injected enable failure"),
@@ -288,11 +288,11 @@ export async function runManagementTests() {
       } finally {
         management.fail = "";
       }
-      await button("Enable Floorp OS");
+      await button("Enable Nord OS");
       await until(() => management.osEnabled, "OS not enabled");
       await route("features/floorp-os", "main button");
       await pause();
-      await button("Disable Floorp OS");
+      await button("Disable Nord OS");
       await until(() => !management.osEnabled, "OS not disabled");
     },
   });

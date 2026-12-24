@@ -20,8 +20,8 @@ index ec57020..2ecc4ef 100644
 +  isFloorpSupportEnabled(policy) {
 +    return (
 +      this._floorpBlockers.has(policy?.id) &&
-+      Services.prefs.getBoolPref("floorp.releaseNotes.choiceConfirmed", false) &&
-+      Services.prefs.getStringPref("floorp.releaseNotes.mode", "blocking") ===
++      Services.prefs.getBoolPref("nord.releaseNotes.choiceConfirmed", false) &&
++      Services.prefs.getStringPref("nord.releaseNotes.mode", "blocking") ===
 +        "support"
 +    );
 +  },
@@ -75,7 +75,7 @@ index ec57020..2ecc4ef 100644
 +        WebExtensionPolicy.getActiveExtensions().forEach(p => this.updateFor(p));
 +      };
 +      Services.prefs.addObserver(
-+        "floorp.releaseNotes.",
++        "nord.releaseNotes.",
 +        this._floorpObserver
 +      );
 +    }
@@ -90,8 +90,8 @@ index ec57020..2ecc4ef 100644
 +    let guards = init ? [new ExtensionGuardSet(init)] : [...this._defaults];
 +    if (
 +      this._floorpBlockers.has(policy.id) &&
-+      Services.prefs.getBoolPref("floorp.releaseNotes.choiceConfirmed", false) &&
-+      Services.prefs.getStringPref("floorp.releaseNotes.mode", "blocking") ===
++      Services.prefs.getBoolPref("nord.releaseNotes.choiceConfirmed", false) &&
++      Services.prefs.getStringPref("nord.releaseNotes.mode", "blocking") ===
 +        "support"
 +    ) {
 +      guards.push(

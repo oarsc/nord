@@ -165,7 +165,7 @@ jobs:
               ["windows/x86_64", {
                 runner: "windows-2025",
                 artifact: "noraneko-windows-x86_64-installer",
-                file: "floorp-windows-x86_64.installer.exe",
+                file: "nord-windows-x86_64.installer.exe",
                 record: "floorp-native-verification-windows-x86_64-v2",
                 runtimePlatform: "Windows",
                 runtimeArch: "x86_64",
@@ -174,7 +174,7 @@ jobs:
               ["linux/x86_64", {
                 runner: "ubuntu-24.04",
                 artifact: "noraneko-linux-x86_64-installer",
-                file: "floorp-linux-x86_64.tar.xz",
+                file: "nord-linux-x86_64.tar.xz",
                 record: "floorp-native-verification-linux-x86_64-v2",
                 runtimePlatform: "Linux",
                 runtimeArch: "x86_64",
@@ -183,7 +183,7 @@ jobs:
               ["linuxAarch64/aarch64", {
                 runner: "ubuntu-24.04-arm",
                 artifact: "noraneko-linux-aarch64-installer",
-                file: "floorp-linux-aarch64.tar.xz",
+                file: "nord-linux-aarch64.tar.xz",
                 record: "floorp-native-verification-linux-aarch64-v2",
                 runtimePlatform: "Linux",
                 runtimeArch: "aarch64",
@@ -192,7 +192,7 @@ jobs:
               ["mac/x86_64", {
                 runner: "macos-15-intel",
                 artifact: "noraneko-mac-universal-installer",
-                file: "floorp-macOS-universal.dmg",
+                file: "nord-macOS-universal.dmg",
                 record: "floorp-native-verification-mac-x86_64-v2",
                 runtimePlatform: "Darwin",
                 runtimeArch: "universal",
@@ -201,7 +201,7 @@ jobs:
               ["mac/aarch64", {
                 runner: "macos-15",
                 artifact: "noraneko-mac-universal-installer",
-                file: "floorp-macOS-universal.dmg",
+                file: "nord-macOS-universal.dmg",
                 record: "floorp-native-verification-mac-aarch64-v2",
                 runtimePlatform: "Darwin",
                 runtimeArch: "universal",
@@ -613,14 +613,14 @@ jobs:
             throw "7z failed to extract the final Floorp SFX package"
           }
           $binaries = @(
-            Get-ChildItem -LiteralPath $extractDirectory -Recurse -File -Filter 'floorp.exe'
+            Get-ChildItem -LiteralPath $extractDirectory -Recurse -File -Filter 'nord.exe'
           )
           if ($binaries.Count -ne 1) {
-            throw "Expected exactly one final floorp.exe; found $($binaries.Count)"
+            throw "Expected exactly one final nord.exe; found $($binaries.Count)"
           }
           Assert-ExpectedAuthenticodeState `
             -Path $binaries[0].FullName `
-            -Label 'floorp.exe'
+            -Label 'nord.exe'
 
           if ($env:VALIDATION_ONLY -ne 'true') {
             $installRoot = Join-Path $env:RUNNER_TEMP 'floorp-signature-check'
@@ -649,10 +649,10 @@ jobs:
               $installer.Dispose()
             }
 
-            $installedMain = Join-Path $installRoot 'floorp.exe'
+            $installedMain = Join-Path $installRoot 'nord.exe'
             if ((Get-FileHash -LiteralPath $installedMain).Hash -ne
                 (Get-FileHash -LiteralPath $binaries[0].FullName).Hash) {
-              throw 'Installed floorp.exe differs from the verified package'
+              throw 'Installed nord.exe differs from the verified package'
             }
             $report = @(
               Get-ChildItem -LiteralPath $installRoot -File -Recurse -Force |
@@ -695,19 +695,19 @@ jobs:
           $process.StartInfo = $startInfo
           try {
             if (-not $process.Start()) {
-              throw 'Failed to start final floorp.exe'
+              throw 'Failed to start final nord.exe'
             }
             $stdoutTask = $process.StandardOutput.ReadToEndAsync()
             $stderrTask = $process.StandardError.ReadToEndAsync()
             if (-not $process.WaitForExit(30000)) {
               $process.Kill($true)
               $process.WaitForExit()
-              throw 'Final floorp.exe --full-version timed out after 30 seconds'
+              throw 'Final nord.exe --full-version timed out after 30 seconds'
             }
             $stdout = $stdoutTask.GetAwaiter().GetResult()
             $stderr = $stderrTask.GetAwaiter().GetResult()
             if ($process.ExitCode -ne 0) {
-              throw "Final floorp.exe exited with code $($process.ExitCode): $stderr"
+              throw "Final nord.exe exited with code $($process.ExitCode): $stderr"
             }
           } finally {
             $process.Dispose()

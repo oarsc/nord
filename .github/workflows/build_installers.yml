@@ -42,14 +42,14 @@ jobs:
       - name: Copy installer to target
         run: |
           mkdir -p ./output
-          cp -r ./static/installers/stub-win64-installer/src-tauri/target/release/stub-installer.exe ./output/floorp-stub.installer.exe
+          cp -r ./static/installers/stub-win64-installer/src-tauri/target/release/stub-installer.exe ./output/nord-stub.installer.exe
 
       - name: Publish Unsigned Installer 🎁
         id: publish-unsigned-installer
         uses: actions/upload-artifact@v4
         with:
-          name: floorp-stub-installer-unsigned
-          path: output/floorp-stub.installer.exe
+          name: nord-stub-installer-unsigned
+          path: output/nord-stub.installer.exe
           retention-days: 30
 
       - name: Sign Installer 🖊️
@@ -69,8 +69,8 @@ jobs:
       - name: Upload final installer artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: floorp-stub-installer
-          path: ./output/signed_installer/floorp-stub.installer.exe
+          name: nord-stub-installer
+          path: ./output/signed_installer/nord-stub.installer.exe
           retention-days: 30
 
       - name: Get latest release info
@@ -79,7 +79,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.PAT }}
           GITHUB_OWNER: Floorp-Projects
           GITHUB_REPO: Floorp
-          FILE_NAME: floorp-stub.installer.exe
+          FILE_NAME: nord-stub.installer.exe
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -139,6 +139,6 @@ jobs:
       - name: Upload signed installer to latest release
         uses: softprops/action-gh-release@v2
         with:
-          files: ./output/signed_installer/floorp-stub.installer.exe
+          files: ./output/signed_installer/nord-stub.installer.exe
           tag_name: ${{ steps.get_latest.outputs.tag }}
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -18,7 +18,7 @@ wire parser にある。 仕様書 FR-01〜FR-14
 
 ## 2. 現行実装と変更が必要な理由
 
-Floorp の参照版は `c122afebbdbb4627a3d342c5b8d969686024c7e9`。 Runtime は、その
+Nord の参照版は `c122afebbdbb4627a3d342c5b8d969686024c7e9`。 Runtime は、その
 `floorp-runtime.lock.json` が指定する
 `0ac255739cdd64e100cd6913329247421b0ec2ea`（Gecko 159）を参照した。
 このベースから分離した作業 checkout に製品コードと Runtime patch

@@ -282,9 +282,9 @@ function summarizeOsApiRoute(
     return "Controls headless scraper automation instances.";
   }
   if (pathName.startsWith("/workspaces")) {
-    return "Reads or switches Floorp workspace state.";
+    return "Reads or switches Nord workspace state.";
   }
-  return "Floorp OS local HTTP API route.";
+  return "Nord OS local HTTP API route.";
 }
 
 export function extractOsApiRouteEntries(
@@ -799,7 +799,7 @@ const ARCHITECTURE_REFERENCE_SOURCES:
       area: "Settings routes",
       source: { path: "browser-features/pages-settings/src/App.tsx" },
       summary:
-        "Defines settings routes for dashboard, design, sidebar, workspaces, PWA, Floorp OS, accounts, gestures, shortcuts, and updates.",
+        "Defines settings routes for dashboard, design, sidebar, workspaces, PWA, Nord OS, accounts, gestures, shortcuts, and updates.",
     },
     {
       area: "Browser test runner",
@@ -823,7 +823,7 @@ const ARCHITECTURE_REFERENCE_SOURCES:
       area: "Build CLI",
       source: { path: "tools/feles-build.ts" },
       summary:
-        "Defines Floorp build, dev, stage, test, and misc patch command behavior.",
+        "Defines Nord build, dev, stage, test, and misc patch command behavior.",
     },
     {
       area: "Root Deno tasks",

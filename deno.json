@@ -53,7 +53,8 @@
     "bridge/startup/tsdown.config.ts",
     "static/installers/**/*",
     "logs/**/*",
-    "node_modules/**/*"
+    "node_modules/**/*",
+    "static/gecko/branding/**/pref/*.js"
   ],
   "tasks": {
     "feles-build": "deno run -A tools/feles-build.ts",

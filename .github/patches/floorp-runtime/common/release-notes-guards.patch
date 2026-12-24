@@ -20,8 +20,8 @@ index ec57020..2ecc4ef 100644
 +  isFloorpSupportEnabled(policy) {
 +    return (
 +      this._floorpBlockers.has(policy?.id) &&
-+      Services.prefs.getBoolPref("floorp.releaseNotes.choiceConfirmed", false) &&
-+      Services.prefs.getStringPref("floorp.releaseNotes.mode", "blocking") ===
++      Services.prefs.getBoolPref("nord.releaseNotes.choiceConfirmed", false) &&
++      Services.prefs.getStringPref("nord.releaseNotes.mode", "blocking") ===
 +        "support"
 +    );
 +  },
@@ -75,7 +75,7 @@ index ec57020..2ecc4ef 100644
 +        WebExtensionPolicy.getActiveExtensions().forEach(p => this.updateFor(p));
 +      };
 +      Services.prefs.addObserver(
-+        "floorp.releaseNotes.",
++        "nord.releaseNotes.",
 +        this._floorpObserver
 +      );
 +    }
@@ -90,8 +90,8 @@ index ec57020..2ecc4ef 100644
 +    let guards = init ? [new ExtensionGuardSet(init)] : [...this._defaults];
 +    if (
 +      this._floorpBlockers.has(policy.id) &&
-+      Services.prefs.getBoolPref("floorp.releaseNotes.choiceConfirmed", false) &&
-+      Services.prefs.getStringPref("floorp.releaseNotes.mode", "blocking") ===
++      Services.prefs.getBoolPref("nord.releaseNotes.choiceConfirmed", false) &&
++      Services.prefs.getStringPref("nord.releaseNotes.mode", "blocking") ===
 +        "support"
 +    ) {
 +      guards.push(
@@ -179,8 +179,8 @@ index 0000000..3f49857
 @@ -0,0 +1,150 @@
 +"use strict";
 +
-+const MODE_PREF = "floorp.releaseNotes.mode";
-+const CONFIRMED_PREF = "floorp.releaseNotes.choiceConfirmed";
++const MODE_PREF = "nord.releaseNotes.mode";
++const CONFIRMED_PREF = "nord.releaseNotes.choiceConfirmed";
 +const BLOCKERS = [
 +  "uBlock0@raymondhill.net",
 +  "adguardadblocker@adguard.com",
@@ -195,7 +195,7 @@ index 0000000..3f49857
 +  );
 +  const blog = Services.io.newURI("https://blog.floorp.app/release/test");
 +  const other = Services.io.newURI("https://example.org/");
-+  const lookalike = Services.io.newURI("https://blog.floorp.app.example.org/");
++  const lookalike = Services.io.newURI("https://blog.nord.app.example.org/");
 +  const originalMode = Services.prefs.getStringPref(MODE_PREF, "support");
 +  const hadMode = Services.prefs.prefHasUserValue(MODE_PREF);
 +  const hadConfirmation = Services.prefs.prefHasUserValue(CONFIRMED_PREF);
@@ -287,7 +287,7 @@ index 0000000..3f49857
 +      for (const [url, expected] of [
 +        ["https://blog.floorp.app/ja/", true],
 +        ["http://blog.floorp.app/", false],
-+        ["https://blog.floorp.app.example.org/", false],
++        ["https://blog.nord.app.example.org/", false],
 +        ["https://example.org/", false],
 +      ]) {
 +        Assert.equal(
@@ -339,8 +339,8 @@ index 0000000..0f2909e
 +  const { ExtensionDNR } = ChromeUtils.importESModule(
 +    "resource://gre/modules/ExtensionDNR.sys.mjs"
 +  );
-+  const modePref = "floorp.releaseNotes.mode";
-+  const confirmPref = "floorp.releaseNotes.choiceConfirmed";
++  const modePref = "nord.releaseNotes.mode";
++  const confirmPref = "nord.releaseNotes.choiceConfirmed";
 +  const oldMode = Services.prefs.getStringPref(modePref, "blocking");
 +  const oldConfirmed = Services.prefs.getBoolPref(confirmPref, false);
 +  const hadMode = Services.prefs.prefHasUserValue(modePref);
@@ -377,7 +377,7 @@ index 0000000..0f2909e
 +          for (const mode of ["support", "blocking", "disabled"]) {
 +            Services.prefs.setStringPref(modePref, mode);
 +            for (const top of ["https://blog.floorp.app/", "https://example.org/",
-+              "https://blog.floorp.app.example.org/"]) {
++              "https://blog.nord.app.example.org/"]) {
 +              const matches = ExtensionDNR.getMatchedRulesForRequest({
 +                requestURI: Services.io.newURI("https://example.org/floorp-probe.js"),
 +                initiatorURI: Services.io.newURI("https://ads.example.net/"),

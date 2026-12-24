@@ -1,4 +1,4 @@
-import { FloorpBrand } from "../../../../libs/ui/brand.tsx";
+import { NordBrand } from "../../../../libs/ui/brand.tsx";
 export function NavHeader() {
-  return <FloorpBrand onDark />;
+  return <NordBrand onDark />;
 }

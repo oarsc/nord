@@ -158,11 +158,11 @@ fn check_cpu_requirements() {
 
     if !check_sse4_1_support() {
         println!("[ERROR] CPU does not support SSE4.1 instructions");
-        println!("[ERROR] Floorp requires a processor with SSE4.1 support");
+        println!("[ERROR] Nord requires a processor with SSE4.1 support");
         println!("[ERROR] This device is not supported");
 
         // Show error dialog and exit
-        let error_message = "Floorp requires a processor with SSE4.1 support.\n\nThis device is not supported.\n\nPlease use a device with a compatible processor.";
+        let error_message = "Nord requires a processor with SSE4.1 support.\n\nThis device is not supported.\n\nPlease use a device with a compatible processor.";
 
         // Try to show a Windows message box
         unsafe {
@@ -175,7 +175,7 @@ fn check_cpu_requirements() {
                 .chain(std::iter::once(0))
                 .collect();
 
-            let wide_title: Vec<u16> = OsStr::new("Floorp Installer - Unsupported Device")
+            let wide_title: Vec<u16> = OsStr::new("Nord Installer - Unsupported Device")
                 .encode_wide()
                 .chain(std::iter::once(0))
                 .collect();
@@ -232,7 +232,7 @@ async fn download_and_run_installer(
     };
 
     println!(
-        "[INFO] Downloading Floorp installer from: {}",
+        "[INFO] Downloading Nord installer from: {}",
         url
     );
     println!(
@@ -266,7 +266,7 @@ async fn download_and_run_installer(
         }
     }
 
-    println!("[INFO] Running Floorp installer...");
+    println!("[INFO] Running Nord installer...");
     match run_installer(&path, use_admin, custom_install_path).await {
         Ok(status) => {
             if status.success {
@@ -283,43 +283,43 @@ async fn download_and_run_installer(
 
 #[tauri::command]
 async fn launch_floorp_browser() -> Result<(), String> {
-    println!("[INFO] Launching Floorp browser");
+    println!("[INFO] Launching Nord browser");
 
     let mut possible_paths = Vec::new();
 
     if let Ok(custom_path) = get_saved_install_path() {
         println!("[INFO] Checking saved installation path: {}", custom_path);
-        let custom_exe_path = PathBuf::from(format!("{}\\floorp.exe", custom_path));
+        let custom_exe_path = PathBuf::from(format!("{}\\nord.exe", custom_path));
         if custom_exe_path.exists() {
-            println!("[INFO] Found Floorp at custom installation path: {}", custom_exe_path.display());
+            println!("[INFO] Found Nord at custom installation path: {}", custom_exe_path.display());
             return launch_browser(&custom_exe_path);
         } else {
-            println!("[WARN] Floorp not found at custom installation path: {}", custom_exe_path.display());
+            println!("[WARN] Nord not found at custom installation path: {}", custom_exe_path.display());
         }
     }
 
     if let Ok(local_appdata) = env::var("LOCALAPPDATA") {
-        let user_path = PathBuf::from(format!("{}\\Ablaze Floorp\\floorp.exe", local_appdata));
+        let user_path = PathBuf::from(format!("{}\\Nord\\nord.exe", local_appdata));
         possible_paths.push(user_path);
     }
 
     if let Ok(program_files) = env::var("ProgramFiles") {
-        let admin_path = PathBuf::from(format!("{}\\Ablaze Floorp\\floorp.exe", program_files));
+        let admin_path = PathBuf::from(format!("{}\\Nord\\nord.exe", program_files));
         possible_paths.push(admin_path);
     }
 
     possible_paths.push(PathBuf::from(
-        "C:\\Program Files\\Ablaze Floorp\\floorp.exe",
+        "C:\\Program Files\\Nord\\nord.exe",
     ));
     possible_paths.push(PathBuf::from(
-        "C:\\Program Files (x86)\\Ablaze Floorp\\floorp.exe",
+        "C:\\Program Files (x86)\\Nord\\nord.exe",
     ));
 
     let mut floorp_path = None;
     for path in possible_paths {
         if path.exists() {
             println!(
-                "[INFO] Found Floorp browser at: {}",
+                "[INFO] Found Nord browser at: {}",
                 path.display()
             );
             floorp_path = Some(path);
@@ -338,11 +338,11 @@ async fn launch_floorp_browser() -> Result<(), String> {
 fn launch_browser(path: &PathBuf) -> Result<(), String> {
     match Command::new(path).spawn() {
         Ok(_) => {
-            println!("[INFO] Successfully launched Floorp browser");
+            println!("[INFO] Successfully launched Nord browser");
             Ok(())
         }
         Err(e) => {
-            println!("[ERROR] Failed to launch Floorp browser: {}", e);
+            println!("[ERROR] Failed to launch Nord browser: {}", e);
             Err(format!("rust.errors.browser_launch_failed|{}", e))
         }
     }
@@ -354,7 +354,7 @@ fn get_install_path_file() -> PathBuf {
     } else {
         env::temp_dir()
     };
-    app_data_dir.join("Floorp-Installer").join("install_path.txt")
+    app_data_dir.join("Nord-Installer").join("install_path.txt")
 }
 
 fn save_install_path(install_path: &str) -> io::Result<()> {
@@ -395,7 +395,7 @@ async fn get_latest_installer_url() -> Option<String> {
     let client = Client::new();
     let resp = client
         .get("https://api.github.com/repos/Floorp-Projects/Floorp/releases/latest")
-        .header("User-Agent", "Floorp-Installer")
+        .header("User-Agent", "Nord-Installer")
         .send()
         .await
         .ok()?;
@@ -404,8 +404,8 @@ async fn get_latest_installer_url() -> Option<String> {
 
     for asset in json["assets"].as_array()? {
         let name = asset["name"].as_str()?;
-        // Look specifically for floorp-windows-x86_64.installer.exe
-        if name == "floorp-windows-x86_64.installer.exe" {
+        // Look specifically for nord-windows-x86_64.installer.exe
+        if name == "nord-windows-x86_64.installer.exe" {
             println!("[INFO] Found target installer: {}", name);
             return asset["browser_download_url"]
                 .as_str()
@@ -413,7 +413,7 @@ async fn get_latest_installer_url() -> Option<String> {
         }
     }
 
-    println!("[WARN] floorp-windows-x86_64.installer.exe not found in release assets");
+    println!("[WARN] nord-windows-x86_64.installer.exe not found in release assets");
     None
 }
 
@@ -627,21 +627,21 @@ async fn run_installer(
     println!("[INFO] Running installer: {}", path.display());
 
     let temp_dir = env::temp_dir();
-    let config_ini = temp_dir.join("floorp_install_config.ini");
+    let config_ini = temp_dir.join("nord_install_config.ini");
 
     let install_dir = if let Some(custom_path) = &custom_install_path {
         custom_path.clone()
     } else if use_admin {
         if let Ok(program_files) = env::var("ProgramFiles") {
-            format!("{}\\Ablaze Floorp", program_files)
+            format!("{}\\Nord", program_files)
         } else {
-            "C:\\Program Files\\Ablaze Floorp".to_string()
+            "C:\\Program Files\\Nord".to_string()
         }
     } else {
         if let Ok(local_appdata) = env::var("LOCALAPPDATA") {
-            format!("{}\\Ablaze Floorp", local_appdata)
+            format!("{}\\Nord", local_appdata)
         } else {
-            "C:\\Program Files\\Ablaze Floorp".to_string()
+            "C:\\Program Files\\Nord".to_string()
         }
     };
 
@@ -682,7 +682,7 @@ async fn run_installer(
     if use_admin {
         println!("[INFO] Running installer with administrator privileges");
 
-        let script_path = temp_dir.join("run_floorp_installer.ps1");
+        let script_path = temp_dir.join("run_nord_installer.ps1");
         let script_content = format!(
             "try {{\n\
              $ErrorActionPreference = 'Stop';\n\
@@ -783,14 +783,14 @@ async fn run_installer_user_mode(
 
     let user_config_ini = if !config_ini.exists() {
         let temp_dir = env::temp_dir();
-        let user_config = temp_dir.join("floorp_user_install_config.ini");
+        let user_config = temp_dir.join("nord_user_install_config.ini");
 
         let user_install_dir = if let Some(custom_path) = custom_install_path {
             custom_path.to_string()
         } else if let Ok(local_appdata) = env::var("LOCALAPPDATA") {
-            format!("{}\\Ablaze Floorp", local_appdata)
+            format!("{}\\Nord", local_appdata)
         } else {
-            "C:\\Program Files\\Ablaze Floorp".to_string()
+            "C:\\Program Files\\Nord".to_string()
         };
 
         let config_content = format!(
@@ -936,7 +936,7 @@ async fn download_and_install_webview2_runtime() -> Result<bool, String> {
     let notify_script = r#"
     Add-Type -AssemblyName System.Windows.Forms
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = "Floorp Installer | WebView2 Runtime"
+    $form.Text = "Nord Installer | WebView2 Runtime"
     $form.Size = New-Object System.Drawing.Size(400, 150)
     $form.StartPosition = "CenterScreen"
     $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedDialog
@@ -946,7 +946,7 @@ async fn download_and_install_webview2_runtime() -> Result<bool, String> {
     $label = New-Object System.Windows.Forms.Label
     $label.Location = New-Object System.Drawing.Point(20, 20)
     $label.Size = New-Object System.Drawing.Size(350, 80)
-    $label.Text = "Floorp Installer is installing Microsoft WebView2 Runtime.`n`nThis is required to display Floorp Installer interface.`n`nPlease wait..."
+    $label.Text = "Nord Installer is installing Microsoft WebView2 Runtime.`n`nThis is required to display Nord Installer interface.`n`nPlease wait..."
     $label.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
     $form.Controls.Add($label)
 
@@ -1012,7 +1012,7 @@ async fn download_and_install_webview2_runtime() -> Result<bool, String> {
                             let _ = tokio::fs::remove_file(&installer_path).await;
 
                             let close_dialog_script = r#"
-                            Get-Process | Where-Object { $_.MainWindowTitle -eq "Floorp Installer | WebView2 Runtime" } | ForEach-Object { $_.CloseMainWindow() }
+                            Get-Process | Where-Object { $_.MainWindowTitle -eq "Nord Installer | WebView2 Runtime" } | ForEach-Object { $_.CloseMainWindow() }
                             "#;
                             let close_script_path = temp_dir.join("close_webview2_notify.ps1");
                             let _ = std::fs::write(&close_script_path, close_dialog_script);
@@ -1030,7 +1030,7 @@ async fn download_and_install_webview2_runtime() -> Result<bool, String> {
                             println!("[ERROR] WebView2 Runtime installation failed with exit code: {}", code);
                             let _ = tokio::fs::remove_file(&installer_path).await;
                             let close_dialog_script = r#"
-                            Get-Process | Where-Object { $_.MainWindowTitle -eq "Floorp Installer | WebView2 Runtime" } | ForEach-Object { $_.CloseMainWindow() }
+                            Get-Process | Where-Object { $_.MainWindowTitle -eq "Nord Installer | WebView2 Runtime" } | ForEach-Object { $_.CloseMainWindow() }
                             "#;
                             let _ = Command::new("powershell.exe")
                                 .arg("-ExecutionPolicy")
@@ -1097,7 +1097,7 @@ fn main() {
                 // Check CPU support first
                 if !check_sse4_1_support() {
                     println!("[ERROR] CPU does not support SSE4.1 instructions");
-                    println!("[ERROR] Floorp requires a processor with SSE4.1 support");
+                    println!("[ERROR] Nord requires a processor with SSE4.1 support");
                     println!("[ERROR] This device is not supported");
                     
                     // Close all windows and exit

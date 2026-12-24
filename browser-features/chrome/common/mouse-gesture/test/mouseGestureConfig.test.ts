@@ -954,12 +954,12 @@ function testCoreConfigNormalizesWheelActions(): void {
 function testPrefConstants(): void {
   assertEquals(
     MOUSE_GESTURE_ENABLED_PREF,
-    "floorp.mousegesture.enabled",
+    "nord.mousegesture.enabled",
     "enabled pref",
   );
   assertEquals(
     MOUSE_GESTURE_CONFIG_PREF,
-    "floorp.mousegesture.config",
+    "nord.mousegesture.config",
     "config pref",
   );
 }

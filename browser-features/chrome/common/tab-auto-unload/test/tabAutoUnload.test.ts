@@ -56,17 +56,17 @@ function testDefaultSettingsContract(): void {
   );
   assertEquals(
     TAB_AUTO_UNLOAD_PREF,
-    "floorp.tabs.autoUnload",
+    "nord.tabs.autoUnload",
     "pref name should stay stable",
   );
   assertEquals(
     TAB_AUTO_UNLOAD_STATS_PREF,
-    "floorp.tabs.autoUnload.stats",
+    "nord.tabs.autoUnload.stats",
     "stats pref name should stay stable",
   );
   assertEquals(
     LEGACY_TAB_SLEEP_EXCLUSION_PREF,
-    "floorp.tabs.sleep.exclusion",
+    "nord.tabs.sleep.exclusion",
     "legacy pref name should stay stable",
   );
 }

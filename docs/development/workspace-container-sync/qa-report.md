@@ -2,10 +2,10 @@
 
 検証日: 2026-10-28（日本時間）
 
-PR: [Floorp #2999](https://github.com/Floorp-Projects/Floorp/pull/2999)
+PR: [Nord #2999](https://github.com/Floorp-Projects/Floorp/pull/2999)
 
 製品コードは `94058e4e19c3a266b631a058c4a59d5f1fbee948` を対象とする。 Runtime
-は `0ac255739cdd64e100cd6913329247421b0ec2ea`（Gecko 159）。 完全な Linux Floorp
+は `0ac255739cdd64e100cd6913329247421b0ec2ea`（Gecko 159）。 完全な Linux Nord
 12.21.0 アプリに通常の production build と Runtime patch を適用し、 生成された
 882 リソースを照合した。通常利用のプロフィールとは独立した環境で検証した。
 

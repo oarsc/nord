@@ -209,27 +209,72 @@ export function selectLockedRuntimeArtifact(
   return matches[0];
 }
 
+/** Layout of the raw Floorp-built Runtime archive as downloaded. */
 export function runtimeLayoutFor(
   binRootDir: string,
   artifact: RuntimeArtifact,
 ): RuntimeLayout {
-  const floorpRoot = path.join(binRootDir, BRANDING.base_name);
+  const floorpRoot = path.join(binRootDir, BRANDING.runtime_base_name);
   switch (artifact.platform) {
     case "windows":
       return {
         applicationIni: path.join(floorpRoot, "application.ini"),
-        executable: path.join(floorpRoot, `${BRANDING.base_name}.exe`),
+        executable: path.join(
+          floorpRoot,
+          `${BRANDING.runtime_base_name}.exe`,
+        ),
         legacyVersionFile: path.join(floorpRoot, "nora.version.txt"),
       };
     case "linux":
       return {
         applicationIni: path.join(floorpRoot, "application.ini"),
-        executable: path.join(floorpRoot, `${BRANDING.base_name}-bin`),
+        executable: path.join(
+          floorpRoot,
+          `${BRANDING.runtime_base_name}-bin`,
+        ),
         legacyVersionFile: path.join(floorpRoot, "nora.version.txt"),
       };
     case "macos": {
       const appRoot = path.join(
         floorpRoot,
+        `${BRANDING.runtime_display_name}.app`,
+        "Contents",
+      );
+      return {
+        applicationIni: path.join(appRoot, "Resources", "application.ini"),
+        executable: path.join(appRoot, "MacOS", BRANDING.runtime_base_name),
+        legacyVersionFile: path.join(
+          appRoot,
+          "Resources",
+          "nora.version.txt",
+        ),
+      };
+    }
+  }
+}
+
+/** Layout of the installed/generated product tree after Nord renaming. */
+export function productRuntimeLayoutFor(
+  binRootDir: string,
+  artifact: RuntimeArtifact,
+): RuntimeLayout {
+  const nordRoot = path.join(binRootDir, BRANDING.base_name);
+  switch (artifact.platform) {
+    case "windows":
+      return {
+        applicationIni: path.join(nordRoot, "application.ini"),
+        executable: path.join(nordRoot, `${BRANDING.base_name}.exe`),
+        legacyVersionFile: path.join(nordRoot, "nora.version.txt"),
+      };
+    case "linux":
+      return {
+        applicationIni: path.join(nordRoot, "application.ini"),
+        executable: path.join(nordRoot, `${BRANDING.base_name}-bin`),
+        legacyVersionFile: path.join(nordRoot, "nora.version.txt"),
+      };
+    case "macos": {
+      const appRoot = path.join(
+        nordRoot,
         `${BRANDING.display_name}.app`,
         "Contents",
       );
@@ -244,6 +289,16 @@ export function runtimeLayoutFor(
       };
     }
   }
+}
+
+function isAcceptedApplicationName(name: string | undefined): boolean {
+  return (
+    !name ||
+    name === BRANDING.runtime_display_name ||
+    name === BRANDING.display_name ||
+    name === BRANDING.brand_name ||
+    name === BRANDING.daylight_brand_name
+  );
 }
 
 export function parseApplicationIni(
@@ -347,7 +402,7 @@ async function assertLockedMacInfoPlist(
   }
 
   const contentsRoot = path.dirname(
-    path.dirname(runtimeLayoutFor(treeRoot, artifact).applicationIni),
+    path.dirname(productRuntimeLayoutFor(treeRoot, artifact).applicationIni),
   );
   const infoPlist = path.join(contentsRoot, "Info.plist");
   const info = await Deno.lstat(infoPlist);
@@ -394,7 +449,7 @@ async function prepareLockedMacInfoPlist(
 ): Promise<void> {
   if (artifact.platform !== "macos") return;
   const contentsRoot = path.dirname(
-    path.dirname(runtimeLayoutFor(stageRoot, artifact).applicationIni),
+    path.dirname(productRuntimeLayoutFor(stageRoot, artifact).applicationIni),
   );
   const infoPlist = path.join(contentsRoot, "Info.plist");
   const info = await Deno.lstat(infoPlist);
@@ -464,6 +519,117 @@ export async function prepareDebugMacInfoPlist(
     throw new Error(
       `Debug macOS Info.plist still contains staging path ${stagingDeveloperPath}.`,
     );
+  }
+}
+
+function setPlistStringIfPresent(
+  content: string,
+  key: string,
+  value: string,
+): string {
+  const keyMatches = content.match(plistKeyPattern(key)) ?? [];
+  if (keyMatches.length === 0) return content;
+  const escapedValue = escapeXmlText(value);
+  if (keyMatches.length > 1) {
+    throw new Error(`macOS Info.plist contains duplicate ${key} keys.`);
+  }
+  const pairPattern = plistStringPairPattern(key);
+  const pairMatches = content.match(pairPattern) ?? [];
+  if (pairMatches.length !== 1) {
+    throw new Error(
+      `macOS Info.plist ${key} is not represented by exactly one string value.`,
+    );
+  }
+  return content.replace(
+    pairPattern,
+    () => `<key>${key}</key>\n\t<string>${escapedValue}</string>`,
+  );
+}
+
+/**
+ * Rename the raw Floorp Runtime staging tree to the generated product layout
+ * (Nord folder, executable and app bundle) while leaving the downloaded base
+ * archive and its internal identity untouched.
+ */
+export async function transformRuntimeToProductLayout(
+  root: string,
+  platform: "windows" | "linux" | "macos" | "darwin",
+): Promise<void> {
+  const rawRoot = path.join(root, BRANDING.runtime_base_name);
+  const productRoot = path.join(root, BRANDING.base_name);
+  if (rawRoot !== productRoot && !(await pathExists(rawRoot))) {
+    if (await pathExists(productRoot)) return;
+    throw new Error(
+      `Runtime staging tree is missing ${rawRoot} and ${productRoot}.`,
+    );
+  }
+  if (rawRoot !== productRoot) {
+    if (await pathExists(productRoot)) {
+      throw new Error(
+        `Cannot transform Runtime tree: product path already exists at ${productRoot}.`,
+      );
+    }
+    await Deno.rename(rawRoot, productRoot);
+  }
+
+  const renameIfPresent = async (from: string, to: string) => {
+    if (!(await pathExists(from))) return;
+    if (await pathExists(to)) {
+      throw new Error(`Cannot rename ${from}: destination exists at ${to}.`);
+    }
+    await Deno.rename(from, to);
+  };
+
+  if (platform === "windows") {
+    await renameIfPresent(
+      path.join(productRoot, `${BRANDING.runtime_base_name}.exe`),
+      path.join(productRoot, `${BRANDING.base_name}.exe`),
+    );
+    return;
+  }
+
+  if (platform === "linux") {
+    await renameIfPresent(
+      path.join(productRoot, `${BRANDING.runtime_base_name}-bin`),
+      path.join(productRoot, `${BRANDING.base_name}-bin`),
+    );
+    await renameIfPresent(
+      path.join(productRoot, BRANDING.runtime_base_name),
+      path.join(productRoot, BRANDING.base_name),
+    );
+    return;
+  }
+
+  const rawApp = path.join(
+    productRoot,
+    `${BRANDING.runtime_display_name}.app`,
+  );
+  const productApp = path.join(productRoot, `${BRANDING.display_name}.app`);
+  await renameIfPresent(rawApp, productApp);
+  await renameIfPresent(
+    path.join(productApp, "Contents", "MacOS", BRANDING.runtime_base_name),
+    path.join(productApp, "Contents", "MacOS", BRANDING.base_name),
+  );
+
+  const infoPlist = path.join(productApp, "Contents", "Info.plist");
+  if (await pathExists(infoPlist)) {
+    let content = await Deno.readTextFile(infoPlist);
+    content = setPlistStringIfPresent(
+      content,
+      "CFBundleExecutable",
+      BRANDING.base_name,
+    );
+    content = setPlistStringIfPresent(
+      content,
+      "CFBundleName",
+      BRANDING.display_name,
+    );
+    content = setPlistStringIfPresent(
+      content,
+      "CFBundleDisplayName",
+      BRANDING.display_name,
+    );
+    await Deno.writeTextFile(infoPlist, content);
   }
 }
 
@@ -705,14 +871,14 @@ async function extractLockedMainArchive(
       await extractZipSafely(
         archivePath,
         destinationRoot,
-        BRANDING.base_name,
+        BRANDING.runtime_base_name,
       );
       return;
     case "tar-xz-floorp":
       await extractTarXzSafely(
         archivePath,
         destinationRoot,
-        BRANDING.base_name,
+        BRANDING.runtime_base_name,
       );
       return;
     case "dmg-floorp-app": {
@@ -732,9 +898,12 @@ async function extractLockedMainArchive(
           archivePath,
         ]);
         attached = true;
-        const floorpRoot = path.join(destinationRoot, BRANDING.base_name);
+        const floorpRoot = path.join(
+          destinationRoot,
+          BRANDING.runtime_base_name,
+        );
         await Deno.mkdir(floorpRoot, { recursive: true });
-        const expectedAppName = `${BRANDING.display_name}.app`;
+        const expectedAppName = `${BRANDING.runtime_display_name}.app`;
         const sourceApp = await findSingleTopLevelAppDirectory(
           mountPoint,
           expectedAppName,
@@ -972,11 +1141,10 @@ export async function validateLockedRuntimeReleaseMetadata(
   return release;
 }
 
-async function assertRuntimeTree(
-  root: string,
+async function assertRuntimeTreeWithLayout(
+  layout: RuntimeLayout,
   artifact: RuntimeArtifact,
 ): Promise<void> {
-  const layout = runtimeLayoutFor(root, artifact);
   const applicationInfo = await Deno.lstat(layout.applicationIni);
   if (!applicationInfo.isFile) {
     throw new Error(
@@ -986,9 +1154,9 @@ async function assertRuntimeTree(
   const parsed = parseApplicationIni(
     await Deno.readTextFile(layout.applicationIni),
   );
-  if (parsed.name && parsed.name !== BRANDING.display_name) {
+  if (!isAcceptedApplicationName(parsed.name)) {
     throw new Error(
-      `Locked Runtime application name mismatch: ${parsed.name} !== ${BRANDING.display_name}.`,
+      `Locked Runtime application name mismatch: ${parsed.name} is not ${BRANDING.runtime_display_name}, ${BRANDING.brand_name} or ${BRANDING.daylight_brand_name}.`,
     );
   }
   if (parsed.version !== artifact.version) {
@@ -1019,6 +1187,23 @@ async function assertRuntimeTree(
       `Locked Runtime executable has no execute bit: ${layout.executable}`,
     );
   }
+}
+
+async function assertRuntimeTree(
+  root: string,
+  artifact: RuntimeArtifact,
+): Promise<void> {
+  await assertRuntimeTreeWithLayout(runtimeLayoutFor(root, artifact), artifact);
+}
+
+async function assertProductRuntimeTree(
+  root: string,
+  artifact: RuntimeArtifact,
+): Promise<void> {
+  await assertRuntimeTreeWithLayout(
+    productRuntimeLayoutFor(root, artifact),
+    artifact,
+  );
 }
 
 async function findSingleApplicationIni(root: string): Promise<string> {
@@ -1077,9 +1262,9 @@ async function assertDebugRuntimeTree(binRootDir: string): Promise<{
 
   const applicationIni = await findSingleApplicationIni(binRootDir);
   const parsed = parseApplicationIni(await Deno.readTextFile(applicationIni));
-  if (parsed.name && parsed.name !== BRANDING.display_name) {
+  if (!isAcceptedApplicationName(parsed.name)) {
     throw new Error(
-      `Debug Runtime application name mismatch: ${parsed.name} !== ${BRANDING.display_name}.`,
+      `Debug Runtime application name mismatch: ${parsed.name} is not ${BRANDING.runtime_display_name}, ${BRANDING.brand_name} or ${BRANDING.daylight_brand_name}.`,
     );
   }
   return parsed;
@@ -1292,7 +1477,7 @@ export async function validateLockedRuntimeArtifact(
 
     const forbiddenStatePaths = [
       path.join(destinationRoot, "applied_patches"),
-      path.join(destinationRoot, BRANDING.base_name, ".git"),
+      path.join(destinationRoot, BRANDING.runtime_base_name, ".git"),
     ];
     const presentForbiddenState = [];
     for (const forbiddenPath of forbiddenStatePaths) {
@@ -1350,7 +1535,7 @@ async function isMatchingLockedRuntime(
     if (!markerMatches(marker, lockedRuntimeMarker(lock, artifact))) {
       return false;
     }
-    await assertRuntimeTree(binRootDir, artifact);
+    await assertProductRuntimeTree(binRootDir, artifact);
     await assertLockedMacInfoPlist(
       binRootDir,
       binRootDir,
@@ -1588,7 +1773,8 @@ export async function installLockedRuntime(
       `${JSON.stringify(marker, null, 2)}\n`,
       { createNew: true },
     );
-    const layout = runtimeLayoutFor(stageRoot, artifact);
+    await transformRuntimeToProductLayout(stageRoot, artifact.platform);
+    const layout = productRuntimeLayoutFor(stageRoot, artifact);
     await Deno.writeTextFile(
       layout.legacyVersionFile,
       runtimeVersionFor(artifact.platform),
@@ -2104,7 +2290,11 @@ async function extractNestedZip(
     }
 
     logger.info("Extracting inner zip...");
-    await extractZipSafely(innerZipPath, extractToDir, BRANDING.base_name);
+    await extractZipSafely(
+      innerZipPath,
+      extractToDir,
+      BRANDING.runtime_base_name,
+    );
 
     // Set proper permissions on Unix-like systems
     if (PLATFORM !== "windows") {
@@ -2128,9 +2318,12 @@ export async function copyDebugMacAppFromMountedDmg(
   mountPoint: string,
   destinationRoot: string,
 ): Promise<void> {
-  const floorpRoot = path.join(destinationRoot, BRANDING.base_name);
+  const floorpRoot = path.join(
+    destinationRoot,
+    BRANDING.runtime_base_name,
+  );
   await Deno.mkdir(floorpRoot, { recursive: true });
-  const expectedAppName = `${BRANDING.display_name}.app`;
+  const expectedAppName = `${BRANDING.runtime_display_name}.app`;
   const sourceApp = await findSingleTopLevelAppDirectory(
     mountPoint,
     expectedAppName,
@@ -2210,7 +2403,6 @@ export async function decompressBin(
             } catch {
               // xattr might not be present; ignore
             }
-            await prepareDebugMacInfoPlist(destinationRoot, finalBinRoot);
           } finally {
             try {
               if (attached) {
@@ -2229,7 +2421,7 @@ export async function decompressBin(
           await extractTarXzSafely(
             archivePath,
             destinationRoot,
-            BRANDING.base_name,
+            BRANDING.runtime_base_name,
           );
           break;
         }
@@ -2239,6 +2431,13 @@ export async function decompressBin(
       }
     }
 
+    await transformRuntimeToProductLayout(
+      destinationRoot,
+      PLATFORM === "darwin" ? "macos" : PLATFORM,
+    );
+    if (PLATFORM === "darwin") {
+      await prepareDebugMacInfoPlist(destinationRoot, finalBinRoot);
+    }
     const versionPath = debugRuntimeVersionPath(destinationRoot);
     Deno.mkdirSync(path.dirname(versionPath), { recursive: true });
     Deno.writeTextFileSync(versionPath, VERSION);

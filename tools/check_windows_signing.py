@@ -36,8 +36,8 @@ def binaries(root: Path) -> set[Path]:
             raise ValueError(f"Unexpected symlink: {path}")
         if path.is_file() and path.suffix.lower() in {".exe", ".dll"}:
             paths.add(path.relative_to(root))
-    if Path("core/floorp.exe") not in paths or Path("setup.exe") not in paths:
-        raise ValueError(f"Missing core/floorp.exe or setup.exe in {root}")
+    if Path("core/nord.exe") not in paths or Path("setup.exe") not in paths:
+        raise ValueError(f"Missing core/nord.exe or setup.exe in {root}")
     return paths
 
 

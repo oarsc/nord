@@ -933,7 +933,7 @@ function sampleInventory(): DocsInventory {
                 path:
                   "browser-features/modules/modules/os-server/shared/routes.sys.mts",
               },
-              summary: "Floorp OS local HTTP API route.",
+              summary: "Nord OS local HTTP API route.",
             },
             {
               method: "GET",
@@ -1508,7 +1508,7 @@ Deno.test("writeGeneratedDocs stabilizes architecture overview counts from inven
   }
 });
 
-Deno.test("writeGeneratedDocs generates Floorp OS API layer docs from inventory", async () => {
+Deno.test("writeGeneratedDocs generates Nord OS API layer docs from inventory", async () => {
   const dir = await Deno.makeTempDir();
   try {
     await writeGeneratedDocs(

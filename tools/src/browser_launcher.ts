@@ -4,6 +4,10 @@ import * as path from "@std/path";
 import { BIN_PATH_EXE, PATHS, PROJECT_ROOT } from "./defines.ts";
 import { recordDevProcess } from "./dev_processes.ts";
 import { ProcessUtils } from "./utils.ts";
+import {
+  linuxUserDataEnvironment,
+  linuxWindowIdentityArgs,
+} from "./profile_location.ts";
 import { devPort } from "#libs/shared/dev-ports/defines.ts";
 
 export const MARIONETTE_STATE_FILE = path.join(
@@ -287,6 +291,10 @@ function isolatedBrowserEnvironment(
     }
   }
   filtered.MOZ_REMOTE_ALLOW_SYSTEM_ACCESS = "1";
+  Object.assign(
+    filtered,
+    linuxUserDataEnvironment(filtered, platform),
+  );
   return filtered;
 }
 
@@ -347,11 +355,11 @@ export function browserCommand(options: BrowserLaunchOptions = {}): string[] {
     noRemote = false,
     profilePath = PATHS.profile_test,
   } = options;
-  const args = [
-    binaryPath,
-    "--profile",
-    profilePath,
-  ];
+  const args = [binaryPath];
+  if (Deno.build.os === "linux") {
+    args.push(...linuxWindowIdentityArgs());
+  }
+  args.push("--profile", profilePath);
   if (marionette) {
     args.push("--marionette", "--remote-allow-system-access");
   }
@@ -571,6 +579,10 @@ export async function run(
   const cmd = browserCommand({ ...options, port, marionette });
   const environment = Deno.env.toObject();
   Object.assign(environment, options.env ?? {});
+  Object.assign(
+    environment,
+    linuxUserDataEnvironment(environment, Deno.build.os),
+  );
   if (marionette) {
     environment.MOZ_REMOTE_ALLOW_SYSTEM_ACCESS = "1";
   }

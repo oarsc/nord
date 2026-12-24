@@ -77,7 +77,7 @@ export function deepMerge<T extends Record<string, unknown>>(
 export function getOldUICustomizationConfig() {
   try {
     const navbarBottom = Services.prefs.getBoolPref(
-      "floorp.navbar.bottom",
+      "nord.navbar.bottom",
       false,
     );
     const navPosition = navbarBottom ? "bottom" : "top";
@@ -86,43 +86,43 @@ export function getOldUICustomizationConfig() {
       navbar: {
         position: navPosition as "bottom" | "top",
         searchBarTop: Services.prefs.getBoolPref(
-          "floorp.search.top.mode",
+          "nord.search.top.mode",
           false,
         ),
       },
       display: {
         disableFullscreenNotification: Services.prefs.getBoolPref(
-          "floorp.disable.fullscreen.notification",
+          "nord.disable.fullscreen.notification",
           false,
         ),
         deleteBrowserBorder: Services.prefs.getBoolPref(
-          "floorp.delete.browser.border",
+          "nord.delete.browser.border",
           false,
         ),
       },
       special: {
         optimizeForTreeStyleTab: Services.prefs.getBoolPref(
-          "floorp.Tree-type.verticaltab.optimization",
+          "nord.Tree-type.verticaltab.optimization",
           false,
         ),
         hideForwardBackwardButton: Services.prefs.getBoolPref(
-          "floorp.optimized.msbutton.ope",
+          "nord.optimized.msbutton.ope",
           false,
         ),
         stgLikeWorkspaces: Services.prefs.getBoolPref(
-          "floorp.extensions.STG.like.floorp.workspaces.enabled",
+          "nord.extensions.STG.like.nord.workspaces.enabled",
           false,
         ),
       },
       multirowTab: {
         newtabInsideEnabled: Services.prefs.getBoolPref(
-          "floorp.browser.tabbar.multirow.newtab-inside.enabled",
+          "nord.browser.tabbar.multirow.newtab-inside.enabled",
           false,
         ),
       },
       bookmarkBar: {
         focusExpand: Services.prefs.getBoolPref(
-          "floorp.bookmarks.bar.focus.mode",
+          "nord.bookmarks.bar.focus.mode",
           false,
         ),
         position: "top" as "bottom" | "top",
@@ -167,7 +167,7 @@ export function createDefaultOldObjectConfigs(): TFloorpDesignConfigs {
       globalConfigs: {
         userInterface: getOldInterfaceConfig(),
         faviconColor: Services.prefs.getBoolPref(
-          "floorp.titlebar.favicon.color",
+          "nord.titlebar.favicon.color",
           false,
         ),
         appliedUserJs: "",
@@ -177,31 +177,31 @@ export function createDefaultOldObjectConfigs(): TFloorpDesignConfigs {
         tabbarPosition: getOldTabbarPositionConfig(),
         multiRowTabBar: {
           maxRowEnabled: Services.prefs.getBoolPref(
-            "floorp.browser.tabbar.multirow.max.enabled",
+            "nord.browser.tabbar.multirow.max.enabled",
             false,
           ),
           maxRow: Services.prefs.getIntPref(
-            "floorp.browser.tabbar.multirow.max.row",
+            "nord.browser.tabbar.multirow.max.row",
             3,
           ),
         },
       },
       tab: {
         tabScroll: {
-          enabled: Services.prefs.getBoolPref("floorp.tabscroll.enable", false),
+          enabled: Services.prefs.getBoolPref("nord.tabscroll.enable", false),
           reverse: Services.prefs.getBoolPref(
-            "floorp.tabscroll.reverse",
+            "nord.tabscroll.reverse",
             false,
           ),
-          wrap: Services.prefs.getBoolPref("floorp.tabscroll.wrap", false),
+          wrap: Services.prefs.getBoolPref("nord.tabscroll.wrap", false),
         },
         tabMinHeight: Services.prefs.getIntPref(
-          "floorp.browser.tabs.tabMinHeight",
+          "nord.browser.tabs.tabMinHeight",
           30,
         ),
         tabMinWidth: Services.prefs.getIntPref("browser.tabs.tabMinWidth", 76),
         tabPinTitle: Services.prefs.getBoolPref(
-          "floorp.tabs.showPinnedTabsTitle",
+          "nord.tabs.showPinnedTabsTitle",
           false,
         ),
         tabDoubleClickToClose: Services.prefs.getBoolPref(
@@ -209,7 +209,7 @@ export function createDefaultOldObjectConfigs(): TFloorpDesignConfigs {
           false,
         ),
         tabOpenPosition: Services.prefs.getIntPref(
-          "floorp.browser.tabs.openTabPosition",
+          "nord.browser.tabs.openTabPosition",
           -1,
         ),
       },
@@ -291,7 +291,7 @@ function createConfig(): [
   let initialConfig = defaultConfig;
   try {
     const configStr = Services.prefs.getStringPref(
-      "floorp.design.configs",
+      "nord.design.configs",
       getOldConfigs,
     );
     const parsedConfig = JSON.parse(configStr);
@@ -315,7 +315,7 @@ function createConfig(): [
   function updateConfigFromPref() {
     try {
       const configStr = Services.prefs.getStringPref(
-        "floorp.design.configs",
+        "nord.design.configs",
         getOldConfigs,
       );
       const parsedConfig = JSON.parse(configStr);
@@ -347,7 +347,7 @@ function createConfig(): [
   createEffect(() => {
     try {
       Services.prefs.setStringPref(
-        "floorp.design.configs",
+        "nord.design.configs",
         JSON.stringify(config()),
       );
     } catch (e) {
@@ -356,12 +356,12 @@ function createConfig(): [
   });
 
   try {
-    Services.prefs.addObserver("floorp.design.configs", updateConfigFromPref);
+    Services.prefs.addObserver("nord.design.configs", updateConfigFromPref);
 
     onCleanup(() => {
       try {
         Services.prefs.removeObserver(
-          "floorp.design.configs",
+          "nord.design.configs",
           updateConfigFromPref,
         );
       } catch (e) {

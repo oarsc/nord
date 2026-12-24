@@ -1,11 +1,11 @@
-# Welcome to Floorp Contributing Guidelines
+# Welcome to Nord Contributing Guidelines
 
 Thank you for your interest!
 
-First, please ask "how to contribute" in [GitHub Discussions](https://github.com/Floorp-Projects/Floorp/discussions/new?category=q-a) or [Floorp Projects Discord](https://floorp.app/discord) \
+First, please ask "how to contribute" in [GitHub Discussions](https://github.com/oarsc/nord/discussions/new?category=q-a). \
 It can be helpful if you are stuck, or for communication to start contributing.
 
-You might also find [this documentation](https://docs.floorp.app/docs/contributing/floorp) helpful.
+The upstream [Floorp contribution documentation](https://docs.floorp.app/docs/contributing/floorp) may also be helpful, since Nord inherits Floorp's workflow.
 
 When you ask, make a discussion and make pull request, please use 5W1H as a reference for description.
 
@@ -28,11 +28,11 @@ Please add MPL 2.0 headers to new files you submit, where appropriate. For examp
 
 ## Localization
 
-To translate Floorp into a language other than English (US), join the [Floorp Crowdin project](https://crowdin.com/project/floorp-browser), choose your language, and contribute translations there. These browser translations are synchronized through f18n-central; direct edits to generated locale files in this repository can be replaced by later synchronization.
+To translate Nord into a language other than English (US), join the upstream [Floorp Crowdin project](https://crowdin.com/project/floorp-browser), choose your language, and contribute translations there. These browser translations are synchronized through f18n-central; direct edits to generated locale files in this repository can be replaced by later synchronization.
 
-For English (US) wording improvements, see the [f18n-central English localization guide](https://github.com/Floorp-Projects/f18n-central#improving-the-english-us-localization). For new source strings or keys, check the [translation target manifest](../i18n/translation-targets.json) and coordinate changes to the corresponding Floorp source files so they remain consistent with source synchronization.
+For English (US) wording improvements, see the [f18n-central English localization guide](https://github.com/Floorp-Projects/f18n-central#improving-the-english-us-localization). For new source strings or keys, check the [translation target manifest](../i18n/translation-targets.json) and coordinate changes to the corresponding Nord source files so they remain consistent with source synchronization.
 
-For browser and documentation translation guidance, see [Contribute to Floorp](https://docs.floorp.app/docs/contributing/floorp#improve-translations).
+For browser and documentation translation guidance, see [Contribute to Floorp](https://docs.floorp.app/docs/contributing/floorp#improve-translations) (upstream).
 
 Thank you for reading. Have a nice day!
 

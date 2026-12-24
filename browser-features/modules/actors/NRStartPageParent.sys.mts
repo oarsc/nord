@@ -58,7 +58,7 @@ export class NRStartPageParent extends JSWindowActorParent {
 
         folderPicker.init(
           this.browsingContext,
-          "Floorp",
+          "Nord",
           mode,
         );
         folderPicker.appendFilters(Ci.nsIFilePicker.filterAll);

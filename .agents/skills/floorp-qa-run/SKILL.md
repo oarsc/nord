@@ -1,11 +1,11 @@
 ---
 name: floorp-qa-run
-description: Explicitly invoked optional helper for checking a trusted local Floorp build in a temporary profile, including basic browser operation when requested.
+description: Explicitly invoked optional helper for checking a trusted local Nord build in a temporary profile, including basic browser operation when requested.
 ---
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Run optional local Floorp QA
+# Run optional local Nord QA
 
 Use this Skill only when explicitly invoked by name. Do not invoke another
 Skill or chain Skills. It provides optional local execution assistance and is

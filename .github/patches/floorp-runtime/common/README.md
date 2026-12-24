@@ -42,7 +42,7 @@ maps BrowserContentHandler to the unpacked artifact's
 `moz-src:///browser/components/BrowserContentHandler.sys.mjs` module URI.
 Host policy/patch-parity tests and real HTTP hot/cold isolation runners are described
 in `browser-features/chrome/common/workspaces/test/external-container-regression.md`.
-Container-capable builds set `floorp.workspaces.containerSync.enabled`; while the
+Container-capable builds set `nord.workspaces.containerSync.enabled`; while the
 workspace default is unresolved, external requests remain on owned `about:blank`
 placeholders until `floorp-workspace-container-ready`. The target URL and request
 parameters remain local to the window. Explicit Firefox container guesses,
@@ -152,8 +152,8 @@ prebuilt native artifacts, so native/WebIDL changes cannot be delivered by this
 source-patch step alone.
 
 The default remains unrestricted. A target extension is restricted on
-`https://blog.floorp.app` only when `floorp.releaseNotes.choiceConfirmed` is true
-and `floorp.releaseNotes.mode` is `support`.
+`https://blog.floorp.app` only when `nord.releaseNotes.choiceConfirmed` is true
+and `nord.releaseNotes.mode` is `support`.
 
 After applying the patch in a Runtime test build, run:
 

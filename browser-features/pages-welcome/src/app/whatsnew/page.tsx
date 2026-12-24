@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../../../../../libs/ui/button.tsx";
-import { FloorpBrand } from "../../../../../libs/ui/brand.tsx";
+import { NordBrand } from "../../../../../libs/ui/brand.tsx";
 import { LanguageSettings } from "../localization/LanguageSettings.tsx";
 import { FeatureStories } from "../features/FeatureStories.tsx";
 import styles from "../../welcome.module.css";
@@ -15,7 +15,7 @@ export default function WhatsNewPage() {
     const previousTitle = document.title;
     document.title = t("whatsNew.documentTitle", {
       version,
-      defaultValue: "Floorp – What's New",
+      defaultValue: "Nord – What's New",
     });
     return () => {
       document.title = previousTitle;
@@ -32,7 +32,7 @@ export default function WhatsNewPage() {
       </a>
       <header className={styles.updateHeader}>
         <div className={styles.brand}>
-          <FloorpBrand onDark />
+          <NordBrand onDark />
         </div>
         <div className={styles.updateTitle}>
           <h1 className="floorp-page-heading">

@@ -3,6 +3,7 @@
 import * as Initializer from "./src/initializer.ts";
 import * as Patcher from "./src/patcher.ts";
 import * as CustomAppIcons from "./src/custom_app_icons.ts";
+import * as Branding from "./src/branding.ts";
 import * as Pref from "../static/gecko/pref/pref.ts";
 import * as Symlinker from "./src/symlinker.ts";
 import * as Update from "./src/update.ts";
@@ -11,7 +12,10 @@ import * as DevServer from "./src/dev_server.ts";
 import * as Injector from "./src/injector.ts";
 import * as BrowserLauncher from "./src/browser_launcher.ts";
 import * as DevEnvManager from "./src/dev_env_manager.ts";
-import { DEV_SERVER } from "./src/defines.ts";
+import {
+  DEV_SERVER,
+  resolveMachArtifactDistDir,
+} from "./src/defines.ts";
 import {
   describeLaunchPorts,
   parsePortOffsetSpec,
@@ -93,6 +97,7 @@ async function runDev(portOffset = 0): Promise<void> {
       : "debug",
   });
   CustomAppIcons.run();
+  await Branding.run();
   // Packaged Debug Runtime builds can start without a moz-src checkout.
   if (Deno.env.get("FLOORP_SKIP_PATCHER") !== "1") Patcher.run("apply");
   Pref.run();
@@ -168,6 +173,7 @@ async function runStage(
   // Initial setup
   await Initializer.run();
   CustomAppIcons.run();
+  await Branding.run();
   // Packaged Debug Runtime builds can start without a moz-src checkout.
   if (Deno.env.get("FLOORP_SKIP_PATCHER") !== "1") Patcher.run("apply");
   Pref.run();
@@ -233,6 +239,7 @@ async function runTest(
   // Initial setup
   await Initializer.run();
   CustomAppIcons.run();
+  await Branding.run();
   // Packaged Debug Runtime builds can start without a moz-src checkout.
   if (Deno.env.get("FLOORP_SKIP_PATCHER") !== "1") Patcher.run("apply");
   Pref.run();
@@ -294,13 +301,24 @@ async function runBuild(phase?: string): Promise<void> {
     const buildid2 = Update.generateUuidV7();
     await Builder.run("production", buildid2);
   } else if (optionsPhase === "after-mach") {
-    // await Injector.createManifest("production", "_dist/noraneko");
-    await Injector.injectXhtmlFromTs({
-      // Local after-mach injection must use the local BIN_DIR; only real CI
-      // (GitHub Actions sets CI=true) uses the obj-artifact-build-output path.
-      isCI: Deno.env.get("CI") === "true",
-      allowBrowserHttpLoader: false,
-    });
+    const useMachArtifact = Deno.env.get("CI") === "true" ||
+      resolveMachArtifactDistDir() !== undefined;
+    if (useMachArtifact) {
+      await Injector.injectXhtmlFromTs({
+        isCI: true,
+        allowBrowserHttpLoader: false,
+      });
+      await Branding.run({ isCI: true });
+    } else {
+      // Local standalone build: refresh the packaged page manifest and
+      // symlinks in _dist/bin/nord before injecting XHTML and branding.
+      Injector.run("stage");
+      await Injector.injectXhtmlFromTs({
+        isCI: false,
+        allowBrowserHttpLoader: false,
+      });
+      await Branding.run({ isCI: false });
+    }
   } else {
     console.error(`Unknown phase: ${optionsPhase}`);
     Deno.exit(1);

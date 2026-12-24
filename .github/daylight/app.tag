@@ -1,4 +1,4 @@
 ;!@Install@!UTF-8!
-Title="Ablaze Floorp Daylight"
+Title="Nord Daylight"
 RunProgram="setup.exe"
 ;!@InstallEnd@!

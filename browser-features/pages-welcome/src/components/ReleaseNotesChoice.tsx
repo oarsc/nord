@@ -1,6 +1,6 @@
 import { Button } from "../../../../libs/ui/button.tsx";
 import { RadioCard } from "@chakra-ui/react";
-import { FloorpBrand } from "../../../../libs/ui/brand.tsx";
+import { NordBrand } from "../../../../libs/ui/brand.tsx";
 import { SelectionBadge, SetupInfo } from "./SetupControls.tsx";
 import styles from "../setup.module.css";
 import prompt from "./release-notes-prompt.module.css";
@@ -125,7 +125,7 @@ export function ReleaseNotesPrompt() {
       </a>
       <header className={styles.header}>
         <div className={styles.brand}>
-          <FloorpBrand onDark />
+          <NordBrand onDark />
         </div>
       </header>
       <main className={styles.layout}>

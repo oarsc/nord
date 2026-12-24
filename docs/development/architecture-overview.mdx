@@ -1,12 +1,12 @@
 ---
 title: "Architecture Overview"
 sidebar_label: "Architecture"
-floorp_commit: "6835b4d097eadc0ed367c2a55b8266f9505b9997"
+floorp_commit: "ae4b9b8c41a09e91042b2f616089a5316ec907c8"
 generated: true
 ---
 # Architecture Overview
 
-Floorp layers Firefox/Gecko configuration, privileged Firefox ESM modules, the startup bridge, browser chrome features, full-page settings UI, and the Floorp OS API into one browser application. This overview is generated from the docs inventory so counts and source paths stay aligned with the repository.
+Nord layers Firefox/Gecko configuration, privileged Firefox ESM modules, the startup bridge, browser chrome features, full-page settings UI, and the Nord OS API into one browser application. This overview is generated from the docs inventory so counts and source paths stay aligned with the repository.
 
 ## Layer Map
 
@@ -109,9 +109,9 @@ Static chrome features are discovered from `browser-features/chrome/static/mod.t
 
 The settings app is represented by `browser-features/pages-settings/src/App.tsx` and currently exposes 19 collected routes. Use the generated settings catalog for route-to-component ownership.
 
-## Floorp OS API
+## Nord OS API
 
-The Floorp OS API route inventory is rooted at `browser-features/modules/modules/os-server/server.sys.mts` and `browser-features/modules/modules/os-server/router.sys.mts`. The current inventory lists 120 concrete route rows across 7 route namespaces.
+The Nord OS API route inventory is rooted at `browser-features/modules/modules/os-server/server.sys.mts` and `browser-features/modules/modules/os-server/router.sys.mts`. The current inventory lists 120 concrete route rows across 7 route namespaces.
 
 | Namespace | Routes | Source |
 |---|---:|---|
@@ -123,7 +123,7 @@ The Floorp OS API route inventory is rooted at `browser-features/modules/modules
 | tabs shared automation | 50 | `browser-features/modules/modules/os-server/shared/routes.sys.mts` |
 | scraper shared automation | 49 | `browser-features/modules/modules/os-server/shared/routes.sys.mts` |
 
-The docs pipeline treats Floorp OS API as a special integration layer for local applications, MCP servers, and other automation clients. Source-backed route behavior remains owned by the server, router, shared routes, OS Automotor manager, and settings page sources listed in the Floorp OS API page.
+The docs pipeline treats Nord OS API as a special integration layer for local applications, MCP servers, and other automation clients. Source-backed route behavior remains owned by the server, router, shared routes, OS Automotor manager, and settings page sources listed in the Nord OS API page.
 
 ## Commands And CI
 

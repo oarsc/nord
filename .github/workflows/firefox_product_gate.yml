@@ -132,7 +132,7 @@ jobs:
             "$GITHUB_WORKSPACE/runtime-support/floorp-linux-x86_64-moz-artifact.tar.xz" "$GITHUB_WORKSPACE/runtime" \
             "$GITHUB_WORKSPACE/floorp" "$GITHUB_WORKSPACE/assembly"
           mkdir product-package
-          cp assembly/obj-artifact-build-output/dist/floorp-*.tar.xz product-package/
+          cp assembly/obj-artifact-build-output/dist/nord-*.tar.xz product-package/
 
       - uses: actions/upload-artifact@v4
         id: upload
@@ -198,7 +198,7 @@ jobs:
           set -euo pipefail
           mkdir product support daily-control
           tar -xJf runtime-support/floorp-linux-x86_64-moz-artifact.tar.xz -C daily-control
-          tar -xJf product-package/floorp-*.tar.xz -C product
+          tar -xJf product-package/nord-*.tar.xz -C product
           for kind in common mochitest condprof; do
             tar --zstd -xf "runtime-support/$kind.tests.tar.zst" -C support
           done
@@ -211,8 +211,8 @@ jobs:
         run: |
           python3 -B floorp/tools/firefox-product-tests/product_provenance.py bind \
             --runtime runtime --runtime-support runtime-support --support support \
-            --floorp-source floorp --product-archive "$(ls product-package/floorp-*.tar.xz)" \
-            --product-root product/floorp --output "$EVIDENCE/provenance.json"
+            --floorp-source floorp --product-archive "$(ls product-package/nord-*.tar.xz)" \
+            --product-root product/nord --output "$EVIDENCE/provenance.json"
 
       - name: Run all 289 original cases serially
         env:
@@ -227,7 +227,7 @@ jobs:
             venv/bin/python -B floorp/tools/firefox-product-tests/run_product_cohort.py \
             --source runtime --support support --python venv/bin/python \
             --daily-floorp daily-control/floorp/floorp \
-            --floorp product/floorp/floorp --output "$EVIDENCE/cohort"
+            --floorp product/nord/nord --output "$EVIDENCE/cohort"
 
       - name: Preserve evidence
         if: always()

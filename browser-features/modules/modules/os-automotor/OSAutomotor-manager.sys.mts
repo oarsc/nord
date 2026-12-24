@@ -54,14 +54,14 @@ const { Subprocess } = ChromeUtils.importESModule(
 
 const GITHUB_FRONTEND_RELEASE_URL =
   "https://github.com/Floorp-Projects/Floorp-OS-Automator-Frontend/releases/download";
-const FLOORP_OS_ENABLED_PREF = "floorp.os.enabled";
-const FLOORP_OS_BINARY_PATH_PREF = "floorp.os.binaryPath";
-const FLOORP_OS_VERSION_PREF = "floorp.os.version";
+const FLOORP_OS_ENABLED_PREF = "nord.os.enabled";
+const FLOORP_OS_BINARY_PATH_PREF = "nord.os.binaryPath";
+const FLOORP_OS_VERSION_PREF = "nord.os.version";
 const CURRENT_VERSION = "v0.13.3";
 const CURRENT_FRONTEND_VERSION = "v0.13.3";
-const FLOORP_FRONTEND_BINARY_PATH_PREF = "floorp.os.frontendBinaryPath";
-const FLOORP_FRONTEND_VERSION_PREF = "floorp.os.frontendVersion";
-const FLOORP_OS_INIAD_API_KEY_PREF = "floorp.os.iniad.apiKey";
+const FLOORP_FRONTEND_BINARY_PATH_PREF = "nord.os.frontendBinaryPath";
+const FLOORP_FRONTEND_VERSION_PREF = "nord.os.frontendVersion";
+const FLOORP_OS_INIAD_API_KEY_PREF = "nord.os.iniad.apiKey";
 const FLOORP_OS_DIR_NAME = "floorp-os";
 const RUNTIME_STATE_FILE_NAME = "runtime-state.json";
 
@@ -106,7 +106,7 @@ class OSAutomotorManager {
         FLOORP_OS_ENABLED_PREF,
         false,
       );
-      console.log(`[Floorp OS] floorp.os.enabled = ${isEnabled}`);
+      console.log(`[Floorp OS] nord.os.enabled = ${isEnabled}`);
 
       if (isEnabled) {
         console.log("[Floorp OS] Starting Floorp OS...");
@@ -515,13 +515,13 @@ class OSAutomotorManager {
     try {
       // Ensure auth token exists before enabling
       const existingToken = Services.prefs.getStringPref(
-        "floorp.os.server.token",
+        "nord.os.server.token",
         "",
       );
       if (!existingToken) {
         const generated = Services.uuid.generateUUID().toString()
           .replace(/[{}]/g, "");
-        Services.prefs.setStringPref("floorp.os.server.token", generated);
+        Services.prefs.setStringPref("nord.os.server.token", generated);
       }
 
       // Download and verify binary first
@@ -656,7 +656,7 @@ class OSAutomotorManager {
     }
 
     // MCP may still own a live server: preserve its credential and advertisement.
-    const preserveMcpToken = Services.prefs.getBoolPref("floorp.mcp.enabled", false);
+    const preserveMcpToken = Services.prefs.getBoolPref("nord.mcp.enabled", false);
 
     // Clear preferences
     try {
@@ -699,8 +699,8 @@ class OSAutomotorManager {
       }
 
       try {
-        if (!preserveMcpToken && Services.prefs.prefHasUserValue("floorp.os.server.token")) {
-          Services.prefs.clearUserPref("floorp.os.server.token");
+        if (!preserveMcpToken && Services.prefs.prefHasUserValue("nord.os.server.token")) {
+          Services.prefs.clearUserPref("nord.os.server.token");
         }
       } catch (e) {
         console.error("[Floorp OS] Failed to clear server token pref:", e);

@@ -157,7 +157,7 @@ async function getTestI18n(): Promise<i18n> {
             },
             source: {
               firefox: "Firefox",
-              floorp: "Floorp",
+              floorp: "Nord",
               extension: "Extension",
               unknown: "Unknown",
             },

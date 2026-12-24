@@ -17,7 +17,7 @@ const { PrefsEngine: NativePrefsEngine } = ChromeUtils.importESModule(
 const { Utils } = ChromeUtils.importESModule(
   "resource://services-sync/util.sys.mjs",
 );
-const NOTES_PREF = "floorp.browser.note.memos";
+const NOTES_PREF = "nord.browser.note.memos";
 const CONTROL_PREF = `services.sync.prefs.sync.${NOTES_PREF}`;
 interface NotesPrefRecord {
   id: string;

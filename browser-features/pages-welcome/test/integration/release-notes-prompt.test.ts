@@ -19,8 +19,8 @@ import {
   writes,
 } from "../../../../libs/ui/test/page-fixture.ts";
 
-const MODE = "floorp.releaseNotes.mode";
-const CONFIRMED = "floorp.releaseNotes.choiceConfirmed";
+const MODE = "nord.releaseNotes.mode";
+const CONFIRMED = "nord.releaseNotes.choiceConfirmed";
 const selector = (mode: string) => `input[type=radio][value="${mode}"]`;
 const savedChoices = () =>
   writes.filter((write) => [MODE, CONFIRMED].includes(write.method));
@@ -76,7 +76,7 @@ export async function runPageTests() {
           assertEquals(savedChoices().length, 0, "Initial render saved choice");
           assertEquals(
             element("#release-notes-current-setting").textContent,
-            "Current setting: Allow ads to support Floorp",
+            "Current setting: Allow ads to support Nord",
             "Confirmed current setting not displayed",
           );
         },

@@ -1,7 +1,7 @@
 {
-  "name": "noraneko-bin",
+  "name": "nord",
   "version": "12.21.6",
-  "description": "",
+  "description": "Nord Browser: personal fork of Floorp (Firefox-based), feature layer over the prebuilt floorp-runtime",
   "main": "index.js",
   "type": "module",
   "keywords": [],

@@ -6,7 +6,7 @@ diff --git a/browser/chrome/browser/content/browser/sidebar/sidebar-panel-header
    }
  }
 +
-+@media -moz-pref("floorp.chrome-extras.hidden-sidebar-header") {
++@media -moz-pref("nord.chrome-extras.hidden-sidebar-header") {
 +  @media -moz-pref("sidebar.visibility", "hide-launcher") {
 +    .sidebar-panel-title {
 +      display: none;

@@ -1,6 +1,6 @@
 {
   "aboutDialog": {
-    "ariaLabel": "Über Floorp",
+    "ariaLabel": "Über Nord",
     "version": "Version",
     "channel": {
       "nightly": "Nightly",
@@ -35,12 +35,12 @@
     },
     "links": {
       "releaseNotes": "Versionshinweise",
-      "help": "Floorp-Hilfe",
+      "help": "Nord-Hilfe",
       "feedback": "Feedback abgeben",
       "licensing": "Lizenz",
       "terms": "Nutzungsbedingungen",
       "privacy": "Datenschutzerklärung"
     },
-    "trademark": "Der Name „Floorp“ ist in Japan eine eingetragene Marke."
+    "trademark": "Der Name „Nord“ ist in Japan eine eingetragene Marke."
   }
 }

@@ -213,7 +213,7 @@ jobs:
               )],
               ["windows-mar", parseIdentity(
                 "WINDOWS_MAR_ARTIFACT",
-                `floorp-windows-x86_64-mar-full${unsignedSuffix}`,
+                `nord-windows-x86_64-mar-full${unsignedSuffix}`,
               )],
               ["linux-installer", parseIdentity(
                 "LINUX_INSTALLER_ARTIFACT",
@@ -221,7 +221,7 @@ jobs:
               )],
               ["linux-mar", parseIdentity(
                 "LINUX_MAR_ARTIFACT",
-                `floorp-linux-x86_64-mar-full${unsignedSuffix}`,
+                `nord-linux-x86_64-mar-full${unsignedSuffix}`,
               )],
               ["linux-deb", parseIdentity(
                 "LINUX_DEB_ARTIFACT",
@@ -233,7 +233,7 @@ jobs:
               )],
               ["linux-aarch64-mar", parseIdentity(
                 "LINUX_AARCH64_MAR_ARTIFACT",
-                `floorp-linux-aarch64-mar-full${unsignedSuffix}`,
+                `nord-linux-aarch64-mar-full${unsignedSuffix}`,
               )],
               ["mac-installer", parseIdentity(
                 "MAC_INSTALLER_ARTIFACT",
@@ -241,7 +241,7 @@ jobs:
               )],
               ["mac-mar", parseIdentity(
                 "MAC_MAR_ARTIFACT",
-                `floorp-mac-universal-mar-full${unsignedSuffix}`,
+                `nord-mac-universal-mar-full${unsignedSuffix}`,
               )],
               ["verification-windows-x86_64", parseIdentity(
                 "VERIFICATION_WINDOWS_X86_64_ARTIFACT",
@@ -485,7 +485,7 @@ jobs:
               fail("Latest public Floorp release identity is not canonical");
             }
             const matches = release.assets.filter(
-              (asset) => asset.name === "floorp-stub.installer.exe",
+              (asset) => asset.name === "nord-stub.installer.exe",
             );
             if (matches.length !== 1) {
               fail("Latest public Floorp release must contain exactly one stub installer");
@@ -518,7 +518,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$STUB_DIR"
-          stub="$STUB_DIR/floorp-stub.installer.exe"
+          stub="$STUB_DIR/nord-stub.installer.exe"
           curl --fail --location --silent --show-error \
             --retry 3 --retry-all-errors \
             --header "Accept: application/octet-stream" \
@@ -538,7 +538,7 @@ jobs:
             --arg release_tag "$STUB_RELEASE_TAG" \
             --argjson release_id "$STUB_RELEASE_ID" \
             --argjson asset_id "$STUB_ASSET_ID" \
-            --arg asset_name "floorp-stub.installer.exe" \
+            --arg asset_name "nord-stub.installer.exe" \
             --arg asset_digest "$STUB_ASSET_DIGEST" \
             --argjson size "$STUB_ASSET_SIZE" \
             '{
@@ -666,36 +666,36 @@ jobs:
             mac aarch64 "$MAC_INSTALLER_IDENTITY"
 
           require_root_file \
-            "$INPUT_ROOT/windows-installer" floorp-windows-x86_64.installer.exe
+            "$INPUT_ROOT/windows-installer" nord-windows-x86_64.installer.exe
           require_root_file \
-            "$INPUT_ROOT/windows-mar" floorp-windows-x86_64-full.mar
+            "$INPUT_ROOT/windows-mar" nord-windows-x86_64-full.mar
           require_root_file \
-            "$INPUT_ROOT/linux-installer" floorp-linux-x86_64.tar.xz
+            "$INPUT_ROOT/linux-installer" nord-linux-x86_64.tar.xz
           require_root_file \
-            "$INPUT_ROOT/linux-mar" floorp-linux-x86_64-full.mar
+            "$INPUT_ROOT/linux-mar" nord-linux-x86_64-full.mar
           require_root_file \
-            "$INPUT_ROOT/linux-aarch64-installer" floorp-linux-aarch64.tar.xz
+            "$INPUT_ROOT/linux-aarch64-installer" nord-linux-aarch64.tar.xz
           require_root_file \
-            "$INPUT_ROOT/linux-aarch64-mar" floorp-linux-aarch64-full.mar
+            "$INPUT_ROOT/linux-aarch64-mar" nord-linux-aarch64-full.mar
           require_root_file \
-            "$INPUT_ROOT/mac-installer" floorp-macOS-universal.dmg
+            "$INPUT_ROOT/mac-installer" nord-macOS-universal.dmg
           require_root_file \
-            "$INPUT_ROOT/mac-mar" floorp-mac-universal-full.mar
+            "$INPUT_ROOT/mac-mar" nord-mac-universal-full.mar
           require_root_file \
-            "$INPUT_ROOT/linux-deb" "floorp-${floorp_version}.deb"
+            "$INPUT_ROOT/linux-deb" "nord-${floorp_version}.deb"
           require_only_root_file \
-            "$INPUT_ROOT/windows-stub" floorp-stub.installer.exe
+            "$INPUT_ROOT/windows-stub" nord-stub.installer.exe
 
-          cp -- "$INPUT_ROOT/windows-installer/floorp-windows-x86_64.installer.exe" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/windows-mar/floorp-windows-x86_64-full.mar" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/linux-installer/floorp-linux-x86_64.tar.xz" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/linux-mar/floorp-linux-x86_64-full.mar" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/linux-aarch64-installer/floorp-linux-aarch64.tar.xz" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/linux-aarch64-mar/floorp-linux-aarch64-full.mar" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/mac-installer/floorp-macOS-universal.dmg" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/mac-mar/floorp-mac-universal-full.mar" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/linux-deb/floorp-${floorp_version}.deb" "$BUNDLE_DIR/"
-          cp -- "$INPUT_ROOT/windows-stub/floorp-stub.installer.exe" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/windows-installer/nord-windows-x86_64.installer.exe" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/windows-mar/nord-windows-x86_64-full.mar" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/linux-installer/nord-linux-x86_64.tar.xz" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/linux-mar/nord-linux-x86_64-full.mar" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/linux-aarch64-installer/nord-linux-aarch64.tar.xz" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/linux-aarch64-mar/nord-linux-aarch64-full.mar" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/mac-installer/nord-macOS-universal.dmg" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/mac-mar/nord-mac-universal-full.mar" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/linux-deb/nord-${floorp_version}.deb" "$BUNDLE_DIR/"
+          cp -- "$INPUT_ROOT/windows-stub/nord-stub.installer.exe" "$BUNDLE_DIR/"
 
           release_base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${release_tag}"
           mar_entry() {
@@ -731,16 +731,16 @@ jobs:
             --arg linux_arm_record "$INPUT_ROOT/verification-linux-aarch64/native-verification.json" \
             --arg mac_x64_record "$INPUT_ROOT/verification-mac-x86_64/native-verification.json" \
             --arg mac_arm_record "$INPUT_ROOT/verification-mac-aarch64/native-verification.json" \
-            --argjson windows "$(mar_entry floorp-windows-x86_64-full.mar)" \
-            --argjson linux "$(mar_entry floorp-linux-x86_64-full.mar)" \
-            --argjson linux_arm "$(mar_entry floorp-linux-aarch64-full.mar)" \
-            --argjson mac "$(mar_entry floorp-mac-universal-full.mar)" \
-            --argjson windows_installer "$(release_file_entry floorp-windows-x86_64.installer.exe)" \
-            --argjson windows_stub "$(release_file_entry floorp-stub.installer.exe)" \
-            --argjson linux_installer "$(release_file_entry floorp-linux-x86_64.tar.xz)" \
-            --argjson linux_arm_installer "$(release_file_entry floorp-linux-aarch64.tar.xz)" \
-            --argjson mac_installer "$(release_file_entry floorp-macOS-universal.dmg)" \
-            --argjson linux_deb "$(release_file_entry "floorp-${floorp_version}.deb")" \
+            --argjson windows "$(mar_entry nord-windows-x86_64-full.mar)" \
+            --argjson linux "$(mar_entry nord-linux-x86_64-full.mar)" \
+            --argjson linux_arm "$(mar_entry nord-linux-aarch64-full.mar)" \
+            --argjson mac "$(mar_entry nord-mac-universal-full.mar)" \
+            --argjson windows_installer "$(release_file_entry nord-windows-x86_64.installer.exe)" \
+            --argjson windows_stub "$(release_file_entry nord-stub.installer.exe)" \
+            --argjson linux_installer "$(release_file_entry nord-linux-x86_64.tar.xz)" \
+            --argjson linux_arm_installer "$(release_file_entry nord-linux-aarch64.tar.xz)" \
+            --argjson mac_installer "$(release_file_entry nord-macOS-universal.dmg)" \
+            --argjson linux_deb "$(release_file_entry "nord-${floorp_version}.deb")" \
             '{
               schema_version: 2,
               mode: $mode,
@@ -799,16 +799,16 @@ jobs:
           expected_files="$RUNNER_TEMP/expected-release-files.txt"
           actual_files="$RUNNER_TEMP/actual-release-files.txt"
           cat > "$expected_files" <<EOF
-          floorp-${floorp_version}.deb
-          floorp-linux-aarch64-full.mar
-          floorp-linux-aarch64.tar.xz
-          floorp-linux-x86_64-full.mar
-          floorp-linux-x86_64.tar.xz
-          floorp-mac-universal-full.mar
-          floorp-macOS-universal.dmg
-          floorp-windows-x86_64-full.mar
-          floorp-windows-x86_64.installer.exe
-          floorp-stub.installer.exe
+          nord-${floorp_version}.deb
+          nord-linux-aarch64-full.mar
+          nord-linux-aarch64.tar.xz
+          nord-linux-x86_64-full.mar
+          nord-linux-x86_64.tar.xz
+          nord-mac-universal-full.mar
+          nord-macOS-universal.dmg
+          nord-windows-x86_64-full.mar
+          nord-windows-x86_64.installer.exe
+          nord-stub.installer.exe
           hashes.txt
           linux-aarch64-meta.json
           linux-meta.json

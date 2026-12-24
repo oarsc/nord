@@ -5,8 +5,8 @@
             "installComplete": "Installation abgeschlossen"
         },
         "installer": {
-            "title": "Floorp-Installer",
-            "description": "Installiere den Floorp-Browser und starte ein sicheres, schnelles und anpassbares Browsing-Erlebnis.",
+            "title": "Nord-Installer",
+            "description": "Installiere den Nord-Browser und starte ein sicheres, schnelles und anpassbares Browsing-Erlebnis.",
             "adminRights": "Mit Administratorrechte installieren",
             "adminRightsEnabled": "Für alle Benutzer mit Administratorrechten installieren.",
             "adminRightsDisabled": "Nur für aktuellen Benutzer installieren.",
@@ -31,14 +31,14 @@
         },
         "exitConfirmation": {
             "title": "Installation abbrechen?",
-            "message": "Das Abbrechen des Installationsprozesses verhindert die Installation von Floorp.",
+            "message": "Das Abbrechen des Installationsprozesses verhindert die Installation von Nord.",
             "cancelButton": "Abbrechen",
             "confirmButton": "Installation abbrechen"
         },
         "complete": {
             "success": "Installation erfolgreich",
             "error": "Installation fehlgeschlagen",
-            "launchCheckbox": "Floorp-Browser nach der Installation starten",
+            "launchCheckbox": "Nord-Browser nach der Installation starten",
             "closeButton": "Installationsprogramm schließen",
             "countdownMessage": "Das Installationsprogramm wird in {{count}} Sekunden beendet",
             "legacyDownloadMessage": "Sie können auch den Legacy-Installer verwenden.",
@@ -47,39 +47,39 @@
     },
     "slides": {
         "slide1": {
-            "title": "Willkommen bei Floorp",
-            "description": "Willkommen zur neuesten Version von Floorp, einem Web-Browser, der mit Schwerpunkt auf Entwicklung und Forschung in Japan entwickelt wurde. Der nachfolgende Inhalt ist nur ein Teil des Projekts."
+            "title": "Willkommen bei Nord",
+            "description": "Willkommen zur neuesten Version von Nord, einem Web-Browser, der mit Schwerpunkt auf Entwicklung und Forschung in Japan entwickelt wurde. Der nachfolgende Inhalt ist nur ein Teil des Projekts."
         },
         "slide2": {
             "title": "Regelmäßige Updates",
-            "description": "Floorp wird auch als Community-basiertes Projekt laufend gepflegt und aktualisiert. Wir liefern sicheres Surfen abgestimmt auf das Prinzip, dass das Web frei für jeden zugänglich sein sollte."
+            "description": "Nord wird auch als Community-basiertes Projekt laufend gepflegt und aktualisiert. Wir liefern sicheres Surfen abgestimmt auf das Prinzip, dass das Web frei für jeden zugänglich sein sollte."
         },
         "slide3": {
             "title": "Neueste Features",
-            "description": "Die neueste Version von Floorp nutzt modernste Webfunktionen, die von Mozillas Firefox entwickelt wurden. Sie wurde außerdem neu gestaltet, um Tools, die jeder wünscht, leicht zugänglich zu machen."
+            "description": "Die neueste Version von Nord nutzt modernste Webfunktionen, die von Mozillas Firefox entwickelt wurden. Sie wurde außerdem neu gestaltet, um Tools, die jeder wünscht, leicht zugänglich zu machen."
         },
         "slide4": {
             "title": "Erweiterte Anpassungen",
-            "description": "Ausgestattet mit zahlreichen Anpassungsoptionen, um die Privatsphäre besser zu schützen als Ihr Standardbrowser. Floorp ermöglicht es Ihnen, Ihre bevorzugte Konfiguration zu realisieren."
+            "description": "Ausgestattet mit zahlreichen Anpassungsoptionen, um die Privatsphäre besser zu schützen als Ihr Standardbrowser. Nord ermöglicht es Ihnen, Ihre bevorzugte Konfiguration zu realisieren."
         },
         "slide5": {
             "title": "Kämpfen für dich",
-            "description": "Floorp blockiert schädliche Tracking. Wir balancieren den Betrieb und die Benutzerrechte. Wir arbeiten daran, das Web sowohl in der Funktionalität als auch in der Privatsphäre zu verbessern."
+            "description": "Nord blockiert schädliche Tracking. Wir balancieren den Betrieb und die Benutzerrechte. Wir arbeiten daran, das Web sowohl in der Funktionalität als auch in der Privatsphäre zu verbessern."
         }
     },
     "rust": {
         "success": {
-            "downloaded_dev_mode": "Das Floorp-Installationsprogramm wurde heruntergeladen (Entwicklungsmodus)",
-            "installation_complete": "Die Installation von Floorp wurde erfolgreich abgeschlossen."
+            "downloaded_dev_mode": "Das Nord-Installationsprogramm wurde heruntergeladen (Entwicklungsmodus)",
+            "installation_complete": "Die Installation von Nord wurde erfolgreich abgeschlossen."
         },
         "errors": {
-            "installer_not_found": "Der Floorp-Installer konnte nicht abgerufen werden.",
+            "installer_not_found": "Der Nord-Installer konnte nicht abgerufen werden.",
             "download_failed": "Beim Herunterladen ist ein Fehler aufgetreten: {{0}}",
             "signature_verification_failed": "Überprüfung der Installer-Signatur fehlgeschlagen. Die Ausführung wurde aus Sicherheitsgründen abgebrochen.",
             "signature_verification_error": "Bei der Signaturüberprüfung ist ein Fehler aufgetreten: {{0}}",
             "installer_exit_code": "Das Installationsprogramm wurde mit dem Code {{0}} beendet.",
             "installer_execution": "Beim Ausführen des Installationsprogramms ist ein Fehler aufgetreten: {{0}}",
-            "browser_not_found": "Floorp-Browser nicht gefunden. Die Installation war erfolgreich, aber die ausführbare Datei des Browsers konnte nicht gefunden werden.",
+            "browser_not_found": "Nord-Browser nicht gefunden. Die Installation war erfolgreich, aber die ausführbare Datei des Browsers konnte nicht gefunden werden.",
             "browser_launch_failed": "Fehler beim Starten des Browsers: {{0}}",
             "file_not_found": "Datei nicht gefunden: {{0}}",
             "not_a_file": "Pfad ist keine Datei: {{0}}",
@@ -90,7 +90,7 @@
             "admin_install_failed": "Installation mit Administratorrechten fehlgeschlagen. Exit-Code: {{0}}",
             "user_installer_launch": "Der Installationsprozess konnte nicht mit Benutzerrechten gestartet werden: {{0}}",
             "user_installer_execution": "Beim Ausführen des Installationsprogramms mit Benutzerrechten ist ein Problem aufgetreten: {{0}}",
-            "cpu_not_supported": "Dieser Prozessor unterstützt SSE4.1 nicht. Floorp benötigt einen Prozessor mit SSE4.1.",
+            "cpu_not_supported": "Dieser Prozessor unterstützt SSE4.1 nicht. Nord benötigt einen Prozessor mit SSE4.1.",
             "cpu_check_failed": "Prozessoranforderungen konnten nicht überprüft werden. Bitte überprüfen Sie die Systemanforderungen."
         }
     }

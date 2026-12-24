@@ -131,7 +131,7 @@ async function testConfigStoredAsJsonPref(): Promise<void> {
     assertEquals(
       Services.prefs.getPrefType(WORKSPACE_BACKUP_CONFIG_PREF_NAME),
       Services.prefs.PREF_STRING,
-      "floorp.workspaces.backup.config is a string pref",
+      "nord.workspaces.backup.config is a string pref",
     );
     assertConfig(JSON.parse(raw), wanted, "pref JSON");
     assertConfig(configFromPref(raw), wanted, "re-read config");

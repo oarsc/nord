@@ -1,11 +1,11 @@
 ---
 name: floorp-qa-audit
-description: Explicitly invoked optional helper for reviewing a specified Floorp base/head diff and local evidence with evidence-line citations.
+description: Explicitly invoked optional helper for reviewing a specified Nord base/head diff and local evidence with evidence-line citations.
 ---
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Audit optional Floorp QA source changes and evidence
+# Audit optional Nord QA source changes and evidence
 
 Use this Skill only when explicitly invoked by name. Do not invoke another
 Skill or chain Skills. It provides optional independent review assistance and

@@ -1,4 +1,4 @@
-# Floorp OS native click contract
+# Nord OS native click contract
 
 `POST /tabs/instances/:id/click` and
 `POST /scraper/instances/:id/click` accept a CSS `selector` or an extracted
@@ -67,7 +67,7 @@ exactly-once task completion. A page can change during mouse handlers, and an
 already-started down/up pair completes its release even if the deadline expires
 during the down handler.
 
-Run the product path checks against an isolated Floorp instance with its OS
+Run the product path checks against an isolated Nord instance with its OS
 server enabled:
 
 ```sh

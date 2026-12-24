@@ -73,7 +73,7 @@ def main(group):
         raise ValueError('Source/test revision differs from original controller')
     lock = json.loads((ROOT / 'floorp-runtime.lock.json').read_text())
     receipt = {'schema': 'qa3-workspace-expanded-development-v1', 'group': group, 'expectedCaseCount': len(names), 'groupsManifestSha256': digest(Path(__file__).with_name('groups.json')), 'adapterSha256': digest(Path(__file__)), 'status': 'FAIL_DEVELOPMENT_ONLY', 'scope': 'ORDINARY_DEVELOPMENT_E2E', 'floorpHead': head, 'run': int(os.environ['GITHUB_RUN_ID']), 'attempt': 1, 'runtimeSource': lock['source']['commit'], 'runtimeLockSha256': digest(ROOT / 'floorp-runtime.lock.json'), 'testSha256': digest(ROOT / target), 'harnessSha256': digest(ROOT / 'browser-features/chrome/test/utils/test_harness.ts'), 'nativeProductQualification': 'UNVERIFIED', 'compileProfileQualification': 'UNVERIFIED', 'publicationAuthorized': False, 'originalError': None, 'cleanupError': None}
-    ini = configparser.ConfigParser(); ini.read(ROOT / '_dist/bin/floorp/application.ini')
+    ini = configparser.ConfigParser(); ini.read(ROOT / '_dist/bin/nord/application.ini')
     artifact = next(x for x in lock['artifacts'] if x['platform']=='linux' and x['architecture']=='x86_64')
     receipt['runtimeArtifact'] = artifact['asset']
     if ini['App']['BuildID'] != artifact['buildId']:
@@ -82,7 +82,7 @@ def main(group):
     if ini['App']['Version'] != artifact['version']: raise ValueError('Locked Runtime version differs')
     receipt['runtimeVersion'] = ini['App']['Version']
     receipt['testHelperSha256'] = digest(ROOT / 'browser-features/chrome/common/workspaces/test/workspace-last-tab-test-utils.ts')
-    receipt['binaryRelativePath'] = '_dist/bin/floorp/floorp-bin'
+    receipt['binaryRelativePath'] = '_dist/bin/nord/nord-bin'
     receipt['binarySha256BeforeInjection'] = digest(ROOT / receipt['binaryRelativePath'])
     home = output / 'home'; home.mkdir(mode=0o700)
     env = {key: os.environ[key] for key in ['PATH', 'LANG', 'DENO_DIR', 'CI', 'GITHUB_ACTIONS'] if key in os.environ}

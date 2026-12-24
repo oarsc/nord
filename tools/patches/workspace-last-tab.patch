@@ -7,7 +7,7 @@ diff --git a/moz-src/browser/components/tabbrowser/Tabbrowser.sys.mjs b/moz-src/
 +      // browser.tabs.closeWindowWithLastTab must remain the user's preference.
 +      const floorpWorkspaceId = aTab.getAttribute("floorpWorkspaceId");
 +      if (
-+        Services.prefs.getBoolPref("floorp.workspaces.enabled", true) &&
++        Services.prefs.getBoolPref("nord.workspaces.enabled", true) &&
 +        floorpWorkspaceId &&
 +        this.tabs.some(
 +          tab =>

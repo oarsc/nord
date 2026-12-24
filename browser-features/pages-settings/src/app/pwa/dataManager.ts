@@ -27,15 +27,15 @@ export async function savePwaSettings(
   const { enabled, ...configs } = settings;
 
   await Promise.all([
-    rpc.setStringPref("floorp.browser.ssb.config", JSON.stringify(configs)),
-    rpc.setBoolPref("floorp.browser.ssb.enabled", enabled),
+    rpc.setStringPref("nord.browser.ssb.config", JSON.stringify(configs)),
+    rpc.setBoolPref("nord.browser.ssb.enabled", enabled),
   ]);
 }
 
 export async function getPwaSettings(): Promise<TProgressiveWebAppFormData> {
   const [enabled, configStr] = await Promise.all([
-    rpc.getBoolPref("floorp.browser.ssb.enabled"),
-    rpc.getStringPref("floorp.browser.ssb.config"),
+    rpc.getBoolPref("nord.browser.ssb.enabled"),
+    rpc.getStringPref("nord.browser.ssb.config"),
   ]);
 
   const configs = configStr ? JSON.parse(configStr) : {};

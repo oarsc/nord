@@ -7,19 +7,19 @@ import type { TWorkspacesServicesConfigs } from "../utils/type.ts";
 
 export const oldObjectConfigs: TWorkspacesServicesConfigs = {
   manageOnBms: Services.prefs.getBoolPref(
-    "floorp.browser.workspace.manageOnBMS",
+    "nord.browser.workspace.manageOnBMS",
     false,
   ),
   showWorkspaceNameOnToolbar: Services.prefs.getBoolPref(
-    "floorp.browser.workspace.showWorkspaceName",
+    "nord.browser.workspace.showWorkspaceName",
     true,
   ),
   closePopupAfterClick: Services.prefs.getBoolPref(
-    "floorp.browser.workspace.closePopupAfterClick",
+    "nord.browser.workspace.closePopupAfterClick",
     false,
   ),
   exitOnLastTabClose: Services.prefs.getBoolPref(
-    "floorp.browser.workspace.exitOnLastTabClose",
+    "nord.browser.workspace.exitOnLastTabClose",
     false,
   ),
 };

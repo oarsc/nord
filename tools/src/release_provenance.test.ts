@@ -347,7 +347,7 @@ Deno.test("manifest identity is byte-compatible with the Floorp-Updates golden f
     await computeManifestSetId(
       metadata as Parameters<typeof computeManifestSetId>[0],
     ),
-    "sha256:cfed918fc37125c130af2ddb1a0846cea7299ea368b3d027525caece9580657e",
+    "sha256:1f7c395b2ee9447ebabd4c534fdf82ca43fb8e439e38ec9c940dd0b696f263d4",
   );
 });
 
@@ -553,12 +553,12 @@ async function releaseFixture(root: string, unsigned = false) {
     };
   }
   const releaseNames = {
-    windows: "floorp-windows-x86_64.installer.exe",
-    windowsStub: "floorp-stub.installer.exe",
-    linux: "floorp-linux-x86_64.tar.xz",
-    linuxAarch64: "floorp-linux-aarch64.tar.xz",
-    mac: "floorp-macOS-universal.dmg",
-    linuxDeb: "floorp-12.16.4.deb",
+    windows: "nord-windows-x86_64.installer.exe",
+    windowsStub: "nord-stub.installer.exe",
+    linux: "nord-linux-x86_64.tar.xz",
+    linuxAarch64: "nord-linux-aarch64.tar.xz",
+    mac: "nord-macOS-universal.dmg",
+    linuxDeb: "nord-12.16.4.deb",
   };
   const releaseFiles: Record<string, unknown> = {};
   for (const [key, name] of Object.entries(releaseNames)) {
@@ -611,11 +611,11 @@ Deno.test("assembles and revalidates four Updates-v2 metadata files from real fi
     assertEquals(assembled.metadata.windows.version_display, "12.16.4@153.0");
     assertEquals(
       assembled.metadata.windows.mar.name,
-      "floorp-windows-x86_64-full.mar",
+      "nord-windows-x86_64-full.mar",
     );
     assertEquals(
       assembled.manifest.release_files.windowsStub.name,
-      "floorp-stub.installer.exe",
+      "nord-stub.installer.exe",
     );
     assertEquals(assembled.manifest.stub_source.release_tag, "v12.16.3");
     assertEquals(
@@ -674,13 +674,13 @@ Deno.test("stub source is strict and binds the inherited asset bytes", async () 
 
     await Deno.writeTextFile(manifestPath, manifestText);
     await Deno.writeTextFile(
-      `${fixture.bundleDir}/floorp-stub.installer.exe`,
+      `${fixture.bundleDir}/nord-stub.installer.exe`,
       "tampered inherited stub",
     );
     await assertRejects(
       () => validateReleaseBundle(fixture.bundleDir, true),
       ProvenanceError,
-      "floorp-stub.installer.exe does not match release manifest",
+      "nord-stub.installer.exe does not match release manifest",
     );
   } finally {
     await Deno.remove(root, { recursive: true });
@@ -956,7 +956,7 @@ Deno.test("Windows release checks signing output and installed binaries", async 
     new URL("verify-release-artifact.yml", workflows),
   );
   assertStringIncludes(pack, "tools/check_windows_signing.py");
-  assertStringIncludes(pack, 'test -s "$signed_core/floorp.exe" || exit 1');
+  assertStringIncludes(pack, 'test -s "$signed_core/nord.exe" || exit 1');
   assertStringIncludes(pack, 'cp -r "$signed_core/." "$DIST_DIR/"');
   for (
     const expected of [

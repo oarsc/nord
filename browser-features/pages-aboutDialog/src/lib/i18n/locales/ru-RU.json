@@ -1,6 +1,6 @@
 {
   "aboutDialog": {
-    "ariaLabel": "О Floorp",
+    "ariaLabel": "О Nord",
     "version": "Версия",
     "channel": {
       "nightly": "Nightly",
@@ -35,12 +35,12 @@
     },
     "links": {
       "releaseNotes": "Заметки о выпуске",
-      "help": "Справка Floorp",
+      "help": "Справка Nord",
       "feedback": "Отправить отзыв",
       "licensing": "Лицензия",
       "terms": "Условия использования",
       "privacy": "Политика конфиденциальности"
     },
-    "trademark": "Название Floorp является товарным знаком в Японии."
+    "trademark": "Название Nord является товарным знаком в Японии."
   }
 }

@@ -149,7 +149,7 @@ Deno.test("Private container identity patch matches in production and local buil
 
   // The marker must be bound to containers.json rather than a profile pref.
   assertEquals(
-    source.includes("floorp.privateContainer.userContextId"),
+    source.includes("nord.privateContainer.userContextId"),
     false,
     "private-container identity must not use a stale numeric pref",
   );

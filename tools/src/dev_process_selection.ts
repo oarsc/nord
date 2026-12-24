@@ -135,16 +135,16 @@ export function selectDevProcesses(
     const identity = recorded.get(process.pid);
     const name = (scope.platform === "windows" ? windows : posix)
       .basename(process.name).toLowerCase();
-    const floorp = /^(floorp|floorp-bin|floorp\.exe)$/.test(name);
+    const nord = /^(nord|nord-bin|nord\.exe)$/.test(name);
     if (identity && matchesDevIdentity(process, identity)) {
       roots.add(process.pid);
     }
-    if (floorp && hasCheckoutProfile(process, scope)) roots.add(process.pid);
+    if (nord && hasCheckoutProfile(process, scope)) roots.add(process.pid);
     if (scope.all) {
       const legacyMatch = scope.platform === "windows"
         ? (name === "deno.exe" &&
           process.commandLine.includes("feles-build")) ||
-          (floorp && /_dist.*profile.*test/i.test(process.commandLine))
+          (nord && /_dist.*profile.*test/i.test(process.commandLine))
         : process.commandLine.includes("feles-build") ||
           process.commandLine.includes("_dist/profile/test");
       if (legacyMatch) roots.add(process.pid);

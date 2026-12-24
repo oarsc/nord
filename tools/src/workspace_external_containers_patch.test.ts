@@ -32,7 +32,7 @@ async function fixture() {
   const prefs = new Map<string, boolean | string>([
     ["privacy.userContext.enabled", true],
     [
-      "floorp.workspaces.v4.store",
+      "nord.workspaces.v4.store",
       JSON.stringify({
         defaultID: DEFAULT_ID,
         data: [[DEFAULT_ID, { userContextId: 7 }]],
@@ -170,7 +170,7 @@ Deno.test("the target window's selected workspace overrides the profile default"
 Deno.test("external workspace fallback respects disabled workspaces, disabled containers and forced default", async () => {
   for (
     const [name, value] of [
-      ["floorp.workspaces.enabled", false],
+      ["nord.workspaces.enabled", false],
       ["privacy.userContext.enabled", false],
       ["browser.link.force_default_user_context_id_for_external_opens", true],
     ] as const
@@ -205,7 +205,7 @@ Deno.test("external workspace fallback rejects missing, deleted and malformed id
     const userContextId of [undefined, null, -1, 1.5, "7", 0x100000000, 99]
   ) {
     prefs.set(
-      "floorp.workspaces.v4.store",
+      "nord.workspaces.v4.store",
       JSON.stringify({
         defaultID: DEFAULT_ID,
         data: [[DEFAULT_ID, { userContextId }]],
@@ -243,7 +243,7 @@ Deno.test("external workspace fallback tolerates unavailable or malformed persis
       JSON.stringify({ defaultID: DEFAULT_ID, data: [] }),
     ]
   ) {
-    prefs.set("floorp.workspaces.v4.store", serialized);
+    prefs.set("nord.workspaces.v4.store", serialized);
     assertEquals(resolve(), 0, serialized);
   }
   assertEquals(
@@ -261,7 +261,7 @@ Deno.test("external workspace fallback tolerates unavailable or malformed persis
 
 Deno.test("container-capable cold opens and pending live defaults defer without choosing jar 0", async () => {
   const { resolve, prefs } = await fixture();
-  prefs.set("floorp.workspaces.containerSync.enabled", true);
+  prefs.set("nord.workspaces.containerSync.enabled", true);
   assertEquals(
     resolve(),
     null,
@@ -382,8 +382,8 @@ async function queueFixture() {
     prefs: {
       getBoolPref: (name: string, fallback: boolean) =>
         ({
-          "floorp.workspaces.enabled": true,
-          "floorp.workspaces.containerSync.enabled": true,
+          "nord.workspaces.enabled": true,
+          "nord.workspaces.containerSync.enabled": true,
           "privacy.userContext.enabled": true,
         })[name] ?? fallback,
     },

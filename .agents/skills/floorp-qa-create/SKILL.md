@@ -1,11 +1,11 @@
 ---
 name: floorp-qa-create
-description: Explicitly invoked optional helper for drafting only a manual Floorp QA matrix from a user-supplied specification and change summary.
+description: Explicitly invoked optional helper for drafting only a manual Nord QA matrix from a user-supplied specification and change summary.
 ---
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Draft an optional Floorp QA matrix
+# Draft an optional Nord QA matrix
 
 Use this Skill only when explicitly invoked by name. Do not invoke another
 Skill or chain Skills. It provides optional planning assistance only and is

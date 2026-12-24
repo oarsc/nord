@@ -170,7 +170,7 @@ export function derivePackageVersionMetadata(
     flavor,
     machineVersion,
     geckoVersion,
-    displayVersion: `Floorp ${product} Snapshot ${buildDate}${revisionSuffix}`,
+    displayVersion: `Nord ${product} Snapshot ${buildDate}${revisionSuffix}`,
     buildDate,
     snapshotSequence,
     revision: snapshotRevision,
