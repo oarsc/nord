@@ -163,6 +163,7 @@ def build_flavor(base: Path, output: Path, daylight: bool) -> None:
     favicon = ROOT / "favicon" / "favicon.svg"
 
     # Product naming and installer metadata.
+    profile_name = name.replace(" ", "-")
     (dest / "configure.sh").write_text(
         "# This Source Code Form is subject to the terms of the Mozilla Public\n"
         "# License, v. 2.0. If a copy of the MPL was not distributed with this\n"
@@ -171,6 +172,7 @@ def build_flavor(base: Path, output: Path, daylight: bool) -> None:
         f"MOZ_MACBUNDLE_ID={'FloorpDaylight' if daylight else 'Floorp'}\n"
         'MOZ_APP_NAME="nord"\n'
         f'MOZ_APP_VENDOR="{NORD}"\n'
+        f'MOZ_APP_PROFILE="{profile_name}"\n'
         f'MOZ_APP_REMOTINGNAME="{"nord-daylight" if daylight else "nord"}"\n',
         encoding="utf-8",
     )

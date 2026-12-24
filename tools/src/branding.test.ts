@@ -3,7 +3,7 @@
 import { assert, assertEquals } from "@std/assert";
 import * as path from "@std/path";
 import { PATHS } from "./defines.ts";
-import { run } from "./branding.ts";
+import { ensureLinuxProfileLauncher, run } from "./branding.ts";
 
 Deno.test("branding applies the Nord identity to an unpacked Runtime tree", async () => {
   const root = await Deno.makeTempDir();
@@ -56,7 +56,7 @@ Deno.test("branding applies the Nord identity to an unpacked Runtime tree", asyn
 
     assertEquals(
       await Deno.readTextFile(path.join(root, "application.ini")),
-      "[App]\r\nName=Nord\r\nVendor=Nord\r\nRemotingName=nord\r\nProfile=Floorp\r\nVersion=162.0.1\r\n",
+      "[App]\r\nName=Nord\r\nVendor=Nord\r\nRemotingName=nord\r\nProfile=Nord\r\nVersion=162.0.1\r\n",
     );
     assert(
       (await Deno.readTextFile(path.join(propertiesDir, "brand.properties")))
@@ -99,8 +99,27 @@ Deno.test("branding applies the Nord identity to an unpacked Runtime tree", asyn
     await run({ root });
     assertEquals(
       await Deno.readTextFile(path.join(root, "application.ini")),
-      "[App]\r\nName=Nord\r\nVendor=Nord\r\nRemotingName=nord\r\nProfile=Floorp\r\nVersion=162.0.1\r\n",
+      "[App]\r\nName=Nord\r\nVendor=Nord\r\nRemotingName=nord\r\nProfile=Nord\r\nVersion=162.0.1\r\n",
     );
+  } finally {
+    await Deno.remove(root, { recursive: true });
+  }
+});
+
+Deno.test("branding installs and refreshes the Linux profile launcher once", async () => {
+  const root = await Deno.makeTempDir();
+  try {
+    if (Deno.build.os !== "linux") return;
+    const launcher = path.join(root, "nord");
+    await Deno.writeFile(launcher, new Uint8Array([0x7f, 0x45, 0x4c, 0x46]));
+    await Deno.writeTextFile(path.join(root, "nord-bin"), "binary");
+
+    assertEquals(ensureLinuxProfileLauncher(root), true);
+    const script = await Deno.readTextFile(launcher);
+    assert(script.includes("MOZ_APP_DATA"));
+    assert(script.includes('exec "$dir/nord-bin" "$@"'));
+    assertEquals((await Deno.stat(launcher)).mode! & 0o777, 0o755);
+    assertEquals(ensureLinuxProfileLauncher(root), false);
   } finally {
     await Deno.remove(root, { recursive: true });
   }

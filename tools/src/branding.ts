@@ -1,8 +1,17 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import * as path from "@std/path";
-import { BIN_DIR, PATHS, resolveMachArtifactDistDir } from "./defines.ts";
+import {
+  BIN_DIR,
+  BRANDING,
+  PATHS,
+  resolveMachArtifactDistDir,
+} from "./defines.ts";
 import { exists, Logger } from "./utils.ts";
+import {
+  LINUX_PROFILE_LAUNCHER_MARKER,
+  linuxProfileLauncherScript,
+} from "./profile_location.ts";
 
 const logger = new Logger("branding-nord");
 
@@ -61,6 +70,7 @@ export interface NordBrandNames {
   productName: string;
   vendorName: string;
   remotingName: string;
+  profileName: string;
 }
 
 export const NORD_STABLE_BRAND_NAMES: NordBrandNames = {
@@ -70,6 +80,7 @@ export const NORD_STABLE_BRAND_NAMES: NordBrandNames = {
   productName: "Nord",
   vendorName: "Nord",
   remotingName: "nord",
+  profileName: "Nord",
 };
 
 export const NORD_DAYLIGHT_BRAND_NAMES: NordBrandNames = {
@@ -79,6 +90,7 @@ export const NORD_DAYLIGHT_BRAND_NAMES: NordBrandNames = {
   productName: "Nord",
   vendorName: "Nord",
   remotingName: "nord-daylight",
+  profileName: "Nord-Daylight",
 };
 
 export interface NordBrandTexts {
@@ -319,6 +331,7 @@ function updateApplicationIdentity(
       [/^Name\s*=/, `Name=${names.shortName}`],
       [/^Vendor\s*=/, `Vendor=${names.vendorName}`],
       [/^RemotingName\s*=/, `RemotingName=${names.remotingName}`],
+      [/^Profile\s*=/, `Profile=${names.profileName}`],
     ];
     for (const [pattern, updated] of replacements) {
       if (pattern.test(line)) {
@@ -335,13 +348,53 @@ function updateApplicationIdentity(
 }
 
 /**
+ * Install a Linux launcher in front of the Floorp-built Runtime executable so
+ * the existing compiled `Floorp` application identity still stores profiles in
+ * ~/.config/nord. Newly built Runtime binaries already carry the Nord profile
+ * name in application.ini and do not need this compatibility shim.
+ */
+export function ensureLinuxProfileLauncher(root: string): boolean {
+  if (Deno.build.os !== "linux") return false;
+
+  const launcherPath = path.join(root, BRANDING.base_name);
+  const binaryPath = path.join(root, `${BRANDING.base_name}-bin`);
+  if (!exists(launcherPath) || !exists(binaryPath)) return false;
+
+  const launcherInfo = Deno.lstatSync(launcherPath);
+  const binaryInfo = Deno.lstatSync(binaryPath);
+  if (
+    !launcherInfo.isFile || launcherInfo.isSymlink ||
+    !binaryInfo.isFile || binaryInfo.isSymlink
+  ) {
+    return false;
+  }
+
+  const current = Deno.readFileSync(launcherPath);
+  const isElf = current.length >= 4 &&
+    current[0] === 0x7f && current[1] === 0x45 &&
+    current[2] === 0x4c && current[3] === 0x46;
+  const script = linuxProfileLauncherScript();
+  if (!isElf) {
+    const text = new TextDecoder().decode(current);
+    if (!text.includes(LINUX_PROFILE_LAUNCHER_MARKER)) return false;
+    if (text === script) return false;
+  }
+
+  Deno.writeTextFileSync(launcherPath, script);
+  Deno.chmodSync(launcherPath, 0o755);
+  return true;
+}
+
+/**
  * Apply the Nord branding layer to an unpacked Runtime artifact.
  *
  * This covers the resource-level identity that does not require a rebuilt
  * native Runtime: brand strings (properties/dtd/ftl), branding images and
- * wordmarks, the about-dialog background, updater strings and the `[App] Name`
- * field in application.ini. Generated folder/executable/app-bundle names are
- * renamed by the initializer after extracting the Floorp Runtime base.
+ * wordmarks, the about-dialog background, updater strings and the `[App]`
+ * identity fields in application.ini. Generated folder/executable/app-bundle
+ * names are renamed by the initializer after extracting the Floorp Runtime
+ * base, and Linux development artifacts get a launcher that redirects the
+ * locked Runtime's user data directory to ~/.config/nord.
  */
 export async function run(options: BrandingRunOptions = {}): Promise<void> {
   const root = options.root ??
@@ -383,6 +436,9 @@ export async function run(options: BrandingRunOptions = {}): Promise<void> {
   updateUpdaterStrings(root, names);
   updateToolkitBrandings(root);
   await copyLocaleOverrides(root, texts);
+  if (!options.isCI && ensureLinuxProfileLauncher(root)) {
+    logger.info(`Installed Nord profile directory launcher in ${root}`);
+  }
 
   logger.success(
     `Applied ${names.fullName} branding to ${root} (${copied} assets)`,

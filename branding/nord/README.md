@@ -113,11 +113,21 @@ its metasource, so the overrides win without mutating the signed language pack.
 `branding/nord/generate_source.py` builds the source branding trees under
 `static/gecko/branding/floorp-official` and `floorp-daylight` from the Runtime
 base branding directory and these Nord assets. Their `configure.sh` sets
-`MOZ_APP_DISPLAYNAME`/`MOZ_APP_NAME`/`MOZ_APP_VENDOR`/`MOZ_APP_REMOTINGNAME` to
-Nord while preserving the existing macOS bundle identifiers. The packaging
-workflow uses these trees to produce generated Nord executable, app bundle,
-installer, package and release asset names; the downloaded Floorp Runtime
-archives and their internal `floorp-*` input names remain unchanged.
+`MOZ_APP_DISPLAYNAME`/`MOZ_APP_NAME`/`MOZ_APP_VENDOR`/`MOZ_APP_PROFILE`/
+`MOZ_APP_REMOTINGNAME` to Nord while preserving the existing macOS bundle
+identifiers. `MOZ_APP_PROFILE` makes new builds store profiles under Nord's
+user data directory (`~/.config/nord` on Linux, `~/.config/nord-daylight` for
+Daylight). The packaging workflow uses these trees to produce generated Nord
+executable, app bundle, installer, package and release asset names; the
+downloaded Floorp Runtime archives and their internal `floorp-*` input names
+remain unchanged.
+
+The locked Floorp Runtime still has `Floorp` compiled into its application
+data, which the source branding cannot change. `tools/src/branding.ts` therefore
+installs a small Linux launcher at `<runtime>/nord` (in front of `nord-bin`)
+for development artifacts that sets `MOZ_APP_DATA` and `MOZ_LOCAL_APP_DATA` to
+`~/.config/nord` and `~/.cache/nord` when unset. Dev browser launches apply the
+same defaults directly through `tools/src/profile_location.ts`.
 
 ```sh
 python3 branding/nord/generate_source.py \

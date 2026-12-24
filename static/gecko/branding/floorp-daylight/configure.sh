@@ -6,4 +6,5 @@ MOZ_APP_DISPLAYNAME="Nord Daylight"
 MOZ_MACBUNDLE_ID=FloorpDaylight
 MOZ_APP_NAME="nord"
 MOZ_APP_VENDOR="Nord"
+MOZ_APP_PROFILE="Nord-Daylight"
 MOZ_APP_REMOTINGNAME="nord-daylight"
