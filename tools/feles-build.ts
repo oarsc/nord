@@ -157,14 +157,21 @@ async function runDev(portOffset = 0): Promise<void> {
 }
 
 async function runStage(
-  options: { marionette?: boolean; portOffset?: number } = {},
+  options: {
+    launch?: boolean;
+    marionette?: boolean;
+    portOffset?: number;
+  } = {},
 ): Promise<void> {
+  const launch = options.launch ?? false;
   const marionette = options.marionette ?? false;
   const portOffset = options.portOffset ?? 0;
   logger.info(
-    "Starting staged production build (production assets) with browser in dev mode...",
+    launch
+      ? "Starting staged production build (production assets) with browser in dev mode..."
+      : "Starting staged production build (production assets)...",
   );
-  if (!marionette) {
+  if (launch && !marionette) {
     logger.info(
       "Marionette is disabled by default (use --marionette to enable).",
     );
@@ -191,6 +198,13 @@ async function runStage(
     portOffset,
   });
   DevEnvManager.setup({ allowBrowserHttpLoader: false, portOffset });
+
+  if (!launch) {
+    logger.success(
+      "Staged production build ready at _dist/bin/nord (browser launch skipped).",
+    );
+    return;
+  }
 
   // Graceful shutdown
   Deno.addSignalListener("SIGINT", () => {
@@ -337,7 +351,7 @@ function printHelp(): void {
     "  test       Build with MODE=test and launch browser for browser tests",
   );
   console.log(
-    "  stage      Build production assets and run browser in dev mode",
+    "  stage      Build production assets into _dist/bin/nord (add --launch to open the browser)",
   );
   console.log("  build      Run the production build workflow (--phase)");
   console.log("  misc       Misc commands (e.g. 'misc patch')");
@@ -387,11 +401,18 @@ async function main(): Promise<void> {
     case "stage": {
       if (argv.includes("--help") || argv.includes("-h")) {
         console.log(
-          "Usage: feles-build stage [--marionette] [--port-offset <n|auto>]",
+          "Usage: feles-build stage [--launch] [--marionette] [--port-offset <n|auto>]",
+        );
+        console.log(
+          "  Builds production assets into _dist/bin/nord and exits without opening the browser.",
+        );
+        console.log(
+          "  Pass --launch to start dev servers and open the browser in dev mode.",
         );
         return;
       }
       await runStage({
+        launch: argv.includes("--launch"),
         marionette: argv.includes("--marionette"),
         portOffset: await argvPortOffset(argv),
       });
