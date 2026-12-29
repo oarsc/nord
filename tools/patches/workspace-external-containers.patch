@@ -365,7 +365,7 @@ index f20c90621a73fed5cee4410ec4af6762d07448ba..74d3c7d42fcda1eb4e049f0c9958715e
  
  function openPreferences(cmdLine) {
 diff --git a/browser/modules/BrowserDOMWindow.sys.mjs b/browser/modules/BrowserDOMWindow.sys.mjs
-index 62086f2eecd602db7e71ae88f1154feca93cb011..32b97763e363f1122ee63520f0c1dc380f57959e 100644
+index 62086f2eecd602db7e71ae88f1154feca93cb011..07674ab0283ca998800351adbc666ed7968c0b4f 100644
 --- a/browser/modules/BrowserDOMWindow.sys.mjs
 +++ b/browser/modules/BrowserDOMWindow.sys.mjs
 @@ -10,6 +10,10 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
@@ -379,7 +379,137 @@ index 62086f2eecd602db7e71ae88f1154feca93cb011..32b97763e363f1122ee63520f0c1dc38
    NimbusFeatures: "resource://nimbus/ExperimentAPI.sys.mjs",
    TaskbarTabsUtils:
      "moz-src:///browser/components/taskbartabs/TaskbarTabsUtils.sys.mjs",
-@@ -74,7 +78,7 @@ export class BrowserDOMWindow {
+@@ -30,6 +34,129 @@ ChromeUtils.defineLazyGetter(lazy, "ReferrerInfo", () =>
+   )
+ );
+ 
++/**
++ * Find an already-open tab whose current URL exactly matches an external URL.
++ * Private and non-private windows never match each other.
++ *
++ * @param {Window} win The preferred window to search first.
++ * @param {string} targetURL The URL's display spec.
++ * @param {boolean} isPrivate Whether the external open targets private browsing.
++ * @returns {{window: Window, tab: Element, browser: Element}|null}
++ */
++export function findExistingTabForExternalURI(win, targetURL, isPrivate) {
++  if (!targetURL) {
++    return null;
++  }
++  const windows = [];
++  if (win) {
++    windows.push(win);
++  }
++  for (const candidate of BrowserWindowTracker.orderedWindows) {
++    if (candidate && candidate !== win) {
++      windows.push(candidate);
++    }
++  }
++  for (const candidate of windows) {
++    if (!candidate || candidate.closed || !candidate.gBrowser?.tabs) {
++      continue;
++    }
++    let candidateIsPrivate;
++    try {
++      candidateIsPrivate = PrivateBrowsingUtils.isWindowPrivate(candidate);
++    } catch {
++      continue;
++    }
++    if (candidateIsPrivate !== isPrivate) {
++      continue;
++    }
++    let selectedWorkspaceId = null;
++    try {
++      selectedWorkspaceId =
++        candidate.workspacesFuncs?.getSelectedWorkspaceID?.() ?? null;
++    } catch {
++      // Workspace selection only decides which duplicate to prefer.
++    }
++    let otherWorkspaceMatch = null;
++    for (const tab of candidate.gBrowser.tabs) {
++      if (!tab || tab.closing || !tab.linkedBrowser) {
++        continue;
++      }
++      let currentURL;
++      try {
++        currentURL = tab.linkedBrowser.currentURI?.displaySpec;
++      } catch {
++        continue;
++      }
++      if (currentURL !== targetURL) {
++        continue;
++      }
++      const match = { window: candidate, tab, browser: tab.linkedBrowser };
++      let workspaceId = null;
++      try {
++        workspaceId = tab.getAttribute?.("floorpWorkspaceId") ?? null;
++      } catch {
++        // Ignore tabs whose attributes are unavailable during teardown.
++      }
++      if (
++        !selectedWorkspaceId ||
++        !workspaceId ||
++        workspaceId === selectedWorkspaceId
++      ) {
++        return match;
++      }
++      otherWorkspaceMatch ??= match;
++    }
++    if (otherWorkspaceMatch) {
++      return otherWorkspaceMatch;
++    }
++  }
++  return null;
++}
++
++/**
++ * Focus an existing tab for an external URL open instead of creating another
++ * tab. Workspace tabs switch to the matching workspace before selection.
++ *
++ * @param {Window} win The preferred window to search first.
++ * @param {string} targetURL The URL's display spec.
++ * @param {boolean} isPrivate Whether the external open targets private browsing.
++ * @param {boolean} [focus=true] Select and focus the window; false keeps the
++ *   current selection for background external opens.
++ * @returns {Element|null} The matching tab's browser, or null when none exists.
++ */
++export function focusExistingTabForExternalURI(
++  win,
++  targetURL,
++  isPrivate,
++  focus = true
++) {
++  const match = findExistingTabForExternalURI(win, targetURL, isPrivate);
++  if (!match) {
++    return null;
++  }
++  const { window: targetWindow, tab, browser } = match;
++  if (focus) {
++    try {
++      const workspaceId = tab.getAttribute?.("floorpWorkspaceId");
++      const workspaces = targetWindow.workspacesFuncs;
++      if (
++        workspaceId &&
++        typeof workspaces?.changeWorkspace === "function" &&
++        workspaces.getSelectedWorkspaceID?.() !== workspaceId
++      ) {
++        workspaces.changeWorkspace(workspaceId);
++      }
++    } catch (error) {
++      console.error("Failed to switch workspace for external open", error);
++    }
++    if (targetWindow.gBrowser.selectedTab !== tab) {
++      targetWindow.gBrowser.selectedTab = tab;
++    }
++    targetWindow.focus?.();
++  }
++  return browser;
++}
++
+ /**
+  * This class is instantiated once for each browser window, and the instance
+  * is exposed as a `browserDOMWindow` property on that window.
+@@ -74,7 +201,7 @@ export class BrowserDOMWindow {
     * @param {boolean} aIsPrivate
     * @param {boolean} aIsExternal
     * @param {boolean} [aForceNotRemote=false]
@@ -388,7 +518,7 @@ index 62086f2eecd602db7e71ae88f1154feca93cb011..32b97763e363f1122ee63520f0c1dc38
     * @param {nsIOpenWindowInfo} [aOpenWindowInfo=null]
     * @param {Element} [aOpenerBrowser=null]
     * @param {nsIPrincipal} [aTriggeringPrincipal=null]
-@@ -131,6 +135,27 @@ export class BrowserDOMWindow {
+@@ -131,6 +258,27 @@ export class BrowserDOMWindow {
        return win.gBrowser.selectedBrowser;
      }
  
@@ -416,7 +546,7 @@ index 62086f2eecd602db7e71ae88f1154feca93cb011..32b97763e363f1122ee63520f0c1dc38
      // OPEN_NEWTAB_BACKGROUND and OPEN_NEWTAB_FOREGROUND are used by
      // `window.open` with modifiers.
      // The last case is OPEN_NEWTAB, which is used by:
-@@ -259,10 +284,11 @@ export class BrowserDOMWindow {
+@@ -259,10 +407,11 @@ export class BrowserDOMWindow {
          "browser.link.force_default_user_context_id_for_external_opens",
          false
        );
@@ -432,7 +562,49 @@ index 62086f2eecd602db7e71ae88f1154feca93cb011..32b97763e363f1122ee63520f0c1dc38
  
      if (aOpenWindowInfo && isExternal) {
        console.error(
-@@ -343,17 +369,22 @@ export class BrowserDOMWindow {
+@@ -323,6 +472,41 @@ export class BrowserDOMWindow {
+       ? aOpenWindowInfo.originAttributes.privateBrowsingId != 0
+       : PrivateBrowsingUtils.isWindowPrivate(this.win);
+ 
++    if (
++      isExternal &&
++      aURI &&
++      aURI.spec != "about:blank" &&
++      Services.prefs.getBoolPref(
++        "nord.browser.externalUrlFocusExistingTab.enabled",
++        true
++      )
++    ) {
++      let targetWin = this.win;
++      if (
++        !targetWin.toolbar?.visible ||
++        lazy.TaskbarTabsUtils.isTaskbarTabWindow(targetWin) ||
++        targetWin.document?.documentElement?.hasAttribute("mini-window")
++      ) {
++        targetWin =
++          BrowserWindowTracker.getTopWindow({ private: isPrivate }) ||
++          targetWin;
++      }
++      const loadsInBackground =
++        aWhere == Ci.nsIBrowserDOMWindow.OPEN_NEWTAB_BACKGROUND ||
++        (aWhere != Ci.nsIBrowserDOMWindow.OPEN_NEWTAB_FOREGROUND &&
++          aWhere != Ci.nsIBrowserDOMWindow.OPEN_NEWWINDOW &&
++          lazy.loadDivertedInBackground);
++      const existingBrowser = focusExistingTabForExternalURI(
++        targetWin,
++        aURI.displaySpec,
++        isPrivate,
++        !loadsInBackground
++      );
++      if (existingBrowser) {
++        return existingBrowser.browsingContext;
++      }
++    }
++
+     switch (aWhere) {
+       case Ci.nsIBrowserDOMWindow.OPEN_NEWWINDOW: {
+         // FIXME: Bug 408379. So how come this doesn't send the
+@@ -343,17 +527,22 @@ export class BrowserDOMWindow {
              extraOptions.setPropertyAsBool("forceAllowDataURI", true);
            }
  
@@ -458,7 +630,7 @@ index 62086f2eecd602db7e71ae88f1154feca93cb011..32b97763e363f1122ee63520f0c1dc38
              null,
              null,
              aTriggeringPrincipal,
-@@ -361,6 +392,20 @@ export class BrowserDOMWindow {
+@@ -361,6 +550,20 @@ export class BrowserDOMWindow {
              aPolicyContainer,
              aOpenWindowInfo
            );

@@ -19,6 +19,13 @@ For real external URL opens:
   workspace container. An unresolved/deleted synced default stays pending until
   local setup resolves it; an explicit resolved choice of none remains 0.
 - Loading into the current tab retains its existing browsing context/container.
+- An external URL already open in a tab of the same private/non-private mode
+  focuses that existing tab instead of creating a duplicate. Hidden workspace
+  tabs switch to their workspace before selection, and a duplicate in the
+  currently selected workspace is preferred. Background external opens reuse
+  the existing tab without focusing it or changing the selected tab/workspace.
+  Set `nord.browser.externalUrlFocusExistingTab.enabled` to `false` in
+  about:config to restore the normal external-open behavior.
 - Modifier-clicked bookmarks select their workspace container before creating
   the content browser, including the mirrored bookmark toolbar. Private windows,
   disabled Workspaces and explicit none use container 0. An unresolved default
@@ -45,6 +52,7 @@ Runtime patch, and check that production and development patches agree:
 
 ```sh
 deno test --frozen --allow-read tools/src/workspace_external_containers_patch.test.ts
+deno test --frozen --allow-read tools/src/external_url_focus_tab_patch.test.ts
 deno test --frozen --allow-read tools/src/workspace_external_containers_cleanup.test.ts
 deno test --frozen --allow-read tools/src/bookmark_workspace_containers.test.ts
 deno task test -- --near browser-features/chrome/common/ui-custom/test/bookmarkWorkspaceContainer.test.ts
@@ -103,7 +111,13 @@ the host queue tests and the production-controller Sync acceptance tests.
 
 Use a workspace with a container and open a URL from another application, first
 with Floorp running and then with it closed. Check that the container identity
-and the actual logged-in session agree. Repeat Windows
-default-browser/ShellExecute and macOS LaunchServices handling before release;
-the automated cold runner covers the command-line handler rather than
+and the actual logged-in session agree. With the URL already open, invoke it
+again from another application (and with `--url-background`/`--new-tab`) and
+verify the existing tab is focused in its workspace without a duplicate, or
+remains unfocused for background opens. Repeat with identical URLs in separate
+private and normal windows to verify private/non-private isolation. Set
+`nord.browser.externalUrlFocusExistingTab.enabled` to `false` in about:config
+and verify an external open follows the normal path again. Repeat
+Windows default-browser/ShellExecute and macOS LaunchServices handling before
+release; the automated cold runner covers the command-line handler rather than
 registering either OS integration.

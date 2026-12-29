@@ -40,8 +40,17 @@ maps BrowserContentHandler to the unpacked artifact's
 `moz-src/browser/components` path on Firefox 159; BrowserDOMWindow remains in
 `browser/modules`. Both paths import the helper through its native
 `moz-src:///browser/components/BrowserContentHandler.sys.mjs` module URI.
-Host policy/patch-parity tests and real HTTP hot/cold isolation runners are described
-in `browser-features/chrome/common/workspaces/test/external-container-regression.md`.
+External URL opens also look for an exact URL already open in a tab before creating
+a new one. A match in the same private/non-private mode focuses that tab and its window,
+switching to the tab's workspace first when necessary; background external opens reuse
+the match without stealing focus. `nord.browser.externalUrlFocusExistingTab.enabled`
+(default `true` in `static/gecko/pref/override.ini`) controls this behavior in
+about:config; `false` restores the normal external-open path. `about:blank` keeps the
+normal new-tab location-bar path, and explicit new windows keep their own window
+behavior. Host policy/patch-parity tests, including
+`tools/src/external_url_focus_tab_patch.test.ts`, and real HTTP hot/cold isolation
+runners are described in
+`browser-features/chrome/common/workspaces/test/external-container-regression.md`.
 Container-capable builds set `nord.workspaces.containerSync.enabled`; while the
 workspace default is unresolved, external requests remain on owned `about:blank`
 placeholders until `floorp-workspace-container-ready`. The target URL and request
