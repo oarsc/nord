@@ -16,6 +16,7 @@ import {
   MousePointer,
   PanelLeft,
   PencilRuler,
+  SlidersHorizontal,
   Sparkles,
   UserRoundPen,
 } from "lucide-react";
@@ -130,6 +131,15 @@ const SECTION_DEFINITIONS: SectionDefinition[] = [
     icon: Gauge,
     priority: 55,
     textKey: "performance",
+  },
+  {
+    id: "about-config",
+    route: "/features/about-config",
+    titleKey: "pages.aboutConfig",
+    descriptionKey: "aboutConfig.description",
+    icon: SlidersHorizontal,
+    priority: 58,
+    textKey: "aboutConfig",
   },
   {
     id: "command-palette",

@@ -31,6 +31,7 @@ const KeyboardShortcut = lazy(() => import("@/app/keyboard-shortcut/page.tsx"));
 const ContextMenuSettings = lazy(() => import("@/app/context-menu/page.tsx"));
 const Updates = lazy(() => import("@/app/updates/page.tsx"));
 const Performance = lazy(() => import("@/app/performance/page.tsx"));
+const AboutConfig = lazy(() => import("@/app/about-config/page.tsx"));
 const ChromeExtrasSettings = lazy(() =>
   import("@/app/design/components/ChromeExtrasSettings.tsx").then((module) => ({
     default: module.ChromeExtrasSettings,
@@ -135,6 +136,10 @@ function SettingsApp() {
                   <Route
                     path="/features/performance"
                     element={<Performance />}
+                  />
+                  <Route
+                    path="/features/about-config"
+                    element={<AboutConfig />}
                   />
                   <Route path="/about/browser" element={<About />} />
                   <Route path="/about/updates" element={<Updates />} />

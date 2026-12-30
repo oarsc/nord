@@ -17,6 +17,7 @@ import {
   PencilRuler,
   RefreshCw,
   Settings,
+  SlidersHorizontal,
   UserRoundPen,
 } from "lucide-react";
 import { NavHeader } from "@/components/nav-header.tsx";
@@ -126,6 +127,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       title: t("pages.performance"),
       url: "/features/performance",
       icon: Gauge,
+    },
+    {
+      title: t("pages.aboutConfig"),
+      url: "/features/about-config",
+      icon: SlidersHorizontal,
     },
     {
       title: t("pages.profileAndAccount"),

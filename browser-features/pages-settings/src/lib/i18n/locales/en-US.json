@@ -37,6 +37,7 @@
         "contextMenu": "Context Menus",
         "keyboardShortcut": "Keyboard Shortcuts",
         "performance": "Performance",
+        "aboutConfig": "about:config Options",
         "search": {
             "title": "Search Settings",
             "resultsFor": "Search results for \"{{query}}\"",
@@ -986,6 +987,59 @@
             "noPatterns": "No excluded URLs yet.",
             "cost": "Selected tabs, pinned tabs, tabs playing audio, Picture-in-Picture, WebRTC calls, and private browsing tabs are not unloaded. A tab with an unsaved form or beforeunload prompt may refuse to unload.",
             "saveFailed": "Could not save this setting. The previous value was restored."
+        }
+    },
+    "aboutConfig": {
+        "title": "about:config Options",
+        "description": "Quickly toggle recently added about:config preferences. Changes apply immediately.",
+        "openAboutConfig": "Open about:config",
+        "saveFailed": "Could not save this preference. The previous value has been restored.",
+        "groups": {
+            "tabs": {
+                "title": "Tabs",
+                "description": "Tab appearance and closing behavior."
+            },
+            "tabContextMenu": {
+                "title": "Tab context menu",
+                "description": "Choose which actions appear when you right-click a tab."
+            },
+            "externalLinks": {
+                "title": "External links",
+                "description": "Control how links opened from other applications are handled."
+            }
+        },
+        "options": {
+            "closeButton": {
+                "title": "Hide tab close buttons",
+                "description": "Hides the close button on every tab. Keyboard shortcuts and middle-click still close tabs."
+            },
+            "externalUrlFocusExistingTab": {
+                "title": "Focus an existing tab for external links",
+                "description": "When a link opens from another application, switch to an already open tab with the same URL instead of opening a duplicate."
+            },
+            "menu": {
+                "aiChatbox": {
+                    "title": "AI Chat"
+                },
+                "bookmarkTab": {
+                    "title": "Bookmark Tab"
+                },
+                "openTabInExternalBrowser": {
+                    "title": "Open Tab in External Browser"
+                },
+                "selectAllTabs": {
+                    "title": "Select All Tabs"
+                },
+                "share": {
+                    "title": "Share Tab"
+                },
+                "duplicateTab": {
+                    "title": "Duplicate Tab"
+                },
+                "newTabToRight": {
+                    "title": "New Tab to the Right"
+                }
+            }
         }
     },
     "ui": {

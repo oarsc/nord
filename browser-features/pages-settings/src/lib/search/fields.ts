@@ -266,4 +266,49 @@ export const SETTING_FIELDS: SettingFieldDefinition[] = [
     "route": "/features/performance",
     "titleKey": "performance.idleReclaim.enable",
   },
+  {
+    "id": "about-config-tab-close-button",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.closeButton.title",
+  },
+  {
+    "id": "about-config-tab-menu-ai-chatbox",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.menu.aiChatbox.title",
+  },
+  {
+    "id": "about-config-tab-menu-bookmark-tab",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.menu.bookmarkTab.title",
+  },
+  {
+    "id": "about-config-tab-menu-open-tab-in-external-browser",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.menu.openTabInExternalBrowser.title",
+  },
+  {
+    "id": "about-config-tab-menu-select-all-tabs",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.menu.selectAllTabs.title",
+  },
+  {
+    "id": "about-config-tab-menu-share",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.menu.share.title",
+  },
+  {
+    "id": "about-config-tab-menu-duplicate-tab",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.menu.duplicateTab.title",
+  },
+  {
+    "id": "about-config-tab-menu-new-tab-to-right",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.menu.newTabToRight.title",
+  },
+  {
+    "id": "about-config-external-url-focus-existing-tab",
+    "route": "/features/about-config",
+    "titleKey": "aboutConfig.options.externalUrlFocusExistingTab.title",
+  },
 ];

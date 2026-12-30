@@ -595,6 +595,78 @@ export async function runAdvancedTests() {
     },
   });
   tests.push({
+    name: "about:config options save and reload",
+    fn: async () => {
+      const options = [
+        ["#about-config-tab-close-button", "browser.tabs.closeButton", false],
+        [
+          "#about-config-tab-menu-ai-chatbox",
+          "browser.tabs.menu.ai-chatbox",
+          true,
+        ],
+        [
+          "#about-config-tab-menu-bookmark-tab",
+          "browser.tabs.menu.bookmark-tab",
+          true,
+        ],
+        [
+          "#about-config-tab-menu-open-tab-in-external-browser",
+          "browser.tabs.menu.open-tab-in-external-browser",
+          true,
+        ],
+        [
+          "#about-config-tab-menu-select-all-tabs",
+          "browser.tabs.menu.select-all-tabs",
+          true,
+        ],
+        ["#about-config-tab-menu-share", "browser.tabs.menu.share", true],
+        [
+          "#about-config-tab-menu-duplicate-tab",
+          "browser.tabs.menu.duplicate-tab",
+          true,
+        ],
+        [
+          "#about-config-tab-menu-new-tab-to-right",
+          "browser.tabs.menu.new-tab-to-right",
+          true,
+        ],
+        [
+          "#about-config-external-url-focus-existing-tab",
+          "nord.browser.externalUrlFocusExistingTab.enabled",
+          true,
+        ],
+      ] as const;
+      await route("features/about-config", "#about-config-tab-close-button");
+      for (const [selector, pref, defaultValue] of options) {
+        assertEquals(
+          element<HTMLInputElement>(selector).checked,
+          defaultValue,
+          `${pref} default`,
+        );
+      }
+      try {
+        for (const [selector, pref, defaultValue] of options) {
+          await toggle(selector, pref);
+          assertEquals(
+            prefs.get(pref),
+            !defaultValue,
+            `${pref} saved`,
+          );
+        }
+        await route("features/about-config", "#about-config-tab-close-button");
+        for (const [selector, pref, defaultValue] of options) {
+          assertEquals(
+            element<HTMLInputElement>(selector).checked,
+            !defaultValue,
+            `${pref} reloaded`,
+          );
+        }
+      } finally {
+        for (const [, pref] of options) prefs.delete(pref);
+      }
+    },
+  });
+  tests.push({
     name: "Experiment participation policies apply and reload",
     fn: async () => {
       await route("about/updates", "main select");
